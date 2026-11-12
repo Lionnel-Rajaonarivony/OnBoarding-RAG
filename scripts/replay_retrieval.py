@@ -25,13 +25,12 @@ from rag.store import PostgresStore
 # same query -> same vector; cache so variants only cost database lookups
 retriever_mod.embed_query = functools.lru_cache(maxsize=None)(retriever_mod.embed_query)
 
-VARIANTS = {                     # name: (hybrid, keyword_min_sim, keyword_weight)
-    "vector only":               (False, 0.0, 1.0),
-    "hybrid (current)":          (True, 0.0, 1.0),
-    "hybrid, kw-only >= 0.65":   (True, 0.65, 1.0),
-    "hybrid, kw-only >= 0.70":   (True, 0.70, 1.0),
-    "hybrid, kw weight 0.5":     (True, 0.0, 0.5),
-    "hybrid, >= 0.70, w 0.5":    (True, 0.70, 0.5),
+VARIANTS = {          # name: (hybrid, keyword_min_sim, keyword_weight, primary_picks)
+    "vector only":                (False, 0.0, 1.0, 1),
+    "hybrid, no floor":           (True, 0.0, 1.0, 1),
+    "hybrid, floor 0.70":         (True, 0.70, 1.0, 1),
+    "floor, own question x2":     (True, 0.70, 1.0, 2),
+    "floor, own question x3":     (True, 0.70, 1.0, 3),
 }
 
 
@@ -47,9 +46,9 @@ def main() -> None:
     ranks: dict[str, dict] = {}
     print(f"{'variant':26s} {'raw hit':>8s} {'MRR':>5s} {'planned':>8s} {'MRR':>5s} "
           f"{'kw-only noise':>14s}")
-    for name, (hybrid, min_sim, weight) in VARIANTS.items():
+    for name, (hybrid, min_sim, weight, primary) in VARIANTS.items():
         ret = Retriever(store, PRODUCT, hybrid=hybrid)
-        ret.keyword_min_sim, ret.keyword_weight = min_sim, weight
+        ret.keyword_min_sim, ret.keyword_weight, ret.primary_picks = min_sim, weight, primary
         row, noise = {}, 0
         for r in runs:
             for mode in ("raw", "planned"):

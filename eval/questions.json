@@ -76,7 +76,7 @@
   {"id": "vid-05", "category": "video-only", "question": "Who is the general manager of CCLAS?",
    "expected": ["watch?v=fKSpPwSbAtU", "watch?v=JrwXg6JogeA"]},
   {"id": "vid-06", "category": "video+docs", "question": "How are consumables managed in CCLAS EL?",
-   "expected": ["watch?v=sQtgyMIl-nA", "Configuring-the-Consumables-Application"]},
+   "expected": ["watch?v=sQtgyMIl-nA", "Configuring-the-Consumables-Application", "Maintaining-Consumables", "CONSUMABLES-Consumables"]},
   {"id": "vid-07", "category": "video+docs", "question": "How does CCLAS help track instrument calibrations?",
    "expected": ["watch?v=A59ZVIPlWD4", "Balance-Calibrations", "Laboratory-Maintenance-Application"]},
   {"id": "vid-08", "category": "video+docs", "question": "How do I record laboratory maintenance?",

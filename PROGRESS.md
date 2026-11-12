@@ -149,6 +149,7 @@ Remaining known weaknesses: llama3.1:8b still sometimes cites loosely, adds unci
 - **Safer score gate.** The gate (`MIN_SCORE = 0.71`) uses the best vector score of *your own* (standalone) question, never of the planner's extra queries. Those queries could drift toward the corpus and let off-topic questions through.
 - **Evaluation set** `eval/questions.json`, run with `scripts/evaluate.py`. It held 34 questions in 9 categories, including 5 out-of-scope ones, before the video questions were added (section 8).
   - Default mode measures retrieval for the raw question and for the planner's queries.
+  - The two retrieval reports here were run **before** the 0.70 floor; the "Hybrid + floor" column comes from the replay script. The floor was confirmed on new questions in section 8.
   - `--full` also generates answers and checks refusals and citations.
   - Reports go to `eval/results/`.
 - **`scripts/replay_retrieval.py <run.json>`** re-runs the saved queries of an evaluation through retrieval variants without calling the LLM. It takes seconds instead of an hour, so retrieval settings can be compared on identical inputs.
@@ -178,4 +179,55 @@ Full-answer run (hybrid, before the floor), 34 questions:
 .\.venv\Scripts\python.exe -I scripts\evaluate.py                                       # retrieval, ~10 min
 .\.venv\Scripts\python.exe -I scripts\evaluate.py --full --only cfg-03,mob-02           # answers for chosen questions
 .\.venv\Scripts\python.exe -I scripts\replay_retrieval.py eval\results\<run>.json        # compare retrieval settings
+```
+
+## 8. Update: Datamine YouTube videos as a third source
+### What was added
+- **Source:** the official Datamine Software playlist "CCLAS - Laboratory Information Management System (LIMS)". It has 27 unique videos, about 9 hours, all with English auto-generated captions.
+- **`loaders/youtube.py`:**
+  - The playlist and video metadata come from `yt-dlp`, with no media download; the captions come from `youtube-transcript-api`.
+  - Everything is cached in `data/cache/youtube/`, so re-runs make no requests.
+  - The loader stops at the first rate-limit response instead of retrying.
+- **Caption cleanup:** a `[glossary]` in `products/cclas.toml` fixes systematic caption errors, for example "c class" → CCLAS, "limbs" → LIMS, "data mine" → Datamine, and "dion bougourd" → Dion Borg. Filler words are removed. The glossary was built by scanning the actual transcripts, and adding a variant re-embeds only the segments that contain it.
+- **Segments:** each segment is about 2 minutes of speech (about 1,200 characters) and is stored as one document. Its citation opens the video at that second (`…watch?v=ID&t=664s`), and its label shows the publication year, for example `Video transcript: CCLAS EL Velox - Consumables (3:22-4:55, published 2020)`.
+- **Prompt rules for videos:**
+  - transcripts may contain errors and promotional statements;
+  - prefer the official docs for procedures and exact names;
+  - say when a statement comes only from a video, and mention the year for people, roles and features.
+- `scripts/fetch_videos.py` fetches and previews captions without touching the database.
+
+### Current state
+- **16 of 27 videos are ingested** (201 segments). YouTube rate-limited caption requests after that (`IpBlocked`); a retry a few hours later was still blocked.
+- To fetch the remaining 11 later, run `scripts\fetch_videos.py` and then `scripts\ingest.py`. Cached videos are never requested again.
+- **The videos cover topics the docs don't.** The CCLAS Historical Database (CHD), robotics integration, Laboratory Advisory Services and who leads CCLAS appear *only* in videos. Consumables, calibrations, sample storage and lab maintenance are in both.
+
+### Evaluation with videos (43 questions: 37 in-scope, 6 out-of-scope)
+8 video questions were added: 5 video-only and 3 video+docs. One harder out-of-scope question was also added: "How do I set up a drillhole database in Datamine **Fusion**?". It is meant to tempt the system with the CCLAS–Fusion integration webinar.
+| | Result |
+|---|---|
+| Retrieval hit@6 (raw / with planner) | 97% / 97% |
+| Video-only questions found | 5/5 (all at rank 1) |
+| Video+docs questions found | 3/3 |
+| Out-of-scope stopped by the gate | 6/6, including Fusion |
+| Out-of-scope gate scores | 0.548–0.699 (threshold 0.71) |
+| Full answers, 17 targeted questions: wrongly refused / valid citation | 0/11 / 10/11 |
+
+### Problems found and fixed
+- **A wrong name.** The answer to "Who is the general manager of CCLAS?" mentioned a "Dion Bougourd", which was a caption error in one webinar. It was added to the glossary, 3 segments were re-embedded, and the answer is now correct.
+- **mob-02 is no longer refused, but the answer is wrong.** The answer to "Can clients register jobs online themselves?" says no. The Client Web Portal guide has a "Registering Jobs" page, but it ranks just outside the top 6 (vector rank 4 for the raw question, crowded out after merging with the planner queries).
+  - Giving the user's own question more slots in the merge was tested with the replay script and **rejected**: +1 question found, lower MRR.
+  - The proper fix is a reranker, planned for the post-prototype setup.
+
+### Known limitations
+- **The out-of-scope margin is thin.** "How much does a CCLAS licence cost?" scores 0.699 against the 0.71 threshold. Re-check this after the remaining 11 videos are ingested.
+- **llama3.1:8b follows only some instructions.** It sometimes names documents instead of writing `[n]` (cfg-03) and does not always mention a video's year. Expect better with the stronger model.
+- **The beginner question "Who are the typical users of CCLAS?"** fails with the planner: its queries drift to "user profiles" (staff accounts). The raw question still finds the brochure.
+- Video segments are capped per segment, not per video, so one long webinar can fill most of the context for a video-only topic. That is useful for CHD, but worth revisiting.
+
+### Test it
+```powershell
+.\.venv\Scripts\python.exe -I scripts\ask.py "What is the CCLAS Historical Database (CHD) used for?" --debug
+.\.venv\Scripts\python.exe -I scripts\ask.py "Can CCLAS work with robotic sample preparation systems?" --debug
+.\.venv\Scripts\python.exe -I scripts\ask.py "How do I set up a drillhole database in Datamine Fusion?" --debug   # should refuse
+.\.venv\Scripts\python.exe -I scripts\fetch_videos.py --show 2     # fetch missing videos and preview the cleanup
 ```

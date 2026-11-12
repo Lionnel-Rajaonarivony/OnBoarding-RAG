@@ -10,6 +10,9 @@ from .embeddings import embed_query
 from .store import PostgresStore, SearchHit
 
 PER_SOURCE = 2      # at most this many chunks from the same page/doc
+PRIMARY_PICKS = 1   # per merge round: positions taken from the user's own question's list
+                    # (each planner query takes 1). 2 and 3 were tested with
+                    # scripts/replay_retrieval.py: +1 question found, but lower MRR. Kept at 1.
 
 
 class Retriever:
@@ -20,6 +23,7 @@ class Retriever:
         self.hybrid = hybrid
         self.keyword_min_sim = KEYWORD_MIN_SIM
         self.keyword_weight = KEYWORD_WEIGHT
+        self.primary_picks = PRIMARY_PICKS
 
     # ------------------------------------------------------------ one query
     def search_one(self, query: str, n: int) -> tuple[list[SearchHit], float]:
@@ -56,17 +60,20 @@ class Retriever:
         taken: set[str] = set()
         per_source: dict[tuple, int] = {}
         out: list[SearchHit] = []
-        for rank in range(k * 2):
-            for hits in lists:
-                if rank >= len(hits) or len(out) == k:
-                    continue
-                hit = hits[rank]
-                key = (hit.chunk.source, hit.chunk.page)
-                if hit.chunk.chunk_id in taken or per_source.get(key, 0) >= PER_SOURCE:
-                    continue
-                taken.add(hit.chunk.chunk_id)
-                per_source[key] = per_source.get(key, 0) + 1
-                out.append(hit)
+        pos = [0] * len(lists)                 # next position to read in each list
+        for _ in range(k * 2):
+            for i, hits in enumerate(lists):
+                for _ in range(self.primary_picks if i == 0 else 1):
+                    if pos[i] >= len(hits) or len(out) == k:
+                        break
+                    hit = hits[pos[i]]
+                    pos[i] += 1
+                    key = (hit.chunk.source, hit.chunk.page)
+                    if hit.chunk.chunk_id in taken or per_source.get(key, 0) >= PER_SOURCE:
+                        continue
+                    taken.add(hit.chunk.chunk_id)
+                    per_source[key] = per_source.get(key, 0) + 1
+                    out.append(hit)
         return out, gate_score
 
     @staticmethod
