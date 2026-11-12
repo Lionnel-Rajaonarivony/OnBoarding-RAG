@@ -1,0 +1,13 @@
+product = "CCLAS"
+
+[[sources]]
+type = "pdf"
+path = "data/CCLAS-Brochure_EN_250227.pdf"
+title = "CCLAS Brochure"
+skip_pages = [16]          # contact/boilerplate page
+
+[[sources]]
+type = "flare"
+base_url = "https://docs.dataminesoftware.com/CCLAS-EL/Latest/"
+toc = "Data/Tocs/CCLAS_EL_Online_Help.js"
+title = "CCLAS EL Documentation"
