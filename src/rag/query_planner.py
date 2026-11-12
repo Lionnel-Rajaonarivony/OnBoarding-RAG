@@ -8,7 +8,7 @@ import json
 
 import ollama
 
-from .config import LLM_MODEL
+from .config import LLM_MODEL, LLM_NUM_CTX
 
 PLANNER_PROMPT = """You prepare search queries for a documentation search engine about the Datamine product {product}.
 Given the conversation and the user's latest message, output JSON:
@@ -25,7 +25,9 @@ def plan(question: str, history: list[tuple[str, str]], product: str) -> tuple[s
     convo = "".join(f"User: {q}\nAssistant: {a[:300]}\n" for q, a in history[-2:])
     try:
         res = ollama.chat(
-            model=LLM_MODEL, format="json", options={"temperature": 0},
+            # same num_ctx as the answer call: a different value makes Ollama reload the model
+            model=LLM_MODEL, format="json",
+            options={"temperature": 0, "num_ctx": LLM_NUM_CTX, "num_predict": 200},
             messages=[
                 {"role": "system", "content": PLANNER_PROMPT.format(product=product)},
                 {"role": "user", "content": f"Conversation so far:\n{convo or '(none)'}\n"

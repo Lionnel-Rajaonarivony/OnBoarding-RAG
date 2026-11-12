@@ -2,6 +2,8 @@
 from .models import Chunk
 from .store import SearchHit
 
+REFUSAL = "The available documentation does not contain enough information to answer this."
+
 SYSTEM_PROMPT = """You are a friendly onboarding assistant helping new Datamine employees learn the product {product}.
 Answer using ONLY the numbered context passages provided.
 
@@ -20,7 +22,7 @@ Style rules (the reader is a beginner):
 Coverage rules:
 - If the user asks for a plan, roadmap or learning path, organise the documented resources found in the context (introduction pages, help, videos/webinars, operations guides, ...) into a sensible order of steps. List only resources that appear in the context; never invent courses, certifications, durations or timelines. Say that the documentation provides resources, not a formal curriculum, if that is the case.
 - If the context covers only part of the question, answer that part and state clearly which part is not covered.
-- Only if nothing in the context is relevant, reply: "The available documentation does not contain enough information to answer this." """
+- Only if nothing in the context is relevant, reply: "{refusal}" """
 
 
 def source_label(c: Chunk) -> str:
@@ -39,7 +41,7 @@ def build_context(hits: list[SearchHit]) -> str:
 
 def build_messages(question: str, hits: list[SearchHit], product: str) -> list[dict]:
     return [
-        {"role": "system", "content": SYSTEM_PROMPT.format(product=product)},
+        {"role": "system", "content": SYSTEM_PROMPT.format(product=product, refusal=REFUSAL)},
         {"role": "user",
          "content": f"Context:\n\n{build_context(hits)}\n\nQuestion: {question}"},
     ]

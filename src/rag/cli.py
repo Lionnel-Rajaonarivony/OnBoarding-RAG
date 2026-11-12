@@ -1,15 +1,11 @@
-"""Interactive CLI. Commands: /debug (toggle retrieval details), /quit."""
+"""Interactive CLI. Commands: /debug (toggle retrieval details), /new, /quit."""
 import re
 
+from . import pipeline
 from .config import TOP_K
-from .generator import generate
-from .prompt import build_messages, source_label
-from .query_planner import plan
+from .prompt import source_label
 from .retriever import Retriever
 from .store import PostgresStore, SearchHit
-
-NO_INFO = ("The available documentation does not contain enough information "
-           "to answer this. (Best retrieval score was too low.)")
 
 
 def print_hits(hits: list[SearchHit]) -> None:
@@ -21,10 +17,13 @@ def print_hits(hits: list[SearchHit]) -> None:
         print("      " + c.text[:200].replace("\n", " ") + "...")
 
 
+def cited_numbers(answer_text: str, n_hits: int) -> set[int]:
+    return {int(n) for n in re.findall(r"\[(\d+)\]", answer_text)} & set(range(1, n_hits + 1))
+
+
 def print_sources(hits: list[SearchHit], answer_text: str) -> None:
     """List only the passages the answer cites ([n]); fall back to all if none are."""
-    cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer_text)}
-    cited &= set(range(1, len(hits) + 1))
+    cited = cited_numbers(answer_text, len(hits))
     print("\nSources (cited in the answer):" if cited else "\nSources (retrieved, none cited):")
     seen = set()
     for i, h in enumerate(hits, 1):
@@ -41,27 +40,25 @@ def print_sources(hits: list[SearchHit], answer_text: str) -> None:
 
 def answer(retriever: Retriever, question: str, product: str, debug: bool = False,
            use_llm: bool = True, k: int = TOP_K, history: list | None = None) -> str:
-    """Plan -> retrieve -> generate. Returns the answer text (for conversation memory)."""
-    history = history or []
-    standalone, queries = plan(question, history, product)
-    queries = [standalone] + queries          # always keep the (rewritten) question itself
-    hits = retriever.search_many(queries, k)
-    if debug or not use_llm:
-        print("\nSearch queries:", *[f"\n  - {q}" for q in dict.fromkeys(queries)])
-        print_hits(hits)
+    """Run the pipeline and print it. Returns the answer text (for conversation memory)."""
+    def show_retrieval(res: pipeline.Result) -> None:
+        if debug or not use_llm:
+            print("\nSearch queries:", *[f"\n  - {q}" for q in res.queries])
+            print_hits(res.hits)
+        if use_llm:
+            print("\nAnswer:")
+
+    res = pipeline.run(retriever, question, product, history, k, use_llm=use_llm,
+                       on_retrieved=show_retrieval,
+                       on_token=lambda piece: print(piece, end="", flush=True))
     if not use_llm:
         return ""
-    print("\nAnswer:")
-    if not retriever.is_sufficient(hits):
-        print(NO_INFO)
-        return NO_INFO
-    text = ""
-    for piece in generate(build_messages(standalone, hits, product)):
-        text += piece
-        print(piece, end="", flush=True)
-    print()
-    print_sources(hits, text)
-    return text
+    if res.refused_by_gate:
+        print(res.answer + " (Best retrieval score was too low.)")
+    else:
+        print()
+        print_sources(res.hits, res.answer)
+    return res.answer
 
 
 def run(product: str = "CCLAS", use_llm: bool = True) -> None:

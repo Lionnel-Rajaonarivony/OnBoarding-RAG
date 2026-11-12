@@ -129,3 +129,11 @@ Problems seen in manual testing, with their causes and fixes:
 New CLI command: `/new`. Debug mode now also prints the planned search queries.
 
 Remaining known weaknesses: llama3.1:8b still sometimes cites loosely, adds uncited sentences, or misreads a phrase (e.g. wrote "data mining" for the company name). Next step: an evaluation set to measure these.
+
+## 6. Update: migrated to pgvector
+- pgvector 0.8.1 compiled for x64 (the first attempt failed because the build prompt targeted x86, `x64_x86`) and installed into PostgreSQL 17 with `scripts/install_pgvector.cmd` (run as Administrator).
+- `store.py` now uses a `vector(768)` column, SQL cosine search (`<=>`) and an HNSW index (`hnsw.ef_search = 200`, `hnsw.iterative_scan = strict_order` for filtered queries). The 3,556 existing embeddings were converted in place (no re-embedding, no re-crawl). `init_schema()` performs the migration automatically if it finds the old `bytea` column.
+- **Verified** with `scripts/compare_search.py`: pgvector returns exactly the same top-8 chunks, in the same order, as brute-force numpy on 10 queries (score differences about 1e-7). With the default `ef_search = 40`, 2 of 10 queries differed because the HNSW index is approximate on near-identical schema pages, so it was raised to 200. Latency is about 26 ms per query.
+- Re-running `scripts/ingest.py` skips all 1,348 documents; question answering works end to end.
+- The old `embedding_bytea` column is kept (nullable) as a backup. Once you are happy, reclaim the space with: `ALTER TABLE chunks DROP COLUMN embedding_bytea;`
+- Dependencies are listed in `requirements.txt`. Postgres is now a hard requirement together with pgvector; numpy search remains only as `PostgresStore.search_numpy` for verification.

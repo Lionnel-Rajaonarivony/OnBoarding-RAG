@@ -1,0 +1,7 @@
+pymupdf
+beautifulsoup4
+lxml
+numpy
+httpx
+ollama
+psycopg[binary]
