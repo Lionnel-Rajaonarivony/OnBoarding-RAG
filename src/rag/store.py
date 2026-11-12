@@ -49,7 +49,9 @@ class SearchHit:
 
 class PostgresStore:
     def __init__(self, url: str | None = None):
-        self.conn = psycopg.connect(url or os.environ["DATABASE_URL"])
+        # autocommit: reads don't hold a transaction open, and each `with
+        # conn.transaction()` block is a real, committed transaction.
+        self.conn = psycopg.connect(url or os.environ["DATABASE_URL"], autocommit=True)
         self._cache: dict[str | None, tuple[list[Chunk], np.ndarray]] = {}
 
     def init_schema(self) -> None:
