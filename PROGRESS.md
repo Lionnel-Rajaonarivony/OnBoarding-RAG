@@ -137,3 +137,45 @@ Remaining known weaknesses: llama3.1:8b still sometimes cites loosely, adds unci
 - Re-running `scripts/ingest.py` skips all 1,348 documents; question answering works end to end.
 - The old `embedding_bytea` column is kept (nullable) as a backup. Once you are happy, reclaim the space with: `ALTER TABLE chunks DROP COLUMN embedding_bytea;`
 - Dependencies are listed in `requirements.txt`. Postgres is now a hard requirement together with pgvector; numpy search remains only as `PostgresStore.search_numpy` for verification.
+
+## 7. Update: hybrid search, safer score gate, evaluation set
+### What changed
+- **Hybrid search.** Each query now runs two searches:
+  - vector search (meaning);
+  - Postgres full-text keyword search. It only uses *rare* words (found in at most 3% of chunks, `KEYWORD_MAX_DF`), weighted by IDF, so exact identifiers such as `clsBOProduct` or `3.0.6` count.
+
+  The two ranked lists are merged with Reciprocal Rank Fusion (`RRF_K = 60`). `--debug` shows per chunk whether it came `via=vector`, `keyword` or `vector+keyword`.
+- **Keyword-only floor (`KEYWORD_MIN_SIM = 0.70`).** A chunk found *only* by keywords must still have cosine ≥ 0.70 to the query. In the first hybrid run, 26 of 28 keyword-only chunks were noise (pages sharing a word like "online"), while the useful ones scored 0.74. Down-weighting the keyword list (weight 0.5) was also tested and rejected: it lost the identifier hits that keyword search exists for.
+- **Safer score gate.** The gate (`MIN_SCORE = 0.71`) uses the best vector score of *your own* (standalone) question, never of the planner's extra queries. Those queries could drift toward the corpus and let off-topic questions through.
+- **Evaluation set** `eval/questions.json`, run with `scripts/evaluate.py`. It held 34 questions in 9 categories, including 5 out-of-scope ones, before the video questions were added (section 8).
+  - Default mode measures retrieval for the raw question and for the planner's queries.
+  - `--full` also generates answers and checks refusals and citations.
+  - Reports go to `eval/results/`.
+- **`scripts/replay_retrieval.py <run.json>`** re-runs the saved queries of an evaluation through retrieval variants without calling the LLM. It takes seconds instead of an hour, so retrieval settings can be compared on identical inputs.
+
+### Results (29 in-scope + 5 out-of-scope questions)
+| | Vector only (baseline) | Hybrid | Hybrid + floor |
+|---|---|---|---|
+| Retrieval hit@6, raw question | 90% | 93% | **100%** |
+| Retrieval hit@6, with planner | 93% | **100%** | **100%** |
+| Keyword-only noise chunks in context (58 searches) | 0 | 26 | 9 |
+| Out-of-scope stopped by the gate | 5/5 | 5/5 | 5/5 (gate is vector-only, so unchanged) |
+
+The release-notes question ("What is new in 3.0.6?"), the ISO 17025 question and the `clsBOProduct` question were misses with vector search alone. Hybrid search fixed all three.
+
+Full-answer run (hybrid, before the floor), 34 questions:
+- out-of-scope refused: 5/5;
+- in-scope wrongly refused: 1/29 (mob-02, caused by keyword noise; the floor removes that noise);
+- answers with a valid citation: 27/28;
+- invalid citation numbers: 0;
+- average time per answer: about 100 s (CPU offload on the 4 GB GPU).
+
+**Failures that remain are model behaviour, not retrieval.** In cfg-03, llama3.1:8b retrieved the right page at #1 and answered well, but named the documents instead of writing `[n]` markers. It also added the "not a formal curriculum" sentence meant for roadmap questions. Expect fewer of these with the stronger model planned after the prototype.
+
+### How to test
+```powershell
+.\.venv\Scripts\python.exe -I scripts\ask.py "What is clsBOProduct?" --no-llm --debug     # look for via=keyword
+.\.venv\Scripts\python.exe -I scripts\evaluate.py                                       # retrieval, ~10 min
+.\.venv\Scripts\python.exe -I scripts\evaluate.py --full --only cfg-03,mob-02           # answers for chosen questions
+.\.venv\Scripts\python.exe -I scripts\replay_retrieval.py eval\results\<run>.json        # compare retrieval settings
+```

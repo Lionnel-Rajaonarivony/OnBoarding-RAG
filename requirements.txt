@@ -5,3 +5,5 @@ numpy
 httpx
 ollama
 psycopg[binary]
+yt-dlp
+youtube-transcript-api

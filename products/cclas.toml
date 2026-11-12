@@ -11,3 +11,26 @@ type = "flare"
 base_url = "https://docs.dataminesoftware.com/CCLAS-EL/Latest/"
 toc = "Data/Tocs/CCLAS_EL_Online_Help.js"
 title = "CCLAS EL Documentation"
+
+[[sources]]
+type = "youtube_playlist"
+url = "https://www.youtube.com/playlist?list=PLD0bNzH8b-H1I4A-glMDO2Vtapf1aq8ij"
+title = "Datamine CCLAS videos (YouTube)"
+languages = ["en", "en-US", "en-GB"]
+
+# Fixes for systematic errors in auto-generated captions (applied in this order).
+# canonical term = [variants as heard by the caption engine]
+[glossary]
+"CCLAS" = ["c class", "c-class", "cclass", "see class", "sea class", "c clas"]
+"CCLAS EL" = ["CCLAS e.l", "CCLAS e l", "CCLAS el"]
+"Datamine" = ["data mine"]
+"LIMS" = ["limbs", "limb", "lims"]
+"a LIMS" = ["alims"]
+"Velox" = ["veloc", "velox"]
+"Velox module" = ["velox model"]
+"QA/QC" = ["qaqc", "qa qc"]
+"QC" = ["qc"]
+"CHD" = ["chd"]
+"Power BI" = ["power bi"]
+"Dion Borg" = ["dean borg", "deon borg", "dion borg"]
+"laboratory information management system" = ["largely information management system"]

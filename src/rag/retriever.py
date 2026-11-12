@@ -1,5 +1,11 @@
-"""Question -> ranked chunks. Usable on its own, without the LLM."""
-from .config import MIN_SCORE, TOP_K
+"""Question -> ranked chunks. Usable on its own, without the LLM.
+
+Per query: vector search (meaning) + keyword search (exact rare words such as
+identifiers and version numbers), fused with Reciprocal Rank Fusion.
+Across queries (from the planner): round-robin merge.
+"""
+from .config import (HYBRID_SEARCH, KEYWORD_MAX_DF, KEYWORD_MIN_SIM, KEYWORD_WEIGHT,
+                     MIN_SCORE, RRF_K, TOP_K)
 from .embeddings import embed_query
 from .store import PostgresStore, SearchHit
 
@@ -7,22 +13,46 @@ PER_SOURCE = 2      # at most this many chunks from the same page/doc
 
 
 class Retriever:
-    def __init__(self, store: PostgresStore, product: str | None = None):
+    def __init__(self, store: PostgresStore, product: str | None = None,
+                 hybrid: bool = HYBRID_SEARCH):
         self.store = store
         self.product = product        # metadata filter; None = all products
+        self.hybrid = hybrid
+        self.keyword_min_sim = KEYWORD_MIN_SIM
+        self.keyword_weight = KEYWORD_WEIGHT
+
+    # ------------------------------------------------------------ one query
+    def search_one(self, query: str, n: int) -> tuple[list[SearchHit], float]:
+        """Ranked hits for one query, plus its best pure-vector score (for the gate)."""
+        v = embed_query(query)
+        vec = self.store.search(v, n, self.product)
+        best_vector = vec[0].score if vec else 0.0
+        if not self.hybrid:
+            return vec, best_vector
+        kw = self.store.keyword_search(query, v, n, self.product, KEYWORD_MAX_DF)
+        # A chunk found ONLY by keywords must still be somewhat related in meaning:
+        # sharing a rare word ("online", "register") is not enough on its own.
+        in_vec = {h.chunk.chunk_id for h in vec}
+        kw = [h for h in kw if h.chunk.chunk_id in in_vec or h.score >= self.keyword_min_sim]
+        return rrf_fuse([vec, kw], n, [1.0, self.keyword_weight]), best_vector
 
     def search(self, question: str, k: int = TOP_K) -> list[SearchHit]:
-        return self.search_many([question], k)
+        return self.search_many([question], k)[0]
 
-    def search_many(self, queries: list[str], k: int = TOP_K) -> list[SearchHit]:
-        """Run several queries and merge their results round-robin.
+    # ------------------------------------------------------- several queries
+    def search_many(self, queries: list[str], k: int = TOP_K) -> tuple[list[SearchHit], float]:
+        """Merge several queries round-robin (so one query can't crowd out the others).
 
-        Round-robin (each query gets its turn at its best remaining hit) stops one
-        blurry, high-scoring query from crowding out the focused sub-queries.
-        A page can contribute at most PER_SOURCE chunks.
+        Returns (hits, gate_score). gate_score is the best vector similarity of the
+        FIRST query only: the user's own (standalone) question. Planner-generated
+        queries can drift towards the corpus and must not open the gate.
         """
-        lists = [self.store.search(embed_query(q), k * 2, self.product)
-                 for q in dict.fromkeys(queries)]               # de-duplicate, keep order
+        lists, gate_score = [], 0.0
+        for i, q in enumerate(dict.fromkeys(queries)):        # de-duplicate, keep order
+            hits, best = self.search_one(q, k * 2)
+            lists.append(hits)
+            if i == 0:
+                gate_score = best
         taken: set[str] = set()
         per_source: dict[tuple, int] = {}
         out: list[SearchHit] = []
@@ -37,9 +67,27 @@ class Retriever:
                 taken.add(hit.chunk.chunk_id)
                 per_source[key] = per_source.get(key, 0) + 1
                 out.append(hit)
-        return out
+        return out, gate_score
 
     @staticmethod
-    def is_sufficient(hits: list[SearchHit]) -> bool:
-        """Cheap guard: refuse to answer when even the best chunk is a weak match."""
-        return bool(hits) and max(h.score for h in hits) >= MIN_SCORE
+    def is_sufficient(gate_score: float) -> bool:
+        """Cheap guard: refuse when the user's question matches nothing well."""
+        return gate_score >= MIN_SCORE
+
+
+def rrf_fuse(ranked_lists: list[list[SearchHit]], n: int,
+             weights: list[float] | None = None) -> list[SearchHit]:
+    """Reciprocal Rank Fusion: score = sum over lists of weight / (RRF_K + rank)."""
+    weights = weights or [1.0] * len(ranked_lists)
+    fused: dict[str, float] = {}
+    hits: dict[str, SearchHit] = {}
+    vias: dict[str, set] = {}
+    for lst, w in zip(ranked_lists, weights):
+        for rank, h in enumerate(lst, 1):
+            cid = h.chunk.chunk_id
+            fused[cid] = fused.get(cid, 0.0) + w / (RRF_K + rank)
+            hits.setdefault(cid, h)
+            vias.setdefault(cid, set()).add(h.via)
+    order = sorted(fused, key=lambda c: -fused[c])[:n]
+    return [SearchHit(hits[c].score, hits[c].chunk, "+".join(sorted(vias[c], reverse=True)))
+            for c in order]

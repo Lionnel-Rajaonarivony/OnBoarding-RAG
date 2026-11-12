@@ -75,13 +75,14 @@ def evaluate_one(q, retriever, full: bool) -> dict:
             "rank": first_rank(res.hits, out["expected"]) if out["expected"] else None,
             "top_score": round(res.hits[0].score, 3) if res.hits else None,
             "max_score": round(max((h.score for h in res.hits), default=0), 3),
+            "gate_score": round(res.gate_score, 3),
             "queries": res.queries,
-            "hits": [{"score": round(h.score, 3), "label": source_label(h.chunk),
+            "hits": [{"score": round(h.score, 3), "via": h.via, "label": source_label(h.chunk),
                       "source": h.chunk.source, "page": h.chunk.page,
                       "expected": any(matches(h, p) for p in out["expected"])}
                      for h in res.hits],
         }
-    out["gate_refused"] = not retriever.is_sufficient(planned.hits)
+    out["gate_refused"] = not retriever.is_sufficient(planned.gate_score)
     if full:
         cited = {int(n) for n in re.findall(r"\[(\d+)\]", planned.answer)}
         valid = cited & set(range(1, len(planned.hits) + 1))
@@ -142,8 +143,10 @@ def write_markdown(path: Path, results, summary, full: bool) -> None:
                   f"rank {p['rank']}" if p["rank"] else "MISS")
         md += [f"## {r['id']} [{r['category']}] {status}", "", f"**Q:** {r['question']}", "",
                "Queries: " + " / ".join(f"`{q}`" for q in p["queries"]), "",
-               "| # | score | expected | source |", "|---|---|---|---|"]
-        md += [f"| {i} | {h['score']} | {'yes' if h['expected'] else ''} | {h['label']} |"
+               f"Gate score: {p.get('gate_score')}", "",
+               "| # | score | via | expected | source |", "|---|---|---|---|---|"]
+        md += [f"| {i} | {h['score']} | {h.get('via', 'vector')} | "
+               f"{'yes' if h['expected'] else ''} | {h['label']} |"
                for i, h in enumerate(p["hits"], 1)]
         if full:
             md += ["", f"**Answer** ({r['seconds']} s, refused={r['refused']}, "
@@ -156,6 +159,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true", help="also generate answers")
     ap.add_argument("--only", help="comma-separated question ids")
+    ap.add_argument("--no-hybrid", action="store_true", help="vector search only (baseline)")
     args = ap.parse_args()
 
     load_env()
@@ -164,7 +168,8 @@ def main() -> None:
         wanted = set(args.only.split(","))
         questions = [q for q in questions if q["id"] in wanted]
     store = PostgresStore()
-    retriever = Retriever(store, PRODUCT)
+    retriever = Retriever(store, PRODUCT, hybrid=not args.no_hybrid)
+    print(f"retrieval mode: {'vector only' if args.no_hybrid else 'hybrid (vector + keyword)'}")
     validate(questions, store)
 
     results = []
@@ -185,7 +190,8 @@ def main() -> None:
 
     out_dir = ROOT / "eval" / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S") + ("-full" if args.full else "-retrieval")
+    stamp = (datetime.now().strftime("%Y%m%d-%H%M%S") + ("-full" if args.full else "-retrieval")
+             + ("-vector" if args.no_hybrid else "-hybrid"))
     (out_dir / f"{stamp}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
     write_markdown(out_dir / f"{stamp}.md", results, summary, args.full)
     print(f"saved eval/results/{stamp}.json and .md")

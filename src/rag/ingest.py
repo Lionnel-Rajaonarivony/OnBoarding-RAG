@@ -10,6 +10,7 @@ from .config import CACHE_DIR, ROOT, load_product
 from .embeddings import embed_documents
 from .loaders.flare_web import load_flare
 from .loaders.pdf import load_pdf
+from .loaders.youtube import load_youtube
 from .store import PostgresStore
 
 
@@ -20,6 +21,8 @@ def iter_documents(product_cfg: dict, web_limit: int | None = None):
             yield from load_pdf(name, src, ROOT)
         elif src["type"] == "flare":
             yield from load_flare(name, src, CACHE_DIR, web_limit)
+        elif src["type"] == "youtube_playlist":
+            yield from load_youtube(name, src, CACHE_DIR, product_cfg.get("glossary"))
         else:
             raise ValueError(f"unknown source type {src['type']!r}")
 
@@ -52,5 +55,7 @@ def ingest_product(product: str, store: PostgresStore, web_limit: int | None = N
     # only prune when we processed the full source (not a limited test run)
     stale = [k for k in known if k not in seen] if web_limit is None else []
     store.delete_documents(stale)
+    if new or changed or stale:
+        store.refresh_keyword_stats()     # word frequencies for keyword-search IDF
     print(f"{name}: new={new} changed={changed} unchanged={skipped} "
           f"removed={len(stale)} chunks_written={chunks_written} ({time.time() - t0:.0f}s)")

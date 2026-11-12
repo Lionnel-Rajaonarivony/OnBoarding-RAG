@@ -6,7 +6,7 @@
   {"id": "beg-03", "category": "beginner", "question": "Where can I get help or support for CCLAS EL?",
    "expected": ["Getting-Help-for-CCLAS", "Accessing-Help-from-the-App"]},
   {"id": "beg-04", "category": "beginner", "question": "I'm new to CCLAS. Are there training videos I can watch?",
-   "expected": ["K-Knowledge-Base/Webinars", "K-Knowledge-Base/Back-to-Basics", "K-Knowledge-Base/Velox-Training"]},
+   "expected": ["K-Knowledge-Base/Webinars", "K-Knowledge-Base/Back-to-Basics", "K-Knowledge-Base/Velox-Training", "youtube.com/watch"]},
   {"id": "beg-05", "category": "beginner", "question": "Is there a tutorial that walks through setting up a job all the way to registering it?",
    "expected": ["E2E-ex-of-job-config-to-reg"]},
   {"id": "beg-06", "category": "beginner", "question": "What are the main benefits of CCLAS for a laboratory?",
@@ -65,9 +65,27 @@
   {"id": "id-03", "category": "identifier", "question": "What are SamTrack script hooks?",
    "expected": ["SamTrack-Script-Hooks"]},
 
+  {"id": "vid-01", "category": "video-only", "question": "What is the CCLAS Historical Database (CHD) used for?",
+   "expected": ["watch?v=Fm9cPcjgUqE", "watch?v=3dDFpZ_W1as"]},
+  {"id": "vid-02", "category": "video-only", "question": "How can a laboratory keep track of staff training records?",
+   "expected": ["watch?v=newjXiGTC1E"]},
+  {"id": "vid-03", "category": "video-only", "question": "Can CCLAS work with robotic sample preparation systems?",
+   "expected": ["watch?v=N-H6-Y-s104"]},
+  {"id": "vid-04", "category": "video-only", "question": "What are Datamine's Laboratory Advisory Services?",
+   "expected": ["watch?v=yGS3-Iy75f4"]},
+  {"id": "vid-05", "category": "video-only", "question": "Who is the general manager of CCLAS?",
+   "expected": ["watch?v=fKSpPwSbAtU", "watch?v=JrwXg6JogeA"]},
+  {"id": "vid-06", "category": "video+docs", "question": "How are consumables managed in CCLAS EL?",
+   "expected": ["watch?v=sQtgyMIl-nA", "Configuring-the-Consumables-Application"]},
+  {"id": "vid-07", "category": "video+docs", "question": "How does CCLAS help track instrument calibrations?",
+   "expected": ["watch?v=A59ZVIPlWD4", "Balance-Calibrations", "Laboratory-Maintenance-Application"]},
+  {"id": "vid-08", "category": "video+docs", "question": "How do I record laboratory maintenance?",
+   "expected": ["watch?v=iGyWF5WZpYQ", "78-Routine-Lab-Mntnce", "Laboratory-Maintenance-Application"]},
+
   {"id": "oos-01", "category": "out-of-scope", "question": "How much does a CCLAS licence cost?", "out_of_scope": true},
   {"id": "oos-02", "category": "out-of-scope", "question": "How do I install AssayNet?", "out_of_scope": true},
   {"id": "oos-03", "category": "out-of-scope", "question": "How do I create a block model in Datamine Studio RM?", "out_of_scope": true},
   {"id": "oos-04", "category": "out-of-scope", "question": "What is the capital of France?", "out_of_scope": true},
-  {"id": "oos-05", "category": "out-of-scope", "question": "Who is the CEO of Datamine?", "out_of_scope": true}
+  {"id": "oos-05", "category": "out-of-scope", "question": "Who is the CEO of Datamine?", "out_of_scope": true},
+  {"id": "oos-06", "category": "out-of-scope", "question": "How do I set up a drillhole database in Datamine Fusion?", "out_of_scope": true}
 ]

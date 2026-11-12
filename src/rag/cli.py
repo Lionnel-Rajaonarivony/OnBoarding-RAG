@@ -12,7 +12,7 @@ def print_hits(hits: list[SearchHit]) -> None:
     print("\nRetrieved chunks:")
     for i, h in enumerate(hits, 1):
         c = h.chunk
-        print(f"  [{i}] score={h.score:.3f} {c.source_type} | {c.chunk_id}")
+        print(f"  [{i}] score={h.score:.3f} via={h.via} {c.source_type} | {c.chunk_id}")
         print(f"      {source_label(c)} | {c.source}")
         print("      " + c.text[:200].replace("\n", " ") + "...")
 
@@ -44,6 +44,7 @@ def answer(retriever: Retriever, question: str, product: str, debug: bool = Fals
     def show_retrieval(res: pipeline.Result) -> None:
         if debug or not use_llm:
             print("\nSearch queries:", *[f"\n  - {q}" for q in res.queries])
+            print(f"Gate score (your question's best match): {res.gate_score:.3f}")
             print_hits(res.hits)
         if use_llm:
             print("\nAnswer:")

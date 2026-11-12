@@ -19,8 +19,9 @@ class Result:
     standalone: str                       # question after follow-up resolution
     queries: list[str]                    # search queries actually run
     hits: list[SearchHit]
+    gate_score: float = 0.0               # best vector similarity of the user's own question
     answer: str = ""
-    refused_by_gate: bool = False         # best score below MIN_SCORE: LLM not called
+    refused_by_gate: bool = False         # gate_score below MIN_SCORE: LLM not called
     seconds: float = 0.0
     timings: dict = field(default_factory=dict)
 
@@ -36,14 +37,14 @@ def run(retriever: Retriever, question: str, product: str, history: list | None 
         standalone, extra = question, []
     queries = list(dict.fromkeys([standalone] + extra))
     t1 = time.perf_counter()
-    hits = retriever.search_many(queries, k)
+    hits, gate_score = retriever.search_many(queries, k)
     t2 = time.perf_counter()
-    res = Result(question, standalone, queries, hits,
+    res = Result(question, standalone, queries, hits, gate_score,
                  timings={"plan": t1 - t0, "retrieve": t2 - t1})
     if on_retrieved:
         on_retrieved(res)
     if use_llm:
-        if not retriever.is_sufficient(hits):
+        if not retriever.is_sufficient(gate_score):
             res.refused_by_gate = True
             res.answer = REFUSAL
         else:

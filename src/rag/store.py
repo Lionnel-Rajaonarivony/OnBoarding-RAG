@@ -55,8 +55,9 @@ def _vec(v: np.ndarray) -> str:
 
 @dataclass
 class SearchHit:
-    score: float
+    score: float              # cosine similarity to the query (always, for any retriever)
     chunk: Chunk
+    via: str = "vector"       # "vector", "keyword" or "vector+keyword"
 
 
 class PostgresStore:
@@ -84,6 +85,22 @@ class PostgresStore:
         with self.conn.transaction():
             self.conn.execute(SCHEMA)
         self.conn.execute(HNSW_INDEX)
+        # keyword search: full-text vector (generated from the chunk text) + word statistics
+        self.conn.execute(
+            "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS tsv tsvector "
+            "GENERATED ALWAYS AS (to_tsvector('english', text)) STORED")
+        self.conn.execute("CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (tsv)")
+        self.conn.execute("CREATE TABLE IF NOT EXISTS lexeme_stats "
+                          "(word text PRIMARY KEY, ndoc int NOT NULL)")
+        if not self.conn.execute("SELECT 1 FROM lexeme_stats LIMIT 1").fetchone():
+            self.refresh_keyword_stats()
+
+    def refresh_keyword_stats(self) -> None:
+        """Recompute in how many chunks each word occurs (needed for IDF). Run after ingest."""
+        with self.conn.transaction():
+            self.conn.execute("DELETE FROM lexeme_stats")
+            self.conn.execute("INSERT INTO lexeme_stats (word, ndoc) "
+                              "SELECT word, ndoc FROM ts_stat('SELECT tsv FROM chunks')")
 
     def _migrate_bytea_to_vector(self) -> None:
         """One-off, in place: no re-embedding. The old column is kept as a nullable backup."""
@@ -137,6 +154,39 @@ class PostgresStore:
             "ORDER BY embedding <=> %s::vector LIMIT %s",
             (q, product, product, q, k)).fetchall()
         return [SearchHit(float(r[9]), Chunk(*r[:9])) for r in rows]
+
+    def keyword_search(self, text: str, query_vec: np.ndarray, k: int,
+                       product: str | None = None, max_df: float = 0.03) -> list[SearchHit]:
+        """Full-text search on the query's *rare* words, scored by summed IDF.
+
+        Postgres' ts_rank ignores how rare a word is, so frequent words ("cclas",
+        "sample") would dominate. We keep only words occurring in <= max_df of the
+        chunks and score each chunk by the sum of log(N / ndoc) of the words it contains:
+        a minimal BM25-like ranking. Returns cosine similarity as the hit score.
+        """
+        rows = self.conn.execute(
+            f"""
+            WITH n AS (SELECT count(*)::float AS total FROM chunks),
+            q AS (
+                SELECT s.word, ln(n.total / s.ndoc) AS idf
+                FROM unnest(to_tsvector('english', %(q)s)) t
+                JOIN lexeme_stats s ON s.word = t.lexeme, n
+                WHERE s.ndoc <= %(max_df)s * n.total
+            ),
+            tq AS (SELECT string_agg(quote_literal(word), ' | ')::tsquery AS query FROM q)
+            SELECT {COLS}, 1 - (c.embedding <=> %(v)s::vector) AS sim, sc.score
+            FROM chunks c, tq
+            CROSS JOIN LATERAL (
+                SELECT sum(q.idf) AS score FROM unnest(c.tsv) u JOIN q ON q.word = u.lexeme
+            ) sc
+            WHERE c.tsv @@ tq.query
+              AND (%(p)s::text IS NULL OR c.product = %(p)s)
+            ORDER BY sc.score DESC, sim DESC
+            LIMIT %(k)s
+            """,
+            {"q": text, "v": _vec(query_vec), "p": product, "k": k, "max_df": max_df},
+        ).fetchall()
+        return [SearchHit(float(r[9]), Chunk(*r[:9]), via="keyword") for r in rows]
 
     def search_numpy(self, query_vec: np.ndarray, k: int,
                      product: str | None = None) -> list[SearchHit]:
