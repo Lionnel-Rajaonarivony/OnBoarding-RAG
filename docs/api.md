@@ -89,12 +89,41 @@ If the client disconnects, generation stops at the next token and frees the GPU.
 - **Database:** one shared psycopg connection, reopened automatically if it was closed.
 
 ## Web interface (`web/`)
-Plain HTML, CSS and JavaScript with no external libraries or CDN, so it works offline.
+Plain HTML, CSS and JavaScript, no JavaScript library.
+
+**Look and feel: the Datamine graphic charter** (`charte-graphique/charte-graphique/CHARTE GRAPHIQUE.md`):
+- **Assets come from the charter folder, not copies.** `api.py` serves `charte-graphique/charte-graphique/assets/` at `/assets`. The UI uses the logo (`/assets/images/datamine-logo.png`, dark navigation bar only) and the Bootstrap Icons SVGs (`/assets/icons/*.svg`). If the folder is missing, the server logs a warning and the UI has no logo or icons.
+- **Icons** are drawn with a CSS mask (`.icon.i-<name>` in `style.css`), so they take the text colour like the charter's icon font does. Only icons from the charter's dictionary are used, each with its charter meaning:
+  - `info-circle`: page title;
+  - `plus-lg`: New conversation;
+  - `x-circle`: Stop;
+  - `eye`: Retrieval details;
+  - `chevron-right`: starter questions;
+  - `chevron-down`: panel;
+  - status and message icons.
+- **Tokens** are the charter's `:root` block (§16.2): four base colours, the status scale, 6 px / 4 px radii and Inter 400/600. Inter is loaded from Google Fonts as in the charter, with `sans-serif` as the fallback when offline.
+- **Components follow §8:**
+  - dark navigation bar with the logo;
+  - page header with a title icon;
+  - cards with a grey toolbar;
+  - primary, secondary and "New" buttons;
+  - toggle pill for Retrieval details;
+  - status badges: QUEUED = waiting, IN PROGRESS = in progress, and the server health in the nav;
+  - message boxes (§8.9) for refusals, warnings and errors, with texts in the charter's "what: why. what to do." format;
+  - a collapsible panel for the retrieval details.
+- **Taken from the charter's review (§17):**
+  - visible ink focus outline (D3);
+  - visible title-icon square (D6);
+  - skip link;
+  - no transitions under `prefers-reduced-motion`;
+  - no dark mode (D19: not recommended while the palette is imposed).
+- **Not applied, as it is the charter owner's decision:** D2, darker `#4D6F85` for secondary text and the primary button. Secondary text in `--muted` (`#608BA6`) is at 3.66:1, below WCAG AA for small text.
+- **Checked** with headless Edge at 1440, 768 and 390 px, including a real question through the UI.
 - **Chat:** the answer streams in, with a status line ("Understanding your question…", "Writing the answer…") and an elapsed-time counter. Answers take about 90 s on the development laptop.
 - **Citations:** each `[n]` is a button that highlights the source below the answer.
 - **Sources:** only the passages the answer cites, each with a Docs/Video/Brochure badge and a link (docs page, video at the timestamp, or brochure page).
-- **Refusals** get a distinct card with a hint to rephrase. An answer with no citation gets a warning to check it against the details.
+- **Refusals** get a warning message box with a hint to rephrase. An answer with no citation gets an info box to check it against the details.
 - **Details toggle:** shows the standalone question, the search queries, the best-match score against the threshold, and every retrieved passage with its score, `via` and full text.
-- **Other controls:** New conversation, Stop (aborts the request and stops generation), starter questions for new hires, product selector, and a server health dot.
+- **Other controls:** New conversation, Stop (aborts the request and stops generation), starter questions for new hires, product selector, and the server health in the navigation bar (Ready / Busy / Offline).
 - Follow-ups: the last 4 turns are sent as `history`.
-- Responsive layout and dark mode (`prefers-color-scheme`). Text from the model is HTML-escaped before the small markdown renderer formats it.
+- Responsive layout (charter breakpoints 768 and 576 px). Text from the model is HTML-escaped before the small markdown renderer formats it.

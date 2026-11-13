@@ -28,8 +28,9 @@ src/rag/
   generator.py             streaming answer from llama3.1:8b
   pipeline.py              plan -> retrieve -> gate -> generate (used by CLI and evaluation)
   cli.py                   interactive loop, debug output, cited-sources list
-  api.py                   FastAPI: JSON + streaming (SSE) endpoints, serves web/
-web/                       HTML/CSS/JS chat interface (no external libraries)
+  api.py                   FastAPI: JSON + streaming (SSE) endpoints, serves web/ and /assets
+web/                       HTML/CSS/JS chat interface, styled with the Datamine graphic charter
+charte-graphique/          Datamine graphic charter; its assets/ (logo, icons) are served at /assets
 scripts/                   entry points (see operations.md)
 eval/questions.json        evaluation set; results in eval/results/
 ```

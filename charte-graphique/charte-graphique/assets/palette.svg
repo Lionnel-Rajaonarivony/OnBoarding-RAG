@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="920" viewBox="0 0 1180 920">
+<rect width="1180" height="920" fill="#F3F3F3"/>
+<text x="40" y="54" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="600" fill="#313030" text-anchor="start" >Invoice Manager - Palette</text>
+<text x="40" y="78" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#608BA6" text-anchor="start" >Source of truth: app.css, :root. Hex values and tokens below are the ones of the application.</text>
+<text x="40" y="124" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">BASE - 4 colours (palette of the user)</text>
+<rect x="40" y="140" width="260" height="120" rx="6" fill="#608BA6"/>
+<text x="56" y="176" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="start" >Accent</text>
+<text x="56" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#FFFFFF" text-anchor="start" >#608BA6</text>
+<text x="56" y="246" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start" >Links, borders, selection, icons, main button</text>
+<text x="40" y="282" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >--accent  --border  --muted  --status-progress</text>
+<rect x="320" y="140" width="260" height="120" rx="6" fill="#313030"/>
+<text x="336" y="176" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="start" >Ink</text>
+<text x="336" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#FFFFFF" text-anchor="start" >#313030</text>
+<text x="336" y="246" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#FFFFFF" text-anchor="start" >Text, navigation bar, hover of the main button</text>
+<text x="320" y="282" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >--ink  --nav-bg  --accent-hover</text>
+<rect x="600" y="140" width="260" height="120" rx="6" fill="#F3F3F3" stroke="#608BA6" stroke-width="1"/>
+<text x="616" y="176" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#313030" text-anchor="start" >Background</text>
+<text x="616" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#313030" text-anchor="start" >#F3F3F3</text>
+<text x="616" y="246" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >Page, table heads, soft separators</text>
+<text x="600" y="282" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >--bg  --surface-alt  --border-soft</text>
+<rect x="880" y="140" width="260" height="120" rx="6" fill="#FFFFFF" stroke="#608BA6" stroke-width="1"/>
+<text x="896" y="176" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600" fill="#313030" text-anchor="start" >Surface</text>
+<text x="896" y="200" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="400" fill="#313030" text-anchor="start" >#FFFFFF</text>
+<text x="896" y="246" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >Cards, fields, dialogs</text>
+<text x="880" y="282" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >--surface</text>
+<text x="40" y="332" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">DERIVED - tints and overlays (computed from the base)</text>
+<rect x="40" y="348" width="208" height="64" rx="6" fill="#E9EFF3" stroke="#608BA6" stroke-width="1"/>
+<text x="52" y="372" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#313030" text-anchor="start" >accent-tint</text>
+<text x="52" y="392" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >rgba(96,139,166,.14) = #E9EFF3</text>
+<text x="40" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#608BA6" text-anchor="start" >Hover of a clickable row, selected row</text>
+<rect x="264" y="348" width="208" height="64" rx="6" fill="#ECF1F4" stroke="#608BA6" stroke-width="1"/>
+<text x="276" y="372" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#313030" text-anchor="start" >badge tint 12 %</text>
+<text x="276" y="392" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >#ECF1F4 (PARTIAL)</text>
+<text x="264" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#608BA6" text-anchor="start" >Background of a status badge</text>
+<rect x="488" y="348" width="208" height="64" rx="6" fill="#EFF3F6" stroke="#608BA6" stroke-width="1"/>
+<text x="500" y="372" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#313030" text-anchor="start" >alert tint 10 %</text>
+<text x="500" y="392" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >#EFF3F6 (info)</text>
+<text x="488" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#608BA6" text-anchor="start" >Background of a message</text>
+<rect x="712" y="348" width="208" height="64" rx="6" fill="#E6E6E6" stroke="#608BA6" stroke-width="1"/>
+<text x="724" y="372" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#313030" text-anchor="start" >chart grid</text>
+<text x="724" y="392" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >rgba(49,48,48,.12) = #E6E6E6</text>
+<text x="712" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#608BA6" text-anchor="start" >Hairline grid of the charts</text>
+<rect x="936" y="348" width="208" height="64" rx="6" fill="#E2EAEF" stroke="#608BA6" stroke-width="1"/>
+<text x="948" y="372" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" fill="#313030" text-anchor="start" >focus ring</text>
+<text x="948" y="392" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >rgba(96,139,166,.18) = #E2EAEF</text>
+<text x="936" y="430" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#608BA6" text-anchor="start" >3 px ring around a focused field</text>
+<text x="40" y="480" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">STATUS SCALE - meaning, never decoration (always with an icon and a label)</text>
+<rect x="40" y="496" width="208" height="86" rx="6" fill="#0CA30C"/>
+<g transform="translate(56 512) scale(1.3750)" fill="#FFFFFF"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></g>
+<text x="90" y="530" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="start" >Done</text>
+<text x="56" y="560" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="start" >#0CA30C</text>
+<text x="42" y="602" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >COMPLETED</text>
+<text x="42" y="615" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >VALIDATED</text>
+<text x="42" y="628" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >ACTIVE</text>
+<text x="42" y="641" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >SUCCESS</text>
+<rect x="264" y="496" width="208" height="86" rx="6" fill="#608BA6"/>
+<g transform="translate(280 512) scale(1.3750)" fill="#FFFFFF"><path d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"/></g>
+<text x="314" y="530" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="start" >In progress</text>
+<text x="280" y="560" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="start" >#608BA6</text>
+<text x="266" y="602" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >PARTIAL</text>
+<rect x="488" y="496" width="208" height="86" rx="6" fill="#FAB219"/>
+<g transform="translate(504 512) scale(1.3750)" fill="#313030"><path d="M2.5 15a.5.5 0 1 1 0-1h1v-1a4.5 4.5 0 0 1 2.557-4.06c.29-.139.443-.377.443-.59v-.7c0-.213-.154-.451-.443-.59A4.5 4.5 0 0 1 3.5 3V2h-1a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-1v1a4.5 4.5 0 0 1-2.557 4.06c-.29.139-.443.377-.443.59v.7c0 .213.154.451.443.59A4.5 4.5 0 0 1 12.5 13v1h1a.5.5 0 0 1 0 1zm2-13v1c0 .537.12 1.045.337 1.5h6.326c.216-.455.337-.963.337-1.5V2zm3 6.35c0 .701-.478 1.236-1.011 1.492A3.5 3.5 0 0 0 4.5 13s.866-1.299 3-1.48zm1 0v3.17c2.134.181 3 1.48 3 1.48a3.5 3.5 0 0 0-1.989-3.158C8.978 9.586 8.5 9.052 8.5 8.351z"/></g>
+<text x="538" y="530" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#313030" text-anchor="start" >Waiting</text>
+<text x="504" y="560" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#313030" text-anchor="start" >#FAB219</text>
+<text x="490" y="602" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >PENDING GP VALIDATION</text>
+<text x="490" y="615" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >PENDING VALIDATION</text>
+<rect x="712" y="496" width="208" height="86" rx="6" fill="#D03B3B"/>
+<g transform="translate(728 512) scale(1.3750)" fill="#FFFFFF"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/></g>
+<text x="762" y="530" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="start" >Problem</text>
+<text x="728" y="560" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="start" >#D03B3B</text>
+<text x="714" y="602" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >NOT RESOLVED</text>
+<text x="714" y="615" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >FAILURE</text>
+<rect x="936" y="496" width="208" height="86" rx="6" fill="#898781"/>
+<g transform="translate(952 512) scale(1.3750)" fill="#FFFFFF"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/></g>
+<text x="986" y="530" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="start" >None / off</text>
+<text x="952" y="560" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#FFFFFF" text-anchor="start" >#898781</text>
+<text x="938" y="602" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >NOT MATCHED</text>
+<text x="938" y="615" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >INACTIVE</text>
+<text x="938" y="628" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10" font-weight="400" fill="#313030" text-anchor="start" >IGNORED</text>
+<text x="40" y="664" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="400" fill="#313030" text-anchor="start" >--status-done  --status-progress  --status-waiting  --status-problem  --status-none</text>
+<text x="40" y="692" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">GP INVOICE CHIPS - fixed order, so a GP keeps its colour</text>
+<rect x="40" y="708" width="12" height="12" rx="2" fill="#608BA6"/>
+<text x="62" y="719" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#313030" text-anchor="start" >1st, 3rd, 5th, 7th GP invoice of the payment  (#608BA6)</text>
+<rect x="600" y="708" width="12" height="12" rx="2" fill="#313030"/>
+<text x="622" y="719" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#313030" text-anchor="start" >2nd, 4th, 6th, 8th and the following  (#313030)</text>
+<text x="40" y="768" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">CONTRAST - what is allowed (WCAG 2.2, ratio on white)</text>
+<text x="40" y="788" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#313030" text-anchor="start" >Ink on white</text>
+<text x="260" y="788" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#313030" text-anchor="start" >13.16</text>
+<text x="330" y="788" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#608BA6" text-anchor="start" >AA / AAA - all text</text>
+<text x="40" y="806" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#313030" text-anchor="start" >Accent on white</text>
+<text x="260" y="806" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#313030" text-anchor="start" >3.66</text>
+<text x="330" y="806" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#608BA6" text-anchor="start" >Borders, icons, large text only (below 4.5 for small text)</text>
+<text x="40" y="824" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#313030" text-anchor="start" >White on accent (button)</text>
+<text x="260" y="824" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#313030" text-anchor="start" >3.66</text>
+<text x="330" y="824" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#608BA6" text-anchor="start" >Large / bold text only - see proposal in the charte</text>
+<text x="40" y="842" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#313030" text-anchor="start" >Red on white</text>
+<text x="260" y="842" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#313030" text-anchor="start" >4.80</text>
+<text x="330" y="842" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#608BA6" text-anchor="start" >AA - also the danger button</text>
+<text x="40" y="860" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#313030" text-anchor="start" >Green on white</text>
+<text x="260" y="860" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#313030" text-anchor="start" >3.35</text>
+<text x="330" y="860" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#608BA6" text-anchor="start" >Icons and borders only; the text stays in ink</text>
+<text x="40" y="878" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#313030" text-anchor="start" >Yellow on white</text>
+<text x="260" y="878" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#313030" text-anchor="start" >1.83</text>
+<text x="330" y="878" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#608BA6" text-anchor="start" >Never as text; border, tint and icon with an ink label</text>
+</svg>

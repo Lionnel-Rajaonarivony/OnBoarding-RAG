@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="900" viewBox="0 0 1180 900">
+<rect width="1180" height="900" fill="#F3F3F3"/>
+<text x="40" y="54" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="600" fill="#313030" text-anchor="start" >Invoice Manager - Statuses and messages</text>
+<text x="40" y="78" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#608BA6" text-anchor="start" >Same shape for every status; colour on the border, a light tint and the icon. The text stays in ink and in capitals.</text>
+<text x="40" y="124" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">PAYMENT STATUS</text>
+<rect x="40" y="138" width="120.7" height="24" rx="4" fill="#F1F1F0" stroke="#898781" stroke-width="1"/>
+<g transform="translate(48 143) scale(0.8750)" fill="#898781"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/></g>
+<text x="68" y="154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >NOT MATCHED</text>
+<rect x="174.7" y="138" width="197.7" height="24" rx="4" fill="#FEF6E3" stroke="#FAB219" stroke-width="1"/>
+<g transform="translate(182.7 143) scale(0.8750)" fill="#FAB219"><path d="M2.5 15a.5.5 0 1 1 0-1h1v-1a4.5 4.5 0 0 1 2.557-4.06c.29-.139.443-.377.443-.59v-.7c0-.213-.154-.451-.443-.59A4.5 4.5 0 0 1 3.5 3V2h-1a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-1v1a4.5 4.5 0 0 1-2.557 4.06c-.29.139-.443.377-.443.59v.7c0 .213.154.451.443.59A4.5 4.5 0 0 1 12.5 13v1h1a.5.5 0 0 1 0 1zm2-13v1c0 .537.12 1.045.337 1.5h6.326c.216-.455.337-.963.337-1.5V2zm3 6.35c0 .701-.478 1.236-1.011 1.492A3.5 3.5 0 0 0 4.5 13s.866-1.299 3-1.48zm1 0v3.17c2.134.181 3 1.48 3 1.48a3.5 3.5 0 0 0-1.989-3.158C8.978 9.586 8.5 9.052 8.5 8.351z"/></g>
+<text x="202.7" y="154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >PENDING GP VALIDATION</text>
+<rect x="386.4" y="138" width="89.9" height="24" rx="4" fill="#ECF1F4" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(394.4 143) scale(0.8750)" fill="#608BA6"><path d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"/></g>
+<text x="414.4" y="154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >PARTIAL</text>
+<rect x="490.29999999999995" y="138" width="128.4" height="24" rx="4" fill="#F9E7E7" stroke="#D03B3B" stroke-width="1"/>
+<g transform="translate(498.29999999999995 143) scale(0.8750)" fill="#D03B3B"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/></g>
+<text x="518.3" y="154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >NOT RESOLVED</text>
+<rect x="632.6999999999999" y="138" width="105.3" height="24" rx="4" fill="#E2F4E2" stroke="#0CA30C" stroke-width="1"/>
+<g transform="translate(640.6999999999999 143) scale(0.8750)" fill="#0CA30C"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></g>
+<text x="660.6999999999999" y="154" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >COMPLETED</text>
+<text x="40" y="198" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">GP INVOICE STATUS</text>
+<rect x="40" y="212" width="174.6" height="24" rx="4" fill="#FEF6E3" stroke="#FAB219" stroke-width="1"/>
+<g transform="translate(48 217) scale(0.8750)" fill="#FAB219"><path d="M2.5 15a.5.5 0 1 1 0-1h1v-1a4.5 4.5 0 0 1 2.557-4.06c.29-.139.443-.377.443-.59v-.7c0-.213-.154-.451-.443-.59A4.5 4.5 0 0 1 3.5 3V2h-1a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-1v1a4.5 4.5 0 0 1-2.557 4.06c-.29.139-.443.377-.443.59v.7c0 .213.154.451.443.59A4.5 4.5 0 0 1 12.5 13v1h1a.5.5 0 0 1 0 1zm2-13v1c0 .537.12 1.045.337 1.5h6.326c.216-.455.337-.963.337-1.5V2zm3 6.35c0 .701-.478 1.236-1.011 1.492A3.5 3.5 0 0 0 4.5 13s.866-1.299 3-1.48zm1 0v3.17c2.134.181 3 1.48 3 1.48a3.5 3.5 0 0 0-1.989-3.158C8.978 9.586 8.5 9.052 8.5 8.351z"/></g>
+<text x="68" y="228" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >PENDING VALIDATION</text>
+<rect x="228.6" y="212" width="105.3" height="24" rx="4" fill="#E2F4E2" stroke="#0CA30C" stroke-width="1"/>
+<g transform="translate(236.6 217) scale(0.8750)" fill="#0CA30C"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></g>
+<text x="256.6" y="228" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >VALIDATED</text>
+<text x="40" y="272" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">USER STATUS</text>
+<rect x="40" y="286" width="82.2" height="24" rx="4" fill="#E2F4E2" stroke="#0CA30C" stroke-width="1"/>
+<g transform="translate(48 291) scale(0.8750)" fill="#0CA30C"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></g>
+<text x="68" y="302" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >ACTIVE</text>
+<rect x="136.2" y="286" width="97.6" height="24" rx="4" fill="#F1F1F0" stroke="#898781" stroke-width="1"/>
+<g transform="translate(144.2 291) scale(0.8750)" fill="#898781"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8"/></g>
+<text x="164.2" y="302" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >INACTIVE</text>
+<text x="40" y="346" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">AUDIT AND IMPORT</text>
+<rect x="40" y="360" width="89.9" height="24" rx="4" fill="#E2F4E2" stroke="#0CA30C" stroke-width="1"/>
+<g transform="translate(48 365) scale(0.8750)" fill="#0CA30C"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></g>
+<text x="68" y="376" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >SUCCESS</text>
+<rect x="143.9" y="360" width="89.9" height="24" rx="4" fill="#F9E7E7" stroke="#D03B3B" stroke-width="1"/>
+<g transform="translate(151.9 365) scale(0.8750)" fill="#D03B3B"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/></g>
+<text x="171.9" y="376" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >FAILURE</text>
+<rect x="247.8" y="360" width="89.9" height="24" rx="4" fill="#F1F1F0" stroke="#898781" stroke-width="1"/>
+<g transform="translate(255.8 365) scale(0.8750)" fill="#898781"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M11.354 4.646a.5.5 0 0 0-.708 0l-6 6a.5.5 0 0 0 .708.708l6-6a.5.5 0 0 0 0-.708"/></g>
+<text x="275.8" y="376" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >IGNORED</text>
+<text x="40" y="420" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">COUNT, CURRENCY AND FILTER CHIPS (same shape, neutral colours)</text>
+<rect x="40" y="434" width="30.4" height="24" rx="4" fill="#F3F3F3" stroke="#608BA6" stroke-width="1"/>
+<text x="48" y="450" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >12</text>
+<rect x="84.4" y="434" width="37.6" height="24" rx="4" fill="#F3F3F3" stroke="#608BA6" stroke-width="1"/>
+<text x="92.4" y="450" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >USD</text>
+<rect x="136.0" y="434" width="188.8" height="24" rx="4" fill="#FFFFFF" stroke="#608BA6" stroke-width="1"/>
+<text x="144.0" y="450" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#313030" text-anchor="start" >Client: Acme - CID001  x</text>
+<rect x="358.8" y="428" width="170" height="36" rx="18" fill="#FFFFFF" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(372.8 439) scale(0.8750)" fill="#608BA6"><path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m.256 7a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z"/>
+  <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708"/></g>
+<text x="394.8" y="451" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#313030" text-anchor="start" >Without client</text>
+<rect x="548.8" y="428" width="170" height="36" rx="18" fill="#E9EFF3" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(562.8 439) scale(0.8750)" fill="#608BA6"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></g>
+<text x="584.8" y="451" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#313030" text-anchor="start" >Without client</text>
+<text x="358.79999999999995" y="482" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#608BA6" text-anchor="start" >toggle chip: off</text>
+<text x="548.8" y="482" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#608BA6" text-anchor="start" >toggle chip: on</text>
+<text x="40" y="516" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">MESSAGES - success, info, warning, error (colour on the border, tint and icon; text in ink)</text>
+<rect x="40" y="532" width="1100" height="40" rx="6" fill="#E7F6E7" stroke="#0CA30C" stroke-width="1"/>
+<rect x="40" y="532" width="4" height="40" rx="2" fill="#0CA30C"/>
+<g transform="translate(58 544) scale(1.0000)" fill="#0CA30C"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></g>
+<text x="86" y="557" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#313030" text-anchor="start" >Client Acme created.</text>
+<rect x="40" y="584" width="1100" height="40" rx="6" fill="#EFF3F6" stroke="#608BA6" stroke-width="1"/>
+<rect x="40" y="584" width="4" height="40" rx="2" fill="#608BA6"/>
+<g transform="translate(58 596) scale(1.0000)" fill="#608BA6"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></g>
+<text x="86" y="609" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#313030" text-anchor="start" >Validated: saving a change sends it back to pending validation.</text>
+<rect x="40" y="636" width="1100" height="40" rx="6" fill="#FEF7E8" stroke="#FAB219" stroke-width="1"/>
+<rect x="40" y="636" width="4" height="40" rx="2" fill="#FAB219"/>
+<g transform="translate(58 648) scale(1.0000)" fill="#FAB219"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/></g>
+<text x="86" y="661" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#313030" text-anchor="start" >Matching blocked: this payment has no invoice amount yet, so the status stays NOT MATCHED.</text>
+<rect x="40" y="688" width="1100" height="40" rx="6" fill="#FAEBEB" stroke="#D03B3B" stroke-width="1"/>
+<rect x="40" y="688" width="4" height="40" rx="2" fill="#D03B3B"/>
+<g transform="translate(58 700) scale(1.0000)" fill="#D03B3B"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/></g>
+<text x="86" y="713" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#313030" text-anchor="start" >Client Acme cannot be deleted: it is used by payments. Delete these payments or give them another client first.</text>
+<text x="40" y="760" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#608BA6" text-anchor="start" letter-spacing="1">BUTTONS</text>
+<rect x="40" y="776" width="86.4" height="36" rx="6" fill="#608BA6" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(54 786) scale(0.9375)" fill="#FFFFFF"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/></g>
+<text x="78" y="799" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start" >Save</text>
+<rect x="140.4" y="776" width="101.6" height="36" rx="6" fill="#608BA6" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(154.4 786) scale(0.9375)" fill="#FFFFFF"><path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5zm1 .5v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2z"/></g>
+<text x="178.4" y="799" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start" >Filter</text>
+<rect x="256.0" y="776" width="101.6" height="36" rx="6" fill="#FFFFFF" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(270.0 786) scale(0.9375)" fill="#313030"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+  <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/></g>
+<text x="294.0" y="799" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#313030" text-anchor="start" >Cancel</text>
+<rect x="371.6" y="776" width="139.6" height="36" rx="6" fill="#FFFFFF" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(385.6 786) scale(0.9375)" fill="#313030"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></g>
+<text x="409.6" y="799" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#313030" text-anchor="start" >New payment</text>
+<rect x="525.2" y="776" width="101.6" height="36" rx="6" fill="#D03B3B" stroke="#D03B3B" stroke-width="1"/>
+<g transform="translate(539.2 786) scale(0.9375)" fill="#FFFFFF"><path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/></g>
+<text x="563.2" y="799" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF" text-anchor="start" >Delete</text>
+<rect x="40" y="830" width="128" height="32" rx="6" fill="#FFFFFF" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(74 839) scale(0.8750)" fill="#313030"><path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+  <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/></g>
+<text x="96" y="850" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#313030" text-anchor="start" >Edit</text>
+<rect x="180" y="830" width="128" height="32" rx="6" fill="#FFFFFF" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(214 839) scale(0.8750)" fill="#313030"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+  <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/></g>
+<text x="236" y="850" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#313030" text-anchor="start" >View</text>
+<rect x="320" y="830" width="128" height="32" rx="6" fill="#FFFFFF" stroke="#608BA6" stroke-width="1"/>
+<g transform="translate(354 839) scale(0.8750)" fill="#313030"><path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/></g>
+<text x="376" y="850" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#313030" text-anchor="start" >Delete</text>
+<text x="472" y="850" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#608BA6" text-anchor="start" >row actions: same width (128 px) and height (32 px)</text>
+</svg>

@@ -3,63 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Datamine Learning Assistant</title>
+  <title>Learning assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">◆</span>
-      <div>
-        <h1>Learning Assistant</h1>
-        <p class="tagline">Answers from official Datamine material, with sources</p>
-      </div>
+  <a class="skip-link" href="#question">Skip to the question</a>
+
+  <nav class="app-nav" aria-label="Main">
+    <div class="app-nav-inner">
+      <img class="app-logo" src="/assets/images/datamine-logo.png" alt="Datamine">
+      <span id="health" class="nav-health" role="status">
+        <span class="icon i-circle" aria-hidden="true"></span><span class="health-text">Checking the server…</span>
+      </span>
     </div>
-    <div class="controls">
-      <label class="field">
-        <span class="sr-only">Product</span>
-        <select id="product" aria-label="Product"></select>
-      </label>
-      <label class="toggle" title="Show search queries, scores and all retrieved passages">
-        <input type="checkbox" id="debug"> <span>Details</span>
-      </label>
-      <button id="new-chat" class="ghost" type="button">New conversation</button>
-      <span id="health" class="health" title="Checking server…"><span class="dot"></span><span class="health-text">…</span></span>
+  </nav>
+
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="page-title">
+        <span class="title-icon" aria-hidden="true"><span class="icon i-info-circle"></span></span>
+        <div>
+          <h1>Learning assistant</h1>
+          <p class="page-description">Answers from official Datamine material, with their sources.</p>
+        </div>
+      </div>
+      <div class="page-actions">
+        <label class="inline-field">
+          <span>Product</span>
+          <select id="product" class="form-select"></select>
+        </label>
+        <label class="toggle-chip" title="Show the search queries, scores and every retrieved passage">
+          <input type="checkbox" id="debug">
+          <span class="icon i-eye" aria-hidden="true"></span><span>Retrieval details</span>
+        </label>
+        <button id="new-chat" class="btn btn-new" type="button">
+          <span class="icon i-plus-lg" aria-hidden="true"></span>New conversation
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="thread" class="thread">
-    <section id="welcome" class="welcome">
-      <h2>What would you like to learn about <span class="product-name">CCLAS</span>?</h2>
-      <p>Ask in plain words. Every answer comes from the product documentation, brochure and
-        official videos, and cites its sources as <span class="cite-demo">1</span>. If the material
-        doesn't cover your question, the assistant will say so.</p>
-      <div id="starters" class="starters"></div>
-      <p class="hint">Answers take about a minute and a half on this machine; you can watch them being written.</p>
+    <section id="welcome" class="content-card welcome">
+      <div class="card-toolbar">
+        <h2>What would you like to learn about <span class="product-name">CCLAS</span>?</h2>
+      </div>
+      <div class="card-body">
+        <p>Ask in plain words. Every answer comes from the product documentation, brochure and
+          official videos, and cites its sources as <span class="nowrap"><span class="cite cite-demo">1</span>.</span> If the material
+          does not cover your question, the assistant says so.</p>
+        <p class="caption">Answers take about a minute and a half on this machine. The answer appears as it is written.</p>
+        <h3 class="micro-label">Suggested questions</h3>
+        <div id="starters" class="starters"></div>
+      </div>
     </section>
   </main>
 
   <form id="composer" class="composer" autocomplete="off">
-    <textarea id="question" rows="1" maxlength="2000" placeholder="Ask a question…  (Enter to send, Shift+Enter for a new line)" aria-label="Your question"></textarea>
-    <button id="send" type="submit" class="primary">Ask</button>
-    <button id="stop" type="button" class="danger" hidden>Stop</button>
+    <div class="composer-inner">
+      <label class="form-label" for="question">Your question</label>
+      <div class="composer-row">
+        <textarea id="question" class="form-control" rows="1" maxlength="2000"
+                  aria-describedby="question-help"></textarea>
+        <button id="send" type="submit" class="btn btn-primary">Ask</button>
+        <button id="stop" type="button" class="btn btn-light" hidden>
+          <span class="icon i-x-circle" aria-hidden="true"></span>Stop
+        </button>
+      </div>
+      <p id="question-help" class="form-help">Enter sends the question. Shift+Enter starts a new line.</p>
+    </div>
   </form>
+
+  <footer class="app-footer">Datamine Learning Assistant © 2026 · educational prototype</footer>
 
   <template id="tpl-user">
     <article class="msg user"><div class="bubble"></div></article>
   </template>
 
   <template id="tpl-assistant">
-    <article class="msg assistant">
-      <div class="status"><span class="spinner" aria-hidden="true"></span><span class="status-text" role="status">Starting…</span><span class="elapsed"></span></div>
-      <div class="answer"></div>
+    <article class="msg assistant content-card">
+      <div class="card-body">
+        <div class="status">
+          <span class="status-badge" data-status="progress"><span class="icon" aria-hidden="true"></span><span class="status-word">In progress</span></span>
+          <span class="status-text" role="status">Starting…</span>
+          <span class="elapsed"></span>
+        </div>
+        <div class="answer"></div>
+        <div class="notes"></div>
+      </div>
       <section class="sources" hidden>
-        <h3>Sources</h3>
+        <h3 class="micro-label">Sources</h3>
         <ol class="source-list"></ol>
       </section>
-      <details class="details" hidden>
-        <summary>Retrieval details</summary>
-        <div class="details-body"></div>
+      <details class="panel details" hidden>
+        <summary><span class="icon i-eye" aria-hidden="true"></span>Retrieval details<span class="icon i-chevron-down panel-chevron" aria-hidden="true"></span></summary>
+        <div class="panel-body details-body"></div>
       </details>
     </article>
   </template>

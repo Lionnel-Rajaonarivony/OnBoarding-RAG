@@ -21,12 +21,15 @@ const STARTERS = {
   ],
   default: ["What is this product used for?", "Where can I get help or training?"],
 };
+// stage -> [status of the badge (charter §3.5), badge word, explanation]
 const STAGES = {
-  queued: "Waiting: the assistant is answering another question…",
-  planning: "Understanding your question…",
-  generating: "Writing the answer…",
+  queued: ["waiting", "Queued", "The assistant is answering another question. Yours starts next."],
+  planning: ["progress", "In progress", "Understanding the question and searching the material…"],
+  checking: ["progress", "In progress", "Checking the material…"],
+  generating: ["progress", "In progress", "Writing the answer…"],
 };
 const TYPE_LABEL = { docs: "Docs", video: "Video", brochure: "Brochure" };
+const CARET = "\uE000";            // private-use character: never in real text
 
 let history = [];                            // [{question, answer}]
 let controller = null;                       // AbortController of the running request
@@ -99,21 +102,33 @@ function addAssistantMessage() {
   };
 }
 
-function setStatus(msg, text) {
+function setStatus(msg, stage) {
+  const [status, word, text] = STAGES[stage] || ["progress", "In progress", stage];
+  $(".status-badge", msg.node).dataset.status = status;
+  $(".status-word", msg.node).textContent = word;
   $(".status-text", msg.node).textContent = text;
+}
+
+/** A charter message box (§8.9): kind = info | warning | danger | success. */
+function addNote(msg, kind, text) {
+  const p = document.createElement("p");
+  p.className = `alert alert-${kind}`;
+  p.textContent = text;
+  $(".notes", msg.node).appendChild(p);
 }
 
 function renderAnswer(msg, streaming) {
   const follow = nearBottom();
-  $(".answer", msg.node).innerHTML = renderMarkdown(msg.text, msg.hits.length) +
-    (streaming ? '<span class="caret" aria-hidden="true"></span>' : "");
+  // A private-use character marks the end of the text, so the caret lands inside the last paragraph.
+  const html = renderMarkdown(msg.text + (streaming ? CARET : ""), msg.hits.length);
+  $(".answer", msg.node).innerHTML = html.replace(CARET, '<span class="caret" aria-hidden="true"></span>');
   if (follow) scrollToBottom();
 }
 
 function sourceItem(hit) {
   const li = document.createElement("li");
   li.dataset.n = hit.n;
-  li.innerHTML = `<span class="n">[${hit.n}]</span><span class="badge ${hit.source_type}">${TYPE_LABEL[hit.source_type] || hit.source_type}</span>`;
+  li.innerHTML = `<span class="cite">${hit.n}</span><span class="type-badge">${escapeHtml(TYPE_LABEL[hit.source_type] || hit.source_type)}</span>`;
   const a = document.createElement("a");
   a.href = hit.url; a.target = "_blank"; a.rel = "noopener";
   a.textContent = hit.label;
@@ -133,7 +148,7 @@ function renderSources(msg, cited) {
 function renderDetails(msg, r) {
   const body = $(".details-body", msg.node);
   const queries = r.queries.map(q => `<li>${escapeHtml(q)}</li>`).join("");
-  const gateOk = r.sufficient ? "passes" : "below the threshold: not answered";
+  const gateOk = r.sufficient ? "above the threshold: answered" : "below the threshold: not answered";
   body.innerHTML = `
     <dl class="kv">
       <dt>Understood as</dt><dd>${escapeHtml(r.standalone)}</dd>
@@ -145,8 +160,8 @@ function renderDetails(msg, r) {
     div.className = "hit";
     div.innerHTML = `
       <div class="hit-head">
-        <strong>[${h.n}]</strong>
-        <span class="badge ${h.source_type}">${TYPE_LABEL[h.source_type] || h.source_type}</span>
+        <span class="cite">${h.n}</span>
+        <span class="type-badge">${escapeHtml(TYPE_LABEL[h.source_type] || h.source_type)}</span>
         <span class="score-bar" title="cosine similarity ${h.score}"><span style="width:${Math.max(0, Math.min(1, h.score)) * 100}%"></span></span>
         <code>${h.score.toFixed(3)}</code><code>${escapeHtml(h.via)}</code>
       </div>
@@ -198,14 +213,15 @@ async function ask(question) {
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
-      throw new Error(typeof err.detail === "string" ? err.detail : `Server error ${res.status}`);
+      throw new Error(`Question not sent: ${typeof err.detail === "string" ? err.detail
+        : `the server answered ${res.status}`}. Check the question and try again.`);
     }
     for await (const { event, data } of sseEvents(res)) {
-      if (event === "status") setStatus(msg, STAGES[data.stage] || data.stage);
+      if (event === "status") setStatus(msg, data.stage);
       else if (event === "retrieval") {
         msg.hits = data.hits;
         renderDetails(msg, data);
-        if (!data.sufficient) setStatus(msg, "Checking the material…");
+        if (!data.sufficient) setStatus(msg, "checking");
       } else if (event === "token") {
         msg.text += data.text;
         renderAnswer(msg, true);
@@ -217,31 +233,31 @@ async function ask(question) {
         renderSources(msg, data.cited);
         if (data.refused) {
           msg.node.classList.add("refused");
-          $(".answer", msg.node).insertAdjacentHTML("beforeend",
-            `<p class="meta">${data.refused_by_gate
-              ? "Nothing in the material matched this question closely enough, so no answer was generated."
-              : "The retrieved passages did not cover this question."} Try rephrasing with product terms, or ask about a related topic.</p>`);
+          addNote(msg, "warning", (data.refused_by_gate
+            ? "No answer generated: nothing in the material matches this question closely enough."
+            : "No answer given: the retrieved passages do not cover this question.")
+            + " Rephrase it with product terms, or ask about a related topic.");
         } else if (!data.cited.length) {
-          $(".answer", msg.node).insertAdjacentHTML("beforeend",
-            '<p class="meta">This answer cites no passage: check it against the retrieval details below.</p>');
+          addNote(msg, "info", "This answer cites no passage. Check it against the retrieval details.");
         }
         $(".status", msg.node).hidden = true;
-        $(".answer", msg.node).insertAdjacentHTML("beforeend", `<p class="meta">Answered in ${fmtSeconds(secs)}</p>`);
+        $(".notes", msg.node).insertAdjacentHTML("beforeend", `<p class="caption">Answered in ${fmtSeconds(secs)}.</p>`);
         history.push({ question, answer: data.answer });
       } else if (event === "error") {
         throw new Error(data.message);
       }
     }
-    if (!finished) throw new Error("The connection closed before the answer was complete.");
+    if (!finished) throw new Error("Answer incomplete: the connection to the server closed. Check that the server is running, then ask again.");
   } catch (e) {
     msg.stopTimer();
     $(".status", msg.node).hidden = true;
     if (e.name === "AbortError") {
       renderAnswer(msg, false);
-      $(".answer", msg.node).insertAdjacentHTML("beforeend", '<p class="meta">Stopped.</p>');
+      addNote(msg, "info", "Answer stopped. Ask again to get a complete answer.");
     } else {
       msg.node.classList.add("error");
-      $(".answer", msg.node).insertAdjacentHTML("beforeend", `<p class="meta">⚠ ${escapeHtml(e.message)}</p>`);
+      renderAnswer(msg, false);
+      addNote(msg, "danger", e.message);
     }
   } finally {
     controller = null;
@@ -262,15 +278,21 @@ async function checkHealth() {
     const r = await fetch("/api/health");
     if (!r.ok) throw new Error();
     const d = await r.json();
-    h.className = "health " + (d.llm_busy ? "busy" : "ok");
-    $(".health-text", h).textContent = d.llm_busy ? "busy" : "ready";
     const total = d.chunks.reduce((n, c) => n + c.chunks, 0);
-    h.title = `${d.llm_model} · ${total.toLocaleString()} passages indexed`;
+    setHealth(d.llm_busy ? "waiting" : "done", d.llm_busy ? "Busy: answering a question" : "Ready",
+              `${d.llm_model} · ${total.toLocaleString("en-US")} passages indexed`);
   } catch {
-    h.className = "health down";
-    $(".health-text", h).textContent = "offline";
-    h.title = "The API is not reachable";
+    setHealth("problem", "Offline", "The API is not reachable. Start it with scripts/serve.py.");
   }
+}
+
+function setHealth(status, text, title) {
+  const h = els.health, icon = $(".icon", h);
+  if (h.dataset.status === status && $(".health-text", h).textContent === text) return;   // no repeat announcements
+  h.dataset.status = status;
+  icon.className = "icon " + { done: "i-check-circle-fill", waiting: "i-hourglass-split", problem: "i-x-circle-fill" }[status];
+  $(".health-text", h).textContent = text;
+  h.title = title;
 }
 
 async function loadProducts() {
@@ -297,7 +319,8 @@ function onProductChange() {
   els.starters.innerHTML = "";
   for (const q of STARTERS[p] || STARTERS.default) {
     const b = document.createElement("button");
-    b.type = "button"; b.textContent = q;
+    b.type = "button"; b.className = "btn btn-light";
+    b.innerHTML = `<span>${escapeHtml(q)}</span><span class="icon i-chevron-right" aria-hidden="true"></span>`;
     b.addEventListener("click", () => submit(q));
     els.starters.appendChild(b);
   }

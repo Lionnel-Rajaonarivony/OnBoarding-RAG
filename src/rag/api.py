@@ -13,7 +13,8 @@ Endpoints (interactive docs at /docs):
                                 error     {"message"}
   GET  /api/source-file       the local PDF files named in product configs (for brochure links)
 
-The UI (web/) is served at /. Run with: python -I scripts/serve.py
+The UI (web/) is served at /, and the Datamine graphic charter's assets (logo, icons)
+at /assets. Run with: python -I scripts/serve.py
 """
 import asyncio
 import json
@@ -38,6 +39,7 @@ from .store import PostgresStore, SearchHit
 
 log = logging.getLogger("rag.api")
 WEB_DIR = ROOT / "web"
+ASSETS_DIR = ROOT / "charte-graphique" / "charte-graphique" / "assets"   # logo + icons of the charter
 
 # One local GPU: running two LLM calls at once only makes both slower (and can
 # exhaust VRAM), so LLM work is serialised. Retrieval-only requests don't wait.
@@ -225,8 +227,8 @@ def ask_stream(req: AskRequest, request: Request):
             log.info("stream cancelled by client")
         except Exception:
             log.exception("ask/stream failed")
-            events.put(("error", {"message": "The assistant failed to answer. "
-                                             "Check that Ollama and PostgreSQL are running."}))
+            events.put(("error", {"message": "Answer not generated: the assistant failed. "
+                                             "Check that Ollama and PostgreSQL are running, then ask again."}))
         finally:
             events.put(None)
 
@@ -268,5 +270,9 @@ def source_file(path: str = Query(..., max_length=500)):
     return FileResponse(f, media_type="application/pdf" if f.suffix == ".pdf" else None)
 
 
+if ASSETS_DIR.is_dir():                       # before "/", which would otherwise catch /assets
+    app.mount("/assets", StaticFiles(directory=ASSETS_DIR), name="assets")
+else:
+    log.warning("graphic charter assets not found at %s: the UI will have no logo or icons", ASSETS_DIR)
 if WEB_DIR.is_dir():
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

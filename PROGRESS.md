@@ -265,3 +265,25 @@ Full-answer run (hybrid, before the floor), 34 questions:
   Report: `eval/results/20261113-095637-full-hybrid.md`.
 - **YouTube:** still rate-limited, so 16 of 27 videos are ingested. The re-run was a no-op, as designed.
 - **New limitation found while testing the API:** a bare identifier ("clsBOProduct") is refused, with a vector score of 0.65, and its exact keyword match is cut by the 0.70 floor. Phrased as a question it works. A candidate fix is in [docs/evaluation.md](docs/evaluation.md).
+
+## 10. Update: web interface on the Datamine graphic charter
+- **Source:** the charter in `charte-graphique/charte-graphique/`. Its `assets/` folder is served by the API at `/assets` and used as is, with no copies: the logo plus Bootstrap Icons SVGs drawn with a CSS mask so they take the text colour.
+- **`web/` rebuilt on the charter:**
+  - tokens (§16.2) and Inter 400/600;
+  - dark navigation bar with the logo, and a page header with a title icon;
+  - cards, buttons and the toggle pill;
+  - status badges for the answer stage and the server health;
+  - message boxes for refusals and errors, with charter wording;
+  - a collapsible panel for the retrieval details.
+- **Dropped:** dark mode (charter D19). **Added:**
+  - visible focus (D3);
+  - skip link;
+  - support for reduced motion;
+  - a visible label and help text for the question field.
+- **Fixed on the way:** the streaming caret sat on its own line under the text, and now stays at the end of the last line.
+- **Checked** with headless Edge screenshots at 1440, 768 and 390 px:
+  - an answer with sources and an open details panel;
+  - a refusal;
+  - the queued and streaming states;
+  - a real question submitted through the page.
+- **Open decision for the charter owner (D2):** secondary text and the primary button use `#608BA6`, which is 3.66:1 against white and below WCAG AA for small text. The charter proposes `#4D6F85`.
