@@ -1,0 +1,91 @@
+# CCLAS RAG Prototype
+
+A question-answering assistant that helps new Datamine employees learn **CCLAS**, Datamine's laboratory information management system (LIMS). It answers **only from Datamine's own material**, cites its sources, and says plainly when that material doesn't contain the answer.
+
+It runs entirely on a local machine: Python, [Ollama](https://ollama.com) for the models, and PostgreSQL with pgvector for storage.
+
+```
+> What is the CCLAS Historical Database (CHD) used for?
+
+The CHD is a historical record of CCLAS data, kept separate so the live
+system stays lean [1]. Laboratories use it for internal reporting, KPIs
+and for feeding downstream systems [5] ...
+
+Sources
+  [1] Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (11:04-12:42, published 2020)
+      https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=664s
+```
+
+## Knowledge sources (CCLAS)
+| Source | What | Size |
+|---|---|---|
+| Brochure | `data/CCLAS-Brochure_EN_250227.pdf` | 15 pages |
+| Official documentation | <https://docs.dataminesoftware.com/CCLAS-EL/Latest/> | 1,439 topics, 3,541 chunks |
+| Datamine YouTube playlist | Official CCLAS videos, auto-captions | 27 videos (see [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md#youtube-videos)) |
+
+Other Datamine products can be added with a config file. No code changes are needed (see [Adding a product](docs/sources-and-ingestion.md#adding-a-product)).
+
+## Quick start
+Prerequisites: Python 3.11+ (developed on 3.15), Ollama with `llama3.1:8b` and `nomic-embed-text`, PostgreSQL 17 with the pgvector extension. Full setup is in [docs/operations.md](docs/operations.md).
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# put PGADMIN_URL=postgresql://postgres:<pw>@localhost:5432/postgres in .env, then:
+.\.venv\Scripts\python.exe -I scripts\setup_db.py      # creates the cclas_rag database and user
+.\.venv\Scripts\python.exe -I scripts\ingest.py        # crawl + embed (first run ~1 h, later runs seconds)
+.\.venv\Scripts\python.exe -I scripts\ask.py           # interactive Q&A
+```
+
+One-off questions:
+```powershell
+.\.venv\Scripts\python.exe -I scripts\ask.py "How do I register samples by type?" --debug
+.\.venv\Scripts\python.exe -I scripts\ask.py "What is clsBOProduct?" --no-llm      # retrieval only, instant
+```
+In interactive mode: `/debug` shows the search queries, retrieved passages and scores; `/new` starts a new conversation; `/quit` exits.
+
+## How it works in one picture
+```
+ INGESTION (scripts/ingest.py)                         QUESTION ANSWERING (scripts/ask.py)
+ ─────────────────────────────                         ───────────────────────────────────
+ products/cclas.toml                                    question (+ conversation history)
+   ├─ PDF loader ────────┐                                     │
+   ├─ Flare docs crawler ┼─► Documents ─► chunks ─►      query planner (LLM): standalone question
+   └─ YouTube captions ──┘     │          embeddings      + up to 3 search queries
+                               │              │                │
+                     content hash: skip       ▼                ▼
+                     unchanged docs   PostgreSQL + pgvector ◄─ hybrid search per query
+                                      (vectors, full-text,     (vector + keyword, RRF fusion)
+                                       metadata)               │
+                                                         score gate ── too weak ──► "not enough information"
+                                                               │
+                                                         grounded prompt ─► llama3.1:8b ─► answer with [n] citations
+```
+
+## Results (evaluation set, 43 questions)
+| Metric | Result |
+|---|---|
+| Correct source among the 6 passages given to the model | 97% |
+| Off-topic questions refused | 6/6 |
+| On-topic questions wrongly refused | 0 |
+| Answers with valid citations | ~96% |
+| Time per answer | ~90 s on a 4 GB laptop GPU (model partly on CPU) |
+
+Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
+
+## Documentation
+| Document | Read it for |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Components, data model, design decisions and why |
+| [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md) | Loaders, chunking, incremental ingest, adding a product or source |
+| [docs/retrieval-and-answering.md](docs/retrieval-and-answering.md) | Query planner, hybrid search, score gate, prompt, citations |
+| [docs/evaluation.md](docs/evaluation.md) | Question set, metrics, tuning workflow, current results |
+| [docs/operations.md](docs/operations.md) | Installation, configuration, commands, troubleshooting |
+| [PROGRESS.md](PROGRESS.md) | Chronological project log: what was tried, measured and changed |
+
+## Status and limitations
+This is an **educational prototype**. Known limitations:
+- **Small model, slow answers.** `llama3.1:8b` sometimes skips `[n]` markers or ignores a prompt rule. A stronger, hosted model is planned after the prototype.
+- **No reranker.** Occasionally the best page ranks 7th and is not given to the model.
+- **Text only.** Screenshots and images in the docs are not read, and tables are flattened.
+- **Video captions are auto-generated.** A glossary fixes recurring errors, but transcripts can still be wrong. Videos date from 2020 to 2024.
