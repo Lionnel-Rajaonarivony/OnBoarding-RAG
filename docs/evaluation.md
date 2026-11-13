@@ -67,6 +67,7 @@ Two examples:
 | Hybrid (34 q) | 93% | 100% | 5/5 | 1/29 | keyword noise caused the mob-02 refusal |
 | Hybrid + floor (replay, 34 q) | 100% | 100% | – | – | |
 | + videos (43 q) | 97% | 97% | 6/6 | 0/11 (targeted full run) | video-only questions 5/5 at rank 1 |
+| Final full run (43 q, 2026-11-13) | 97% | 97% | 6/6 | 0/37 | valid citations 36/37, expected source cited 35/37, 95 s per answer |
 
 The latest full run is in `eval/results/` (newest `*-full-hybrid.md`), and [PROGRESS.md](../PROGRESS.md) has the narrative.
 
@@ -74,6 +75,7 @@ The latest full run is in `eval/results/` (newest `*-full-hybrid.md`), and [PROG
 - **Model behaviour** (llama3.1:8b): naming documents instead of `[n]` markers, skipping the year caveat for videos, occasionally adding uncited sentences.
 - **Ranking:** a correct page just outside the top 6 (mob-02 "Can clients register jobs online?"). A reranker is the planned fix.
 - **Planner drift:** "Who are the typical users?" becomes "user profiles", which retrieves staff-account pages.
+- **Bare identifier queries:** "clsBOProduct" alone scores 0.65 on vectors and is refused, and its exact keyword match is dropped by the 0.70 floor. Candidate fix: let a match on a very rare word (document frequency ≤ 5) bypass the floor and the gate, then re-evaluate.
 - **Thin gate margin:** an off-topic question scores 0.699 against a threshold of 0.71.
 
 ## Adding questions

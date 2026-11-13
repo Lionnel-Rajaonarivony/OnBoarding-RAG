@@ -231,3 +231,37 @@ Full-answer run (hybrid, before the floor), 34 questions:
 .\.venv\Scripts\python.exe -I scripts\ask.py "How do I set up a drillhole database in Datamine Fusion?" --debug   # should refuse
 .\.venv\Scripts\python.exe -I scripts\fetch_videos.py --show 2     # fetch missing videos and preview the cleanup
 ```
+
+## 9. Update: HTTP API and web interface; final evaluation
+- **API** (`src/rag/api.py`, FastAPI; start with `scripts\serve.py`):
+  - endpoints: `/api/health`, `/api/products`, `/api/search` (retrieval only), `/api/ask` (JSON), `/api/ask/stream` (Server-Sent Events: status, retrieval, tokens, done);
+  - interactive docs at `/docs`; full reference in [docs/api.md](docs/api.md).
+  - LLM work runs one job at a time; a waiting request gets a `queued` status.
+  - When a client disconnects, generation stops and the GPU is free within about 1 s (tested both during planning and during generation).
+- **Web UI** (`web/`, plain HTML/CSS/JS, no external libraries):
+  - streamed answers with a status line and elapsed time;
+  - clickable `[n]` citations and a cited-sources list with Docs/Video/Brochure badges and links;
+  - a Details panel showing queries, gate score and all passages;
+  - refusal cards, starter questions, stop button, new conversation, dark mode, mobile layout.
+- **Tested through HTTP:**
+  - health, products and search;
+  - a streamed answer (179 tokens), and a gate refusal returned in 11 s without generation;
+  - brochure PDF links;
+  - path-traversal attempts rejected (404), and validation errors (404/422);
+  - queueing and cancellation.
+
+  The page itself was not tested in a browser from here.
+- **Final full evaluation** (43 questions):
+
+  | Metric | Result |
+  |---|---|
+  | Retrieval hit@6 (raw / planned) | 97% / 97% |
+  | Off-topic refused | 6/6 |
+  | On-topic wrongly refused | 0/37 |
+  | Valid citations | 36/37 |
+  | Expected source cited | 35/37 |
+  | Time per answer | 95 s |
+
+  Report: `eval/results/20261113-095637-full-hybrid.md`.
+- **YouTube:** still rate-limited, so 16 of 27 videos are ingested. The re-run was a no-op, as designed.
+- **New limitation found while testing the API:** a bare identifier ("clsBOProduct") is refused, with a vector score of 0.65, and its exact keyword match is cut by the 0.70 floor. Phrased as a question it works. A candidate fix is in [docs/evaluation.md](docs/evaluation.md).

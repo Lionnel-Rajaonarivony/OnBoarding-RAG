@@ -28,6 +28,8 @@ src/rag/
   generator.py             streaming answer from llama3.1:8b
   pipeline.py              plan -> retrieve -> gate -> generate (used by CLI and evaluation)
   cli.py                   interactive loop, debug output, cited-sources list
+  api.py                   FastAPI: JSON + streaming (SSE) endpoints, serves web/
+web/                       HTML/CSS/JS chat interface (no external libraries)
 scripts/                   entry points (see operations.md)
 eval/questions.json        evaluation set; results in eval/results/
 ```

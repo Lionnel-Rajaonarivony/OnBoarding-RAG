@@ -1,0 +1,359 @@
+"use strict";
+/* Datamine Learning Assistant: talks to the API in src/rag/api.py.
+   POST /api/ask/stream returns Server-Sent Events: status, retrieval, token, done, error. */
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const els = {
+  thread: $("#thread"), welcome: $("#welcome"), starters: $("#starters"),
+  form: $("#composer"), question: $("#question"), send: $("#send"), stop: $("#stop"),
+  product: $("#product"), debug: $("#debug"), newChat: $("#new-chat"), health: $("#health"),
+};
+
+const HISTORY_TURNS = 4;                     // earlier turns sent for follow-up questions
+const STARTERS = {
+  CCLAS: [
+    "I'm new to CCLAS. Where should I start learning?",
+    "What is CCLAS EL and what does it do?",
+    "How do I register samples by sample type?",
+    "What is the CCLAS Historical Database (CHD) used for?",
+    "Are there training videos I can watch?",
+    "What is new in CCLAS EL 3.0.6?",
+  ],
+  default: ["What is this product used for?", "Where can I get help or training?"],
+};
+const STAGES = {
+  queued: "Waiting: the assistant is answering another question…",
+  planning: "Understanding your question…",
+  generating: "Writing the answer…",
+};
+const TYPE_LABEL = { docs: "Docs", video: "Video", brochure: "Brochure" };
+
+let history = [];                            // [{question, answer}]
+let controller = null;                       // AbortController of the running request
+
+// ------------------------------------------------------------------ storage
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+};
+
+// ----------------------------------------------------------------- helpers
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/** Minimal, safe markdown: input is escaped first, then a few patterns are formatted. */
+function renderMarkdown(text, nHits) {
+  const inline = s => escapeHtml(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[(\d+)\]/g, (m, n) => (+n >= 1 && +n <= nHits)
+      ? `<button type="button" class="cite" data-n="${n}" title="Show source ${n}">${n}</button>` : m);
+  const out = [];
+  let list = null;                           // {tag, items}
+  const flush = () => { if (list) { out.push(`<${list.tag}>${list.items.join("")}</${list.tag}>`); list = null; } };
+  let para = [];
+  const flushPara = () => { if (para.length) { out.push(`<p>${para.map(inline).join("<br>")}</p>`); para = []; } };
+  for (const raw of text.split("\n")) {
+    const line = raw.trimEnd();
+    const bullet = line.match(/^\s*[*\-•]\s+(.*)$/);
+    const numbered = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    const heading = line.match(/^\s*#{1,4}\s+(.*)$/);
+    if (bullet || numbered) {
+      flushPara();
+      const tag = bullet ? "ul" : "ol";
+      if (!list || list.tag !== tag) { flush(); list = { tag, items: [] }; }
+      list.items.push(`<li>${inline((bullet || numbered)[1])}</li>`);
+    } else if (heading) {
+      flushPara(); flush(); out.push(`<h4>${inline(heading[1])}</h4>`);
+    } else if (!line.trim()) {
+      flushPara(); flush();
+    } else {
+      flush(); para.push(line);
+    }
+  }
+  flushPara(); flush();
+  return out.join("");
+}
+
+function fmtSeconds(s) { return s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`; }
+
+function scrollToBottom() { els.thread.scrollTop = els.thread.scrollHeight; }
+function nearBottom() { return els.thread.scrollHeight - els.thread.scrollTop - els.thread.clientHeight < 120; }
+
+// --------------------------------------------------------------- rendering
+function addUserMessage(text) {
+  const node = $("#tpl-user").content.firstElementChild.cloneNode(true);
+  $(".bubble", node).textContent = text;
+  els.thread.appendChild(node);
+}
+
+function addAssistantMessage() {
+  const node = $("#tpl-assistant").content.firstElementChild.cloneNode(true);
+  els.thread.appendChild(node);
+  const t0 = performance.now();
+  const timer = setInterval(() => { $(".elapsed", node).textContent = fmtSeconds((performance.now() - t0) / 1000); }, 500);
+  return {
+    node, hits: [], text: "",
+    stopTimer() { clearInterval(timer); return (performance.now() - t0) / 1000; },
+  };
+}
+
+function setStatus(msg, text) {
+  $(".status-text", msg.node).textContent = text;
+}
+
+function renderAnswer(msg, streaming) {
+  const follow = nearBottom();
+  $(".answer", msg.node).innerHTML = renderMarkdown(msg.text, msg.hits.length) +
+    (streaming ? '<span class="caret" aria-hidden="true"></span>' : "");
+  if (follow) scrollToBottom();
+}
+
+function sourceItem(hit) {
+  const li = document.createElement("li");
+  li.dataset.n = hit.n;
+  li.innerHTML = `<span class="n">[${hit.n}]</span><span class="badge ${hit.source_type}">${TYPE_LABEL[hit.source_type] || hit.source_type}</span>`;
+  const a = document.createElement("a");
+  a.href = hit.url; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = hit.label;
+  li.appendChild(a);
+  return li;
+}
+
+function renderSources(msg, cited) {
+  const list = $(".source-list", msg.node);
+  list.innerHTML = "";
+  const shown = cited.length ? msg.hits.filter(h => cited.includes(h.n)) : [];
+  shown.forEach(h => list.appendChild(sourceItem(h)));
+  const section = $(".sources", msg.node);
+  section.hidden = !shown.length;
+}
+
+function renderDetails(msg, r) {
+  const body = $(".details-body", msg.node);
+  const queries = r.queries.map(q => `<li>${escapeHtml(q)}</li>`).join("");
+  const gateOk = r.sufficient ? "passes" : "below the threshold: not answered";
+  body.innerHTML = `
+    <dl class="kv">
+      <dt>Understood as</dt><dd>${escapeHtml(r.standalone)}</dd>
+      <dt>Search queries</dt><dd><ol>${queries}</ol></dd>
+      <dt>Best match</dt><dd>${r.gate_score.toFixed(3)} (threshold ${r.min_score}; ${gateOk})</dd>
+    </dl>`;
+  for (const h of r.hits) {
+    const div = document.createElement("div");
+    div.className = "hit";
+    div.innerHTML = `
+      <div class="hit-head">
+        <strong>[${h.n}]</strong>
+        <span class="badge ${h.source_type}">${TYPE_LABEL[h.source_type] || h.source_type}</span>
+        <span class="score-bar" title="cosine similarity ${h.score}"><span style="width:${Math.max(0, Math.min(1, h.score)) * 100}%"></span></span>
+        <code>${h.score.toFixed(3)}</code><code>${escapeHtml(h.via)}</code>
+      </div>
+      <div><a href="${escapeHtml(h.url)}" target="_blank" rel="noopener">${escapeHtml(h.label)}</a></div>
+      <p class="hit-text">${escapeHtml(h.text)}</p>`;
+    body.appendChild(div);
+  }
+  const det = $(".details", msg.node);
+  det.hidden = false;
+  det.open = els.debug.checked;
+}
+
+// ----------------------------------------------------------------- network
+async function* sseEvents(response) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
+    let i;
+    while ((i = buf.indexOf("\n\n")) >= 0) {
+      const block = buf.slice(0, i); buf = buf.slice(i + 2);
+      let event = "message", data = "";
+      for (const line of block.split("\n")) {
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        else if (line.startsWith("data:")) data += line.slice(5).trim();
+      }
+      if (data) yield { event, data: JSON.parse(data) };
+    }
+  }
+}
+
+async function ask(question) {
+  els.welcome.hidden = true;
+  addUserMessage(question);
+  const msg = addAssistantMessage();
+  scrollToBottom();
+  setBusy(true);
+  controller = new AbortController();
+  let finished = false;
+  try {
+    const res = await fetch("/api/ask/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, product: els.product.value, history: history.slice(-HISTORY_TURNS) }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(typeof err.detail === "string" ? err.detail : `Server error ${res.status}`);
+    }
+    for await (const { event, data } of sseEvents(res)) {
+      if (event === "status") setStatus(msg, STAGES[data.stage] || data.stage);
+      else if (event === "retrieval") {
+        msg.hits = data.hits;
+        renderDetails(msg, data);
+        if (!data.sufficient) setStatus(msg, "Checking the material…");
+      } else if (event === "token") {
+        msg.text += data.text;
+        renderAnswer(msg, true);
+      } else if (event === "done") {
+        finished = true;
+        msg.text = data.answer;
+        const secs = msg.stopTimer();
+        renderAnswer(msg, false);
+        renderSources(msg, data.cited);
+        if (data.refused) {
+          msg.node.classList.add("refused");
+          $(".answer", msg.node).insertAdjacentHTML("beforeend",
+            `<p class="meta">${data.refused_by_gate
+              ? "Nothing in the material matched this question closely enough, so no answer was generated."
+              : "The retrieved passages did not cover this question."} Try rephrasing with product terms, or ask about a related topic.</p>`);
+        } else if (!data.cited.length) {
+          $(".answer", msg.node).insertAdjacentHTML("beforeend",
+            '<p class="meta">This answer cites no passage: check it against the retrieval details below.</p>');
+        }
+        $(".status", msg.node).hidden = true;
+        $(".answer", msg.node).insertAdjacentHTML("beforeend", `<p class="meta">Answered in ${fmtSeconds(secs)}</p>`);
+        history.push({ question, answer: data.answer });
+      } else if (event === "error") {
+        throw new Error(data.message);
+      }
+    }
+    if (!finished) throw new Error("The connection closed before the answer was complete.");
+  } catch (e) {
+    msg.stopTimer();
+    $(".status", msg.node).hidden = true;
+    if (e.name === "AbortError") {
+      renderAnswer(msg, false);
+      $(".answer", msg.node).insertAdjacentHTML("beforeend", '<p class="meta">Stopped.</p>');
+    } else {
+      msg.node.classList.add("error");
+      $(".answer", msg.node).insertAdjacentHTML("beforeend", `<p class="meta">⚠ ${escapeHtml(e.message)}</p>`);
+    }
+  } finally {
+    controller = null;
+    setBusy(false);
+    els.question.focus();
+  }
+}
+
+function setBusy(busy) {
+  els.send.disabled = busy;
+  els.stop.hidden = !busy;
+  els.send.hidden = busy;
+}
+
+async function checkHealth() {
+  const h = els.health;
+  try {
+    const r = await fetch("/api/health");
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    h.className = "health " + (d.llm_busy ? "busy" : "ok");
+    $(".health-text", h).textContent = d.llm_busy ? "busy" : "ready";
+    const total = d.chunks.reduce((n, c) => n + c.chunks, 0);
+    h.title = `${d.llm_model} · ${total.toLocaleString()} passages indexed`;
+  } catch {
+    h.className = "health down";
+    $(".health-text", h).textContent = "offline";
+    h.title = "The API is not reachable";
+  }
+}
+
+async function loadProducts() {
+  try {
+    const list = await (await fetch("/api/products")).json();
+    els.product.innerHTML = "";
+    for (const p of list) {
+      const o = document.createElement("option");
+      o.value = p.product; o.textContent = p.product;
+      els.product.appendChild(o);
+    }
+    const saved = store.get("product");
+    if (saved && list.some(p => p.product === saved)) els.product.value = saved;
+  } catch {
+    els.product.innerHTML = "<option>CCLAS</option>";
+  }
+  onProductChange();
+}
+
+function onProductChange() {
+  const p = els.product.value || "CCLAS";
+  store.set("product", p);
+  document.querySelectorAll(".product-name").forEach(n => { n.textContent = p; });
+  els.starters.innerHTML = "";
+  for (const q of STARTERS[p] || STARTERS.default) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = q;
+    b.addEventListener("click", () => submit(q));
+    els.starters.appendChild(b);
+  }
+}
+
+function newConversation() {
+  if (controller) controller.abort();
+  history = [];
+  els.thread.querySelectorAll(".msg").forEach(n => n.remove());
+  els.welcome.hidden = false;
+  els.question.focus();
+}
+
+function submit(text) {
+  const q = (text ?? els.question.value).trim();
+  if (!q || controller) return;
+  els.question.value = "";
+  autosize();
+  ask(q);
+}
+
+function autosize() {
+  els.question.style.height = "auto";
+  els.question.style.height = Math.min(els.question.scrollHeight, 180) + "px";
+}
+
+// ------------------------------------------------------------------ events
+els.form.addEventListener("submit", e => { e.preventDefault(); submit(); });
+els.question.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); }
+});
+els.question.addEventListener("input", autosize);
+els.stop.addEventListener("click", () => controller && controller.abort());
+els.newChat.addEventListener("click", newConversation);
+els.product.addEventListener("change", () => { onProductChange(); newConversation(); });
+els.debug.checked = store.get("debug") === "1";
+els.debug.addEventListener("change", () => {
+  store.set("debug", els.debug.checked ? "1" : "0");
+  document.querySelectorAll(".details:not([hidden])").forEach(d => { d.open = els.debug.checked; });
+});
+els.thread.addEventListener("click", e => {             // [n] -> highlight the source
+  const btn = e.target.closest(".cite");
+  if (!btn) return;
+  const msg = btn.closest(".msg");
+  const li = msg.querySelector(`.source-list li[data-n="${btn.dataset.n}"]`);
+  if (li) {
+    li.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1200);
+  } else {                                               // cited while streaming: open details
+    const det = msg.querySelector(".details");
+    det.open = true;
+    det.querySelectorAll(".hit")[btn.dataset.n - 1]?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+});
+
+loadProducts();
+checkHealth();
+setInterval(checkHealth, 15000);
+els.question.focus();

@@ -48,3 +48,8 @@ def build_messages(question: str, hits: list[SearchHit], product: str) -> list[d
         {"role": "user",
          "content": f"Context:\n\n{build_context(hits)}\n\nQuestion: {question}"},
     ]
+
+
+def is_refusal(answer: str) -> bool:
+    """The model refused outright (not just a caveat inside a real answer)."""
+    return REFUSAL[:45].lower() in answer.lower() and len(answer) < 300

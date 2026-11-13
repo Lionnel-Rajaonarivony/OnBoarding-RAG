@@ -6,7 +6,7 @@
 | Python | 3.15 (3.11+ should work: `tomllib`) | run scripts with `-I` (isolated mode) |
 | Ollama | 0.40 | models `llama3.1:8b` (answers, planner) and `nomic-embed-text` (embeddings) |
 | PostgreSQL | 17 | with the **pgvector** extension (0.8.1) |
-| Python packages | `requirements.txt` | pymupdf, beautifulsoup4, lxml, numpy, httpx, ollama, psycopg[binary], yt-dlp, youtube-transcript-api |
+| Python packages | `requirements.txt` | pymupdf, beautifulsoup4, lxml, numpy, httpx, ollama, psycopg[binary], yt-dlp, youtube-transcript-api, fastapi, uvicorn |
 
 Hardware used: a laptop with a 4 GB Quadro T1000. `llama3.1:8b` with an 8k context runs partly on CPU, so an answer takes about 90 s and a planner call 10–15 s. Retrieval itself takes about 30 ms.
 
@@ -46,6 +46,7 @@ pgvector has no official Windows binaries, so build it from source:
 | Task | Command |
 |---|---|
 | Ingest or refresh a product | `python -I scripts\ingest.py [product] [--limit N]` |
+| Web UI + HTTP API | `python -I scripts\serve.py [--host 127.0.0.1] [--port 8000]` (see [api.md](api.md)) |
 | Ask (interactive) | `python -I scripts\ask.py [--product CCLAS] [--no-llm]` |
 | Ask once | `python -I scripts\ask.py "question" [--debug] [--no-llm] [-k 8]` |
 | Fetch and preview videos (no DB) | `python -I scripts\fetch_videos.py [product] [--show N]` |

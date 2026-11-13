@@ -34,13 +34,14 @@ python -m venv .venv
 # put PGADMIN_URL=postgresql://postgres:<pw>@localhost:5432/postgres in .env, then:
 .\.venv\Scripts\python.exe -I scripts\setup_db.py      # creates the cclas_rag database and user
 .\.venv\Scripts\python.exe -I scripts\ingest.py        # crawl + embed (first run ~1 h, later runs seconds)
-.\.venv\Scripts\python.exe -I scripts\ask.py           # interactive Q&A
+.\.venv\Scripts\python.exe -I scripts\serve.py         # web UI at http://127.0.0.1:8000, API docs at /docs
+.\.venv\Scripts\python.exe -I scripts\ask.py           # or: interactive Q&A in the terminal
 ```
 
 One-off questions:
 ```powershell
 .\.venv\Scripts\python.exe -I scripts\ask.py "How do I register samples by type?" --debug
-.\.venv\Scripts\python.exe -I scripts\ask.py "What is clsBOProduct?" --no-llm      # retrieval only, instant
+.\.venv\Scripts\python.exe -I scripts\ask.py "What is the clsBOProduct class in the CCLAS API?" --no-llm   # retrieval only, instant
 ```
 In interactive mode: `/debug` shows the search queries, retrieved passages and scores; `/new` starts a new conversation; `/quit` exits.
 
@@ -67,9 +68,9 @@ In interactive mode: `/debug` shows the search queries, retrieved passages and s
 |---|---|
 | Correct source among the 6 passages given to the model | 97% |
 | Off-topic questions refused | 6/6 |
-| On-topic questions wrongly refused | 0 |
-| Answers with valid citations | ~96% |
-| Time per answer | ~90 s on a 4 GB laptop GPU (model partly on CPU) |
+| On-topic questions wrongly refused | 0/37 |
+| Answers with valid citations | 36/37 |
+| Time per answer | ~95 s on a 4 GB laptop GPU (model partly on CPU) |
 
 Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 
@@ -79,6 +80,7 @@ Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 | [docs/architecture.md](docs/architecture.md) | Components, data model, design decisions and why |
 | [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md) | Loaders, chunking, incremental ingest, adding a product or source |
 | [docs/retrieval-and-answering.md](docs/retrieval-and-answering.md) | Query planner, hybrid search, score gate, prompt, citations |
+| [docs/api.md](docs/api.md) | HTTP API (endpoints, streaming events) and the web interface |
 | [docs/evaluation.md](docs/evaluation.md) | Question set, metrics, tuning workflow, current results |
 | [docs/operations.md](docs/operations.md) | Installation, configuration, commands, troubleshooting |
 | [PROGRESS.md](PROGRESS.md) | Chronological project log: what was tried, measured and changed |
@@ -86,6 +88,7 @@ Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 ## Status and limitations
 This is an **educational prototype**. Known limitations:
 - **Small model, slow answers.** `llama3.1:8b` sometimes skips `[n]` markers or ignores a prompt rule. A stronger, hosted model is planned after the prototype.
+- **Bare identifiers.** A question that is only an identifier ("clsBOProduct") is refused, because its meaning score is low. Phrase it as a question ("What is the clsBOProduct class in the CCLAS API?").
 - **No reranker.** Occasionally the best page ranks 7th and is not given to the model.
 - **Text only.** Screenshots and images in the docs are not read, and tables are flattened.
 - **Video captions are auto-generated.** A glossary fixes recurring errors, but transcripts can still be wrong. Videos date from 2020 to 2024.

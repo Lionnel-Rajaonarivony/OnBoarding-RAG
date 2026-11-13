@@ -7,3 +7,5 @@ ollama
 psycopg[binary]
 yt-dlp
 youtube-transcript-api
+fastapi
+uvicorn
