@@ -1,0 +1,11 @@
+product = "Fusion"
+
+# Fusion's public online help (MadCap Flare, like CCLAS EL). It covers installation and
+# configuration, release notes (Fusion XI to Service Pack 2.1), Report Manager and the
+# data dictionary; the full user guide is not part of this public site.
+
+[[sources]]
+type = "flare"
+base_url = "https://docs.dataminesoftware.com/Fusion/Latest/"
+toc = "Data/Tocs/Online.js"
+title = "Fusion Documentation"

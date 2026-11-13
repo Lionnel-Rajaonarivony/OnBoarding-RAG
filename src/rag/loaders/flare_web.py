@@ -31,7 +31,12 @@ def _js_to_json(js: str) -> object:
 
     def repl(m: re.Match) -> str:
         if m.group(1) is not None:                        # single-quoted string
-            return json.dumps(m.group(1).replace("\\'", "'"))
+            # keep JS escapes (', \\, \n) for json to decode; only \' and " differ
+            raw = re.sub(r'(?<!\\)"', r'\\"', m.group(1).replace("\\'", "'"))
+            try:
+                return json.dumps(json.loads(f'"{raw}"'))
+            except json.JSONDecodeError:
+                return json.dumps(m.group(1).replace("\\'", "'"))
         return f'{m.group(2)}"{m.group(3)}":'             # bare key
 
     return json.loads(_JS_TOKEN.sub(repl, body))
@@ -152,6 +157,8 @@ def load_flare(product: str, cfg: dict, cache_root: Path, limit: int | None = No
     # the same topic can appear under several TOC nodes; keep first occurrence
     seen, unique = set(), []
     for e in entries:
+        if e.path.strip("/") == "___":        # Flare placeholder: a TOC heading with no page
+            continue
         if e.path not in seen:
             seen.add(e.path)
             unique.append(e)

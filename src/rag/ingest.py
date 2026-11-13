@@ -10,6 +10,7 @@ from .config import CACHE_DIR, ROOT, load_product
 from .embeddings import embed_documents
 from .loaders.flare_web import load_flare
 from .loaders.pdf import load_pdf
+from .loaders.web_page import load_web_page
 from .loaders.youtube import load_youtube
 from .store import PostgresStore
 
@@ -18,7 +19,9 @@ def iter_documents(product_cfg: dict, web_limit: int | None = None):
     name = product_cfg["product"]
     for src in product_cfg["sources"]:
         if src["type"] == "pdf":
-            yield from load_pdf(name, src, ROOT)
+            yield from load_pdf(name, src, ROOT, CACHE_DIR)
+        elif src["type"] == "web_page":
+            yield from load_web_page(name, src, CACHE_DIR)
         elif src["type"] == "flare":
             yield from load_flare(name, src, CACHE_DIR, web_limit)
         elif src["type"] == "youtube_playlist":

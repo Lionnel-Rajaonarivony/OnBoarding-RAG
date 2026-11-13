@@ -36,6 +36,19 @@ All loaders yield `Document(product, source_type, source, doc_title, section_tit
 - The repeating page header (`^[A-Z][A-Z &-]+:\s.+$`, for example `CCLAS: KEY FEATURES`) becomes the section title, and isolated page numbers are removed.
 - `skip_pages` drops boilerplate pages.
 - No OCR: the brochure has a real text layer.
+- Options added for Centric. Without them, a PDF is read exactly as before, so the CCLAS brochure is unchanged:
+  - `url`: download a remote PDF once into `data/cache/pdf/`. Citations then link to the official file at `#page=N`.
+  - `source_type`: for example `release_notes` instead of `brochure`.
+  - `layout = "blocks"`: read text blocks in position order, one line per paragraph. This fixes interleaved columns in designed brochures and wrapped bullets.
+  - `use_toc = true`: use the PDF bookmarks. Each page is named after its chapter (for example `Centric 2.22 (February 2026)`), and lines matching a bookmark title become `##` headings, so each topic gets its own chunk ("2.22 > Upgrade Notes > In-Place Upgrade"). The running page header is dropped. The "l" bullets (a Wingdings glyph) become "- ".
+
+### Single web pages (`loaders/web_page.py`)
+Used for dataminesoftware.com pages:
+- `url` and `selector`: the CSS selector of the content to keep, so menus, forms and footers are left out. A selector that matches nothing is an error, which catches a site redesign.
+- Line breaks are inserted only around block elements, so inline links stay inside their sentence.
+- `split = "faq"`: one Document per numbered question ("3. How does ...?"), with source `<url>#faq-N`.
+- `drop_lines` removes button labels ("Learn More"). `stop_at` cuts the page at a line (for example "Want to know more?").
+- Pages are cached like the docs crawler and fetched with the same polite user agent. robots.txt for dataminesoftware.com allows these pages.
 
 ### Official documentation (`loaders/flare_web.py`)
 The docs are a MadCap Flare WebHelp site. Rather than following links:
@@ -91,9 +104,18 @@ Typical timings on the development laptop:
 - 201 changed video segments: about 2 minutes.
 
 ## Adding a product
-1. Create `products/<name>.toml` with `product = "<Name>"` and its `[[sources]]`. Supported types: `pdf`, `flare`, `youtube_playlist`. Add a `[glossary]` if it has videos.
+1. Create `products/<name>.toml` with `product = "<Name>"` and its `[[sources]]`. Supported types: `pdf`, `flare`, `youtube_playlist`, `web_page`. Add a `[glossary]` if it has videos.
 2. Ingest it: `python -I scripts/ingest.py <name>`.
 3. Ask: `python -I scripts/ask.py --product <Name>`. Retrieval filters chunks by `product`, so products never mix.
 4. Optional: add questions to the evaluation set and re-tune `MIN_SCORE` if the new corpus behaves differently.
+
+Example: `products/centric.toml` (brochure, release notes PDF from a URL, two release-highlight pages, the Production FAQ).
+
+**Things to check with a new product:**
+- **Version numbers in titles.** Don't put a version in a document title that covers several versions. "Centric 2.22 Release Notes" made every chunk mention 2.22, and version questions ranked the wrong version first. Renamed "Centric Release Notes", each chunk names its own version.
+- **Source types.** A new `source_type` needs:
+  - a citation label in `prompt.source_label`;
+  - a UI badge label in `TYPE_LABEL` (`web/app.js`);
+  - if needed, a grounding rule in `prompt.SOURCE_RULES`. Those rules are added only when such passages are in the context.
 
 If the product's docs are not a Flare site, write a loader (for example `loaders/sitemap_web.py`) that yields Documents, and register its `type` in `ingest.iter_documents`.

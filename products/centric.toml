@@ -1,0 +1,46 @@
+product = "Centric"
+
+# Centric's public documentation (https://docs.dataminesoftware.com/Centric/) is a portal page
+# that links to the release notes PDF and to release highlight posts; there is no online help
+# site like CCLAS EL's. All sources below are linked from that portal, plus the brochure and the
+# Production FAQ supplied for the prototype.
+
+[[sources]]
+type = "pdf"
+path = "data/Centric-Mobile-Brochure_EN_250917-1.pdf"
+title = "Centric Brochure"
+skip_pages = [7]           # contact page
+layout = "blocks"          # multi-column layout: read paragraphs in position order
+
+[[sources]]
+type = "pdf"
+url = "https://docs.dataminesoftware.com/Centric/Centric%202.22%20Release%20Notes.pdf"
+title = "Centric Release Notes"   # no version here: each chunk names its own version (chapter)
+source_type = "release_notes"
+use_toc = true             # section names from the PDF bookmarks (version > topic)
+layout = "blocks"          # one line per paragraph / bullet instead of per wrapped line
+skip_pages = [1, 2, 3, 4, 5, 35]   # cover, copyright, contents, back cover
+
+[[sources]]
+type = "web_page"
+url = "https://dataminesoftware.com/centric-2-22-public-release/"
+title = "Centric 2.22 Release Highlights"
+source_type = "release_notes"
+selector = ".elementor-widget-theme-post-content"
+stop_at = "Want to know more?"
+
+[[sources]]
+type = "web_page"
+url = "https://dataminesoftware.com/centric-2-20-public-release/"
+title = "Centric 2.20 Release Highlights"
+source_type = "release_notes"
+selector = ".elementor-widget-theme-post-content"
+stop_at = "Want to know more?"
+
+[[sources]]
+type = "web_page"
+url = "https://dataminesoftware.com/solutions/production/"
+title = "Datamine Production Solutions FAQ"
+selector = ".elementor-widget-ucaddon_content_accordion"
+split = "faq"
+drop_lines = ["Learn More", "View more"]

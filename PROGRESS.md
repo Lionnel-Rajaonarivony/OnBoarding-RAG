@@ -287,3 +287,36 @@ Full-answer run (hybrid, before the floor), 34 questions:
   - the queued and streaming states;
   - a real question submitted through the page.
 - **Open decision for the charter owner (D2):** secondary text and the primary button use `#608BA6`, which is 3.66:1 against white and below WCAG AA for small text. The charter proposes `#4D6F85`.
+
+## 11. Update: second product, Centric
+- **Sources:**
+  - the docs portal (https://docs.dataminesoftware.com/Centric/), which has no help site; it links to the 2.22 release notes PDF (35 pages, versions 2.17 to 2.22.6) and to release highlights for 2.22 and 2.20;
+  - the brochure supplied by the user;
+  - the Production FAQ (https://dataminesoftware.com/solutions/production/), which covers Datamine's production portfolio as a whole.
+
+  robots.txt allows all of these.
+- **Code:**
+  - the PDF loader gained `url`, `source_type`, `layout = "blocks"` and `use_toc`;
+  - new `web_page` loader with a CSS selector and FAQ splitting;
+  - new source types `release_notes` and `web`, with labels, UI badges and grounding rules. The rules are added to the prompt only when such passages are retrieved, so the CCLAS prompt is unchanged.
+  - CCLAS was not re-embedded: 1,549 documents unchanged.
+- **Corpus:** 47 documents, 101 chunks (brochure 6, release notes 85, FAQ 10).
+- **Two fixes found by testing retrieval:**
+  - Release-note pages mixed several topics, so "What is the Gen2 Form System?" scored 0.708, below the 0.71 gate. Splitting pages at bookmark headings raised it to 0.811.
+  - The title "Centric 2.22 Release Notes" put "2.22" in every chunk, and version questions ranked the wrong version first (2.17 for "what is new in 2.22", 2.21 for "2.22.5"). Renamed "Centric Release Notes", the right version now ranks first.
+- **Gate check** (19 questions, no LLM): 13 of 14 on-topic questions answered, 5 of 5 off-topic refused (licence cost, CCLAS, France, Studio RM, CEO), with scores 0.50 to 0.66. The miss is the known bare-identifier case ("FlatFormAuditHistory" alone: 0.659).
+- **End to end:**
+  - "How do I upgrade Centric to 2.22?" gave a correct version and cited pages 14 and 11 (95 s).
+  - The FAQ question attributed the description to Datamine and not Centric, with one mild inference linking Centric features to reconciliation (78 s).
+- **Not done:** Centric questions in `eval/questions.json`, because `scripts/evaluate.py` is hard-coded to CCLAS.
+
+## 12. Update: third product, Fusion
+- **Source:** https://docs.dataminesoftware.com/Fusion/Latest/. It is a Flare site like CCLAS EL, so only a config file was needed (`products/fusion.toml`, TOC `Data/Tocs/Online.js`).
+  - The TOC has a single chunk file, so 124 topics is the whole public site.
+  - Crawled in 110 s with the usual 0.5 s delay: 123 pages, 264 chunks.
+  - Content: installation and administration (server and API, licensing, users, business units, reference codes, lab packages, QA/QC, sample dispatch), a data dictionary, and release notes from Fusion XI (Sep 2024) to SP 2.1 (Aug 2026). There is no end-user guide.
+- **Bug fixed in the TOC parser:** JavaScript escapes in TOC titles were kept literally ("What's New?"). This also affected CCLAS: 8 pages, re-embedded.
+  - Flare's `___` heading placeholders are now skipped instead of causing a 404.
+- **Gate check** (22 questions, no LLM): 16 of 16 on-topic answered, 5 of 6 off-topic refused.
+  - The exception: "How do I register samples by type in CCLAS EL?" asked under Fusion scores 0.711, just at the threshold, because Fusion has a "Configure Sample Types" page. End to end, the model still refused it correctly (69 s).
+- **Ranking note:** "How do I create a business unit?" ranks the Toolbars page first and "Create a Business Unit" second. The right page is in the top 6, but a reranker would put it first.

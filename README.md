@@ -23,7 +23,24 @@ Sources
 | Official documentation | <https://docs.dataminesoftware.com/CCLAS-EL/Latest/> | 1,439 topics, 3,541 chunks |
 | Datamine YouTube playlist | Official CCLAS videos, auto-captions | 27 videos (see [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md#youtube-videos)) |
 
-Other Datamine products can be added with a config file. No code changes are needed (see [Adding a product](docs/sources-and-ingestion.md#adding-a-product)).
+## Knowledge sources (Centric)
+Centric's public documentation is a [portal page](https://docs.dataminesoftware.com/Centric/) linking to release notes, not an online help site, so the Centric corpus is small (101 chunks).
+
+| Source | What | Size |
+|---|---|---|
+| Brochure | `data/Centric-Mobile-Brochure_EN_250917-1.pdf` | 6 pages |
+| Release notes | [Centric 2.22 Release Notes PDF](https://docs.dataminesoftware.com/Centric/Centric%202.22%20Release%20Notes.pdf): versions 2.17 to 2.22.6 | 29 pages, 80 chunks |
+| Release highlights | dataminesoftware.com posts for 2.22 and 2.20 | 2 pages |
+| Production FAQ | [dataminesoftware.com/solutions/production](https://dataminesoftware.com/solutions/production/): Datamine-wide, not Centric-only | 10 questions |
+
+## Knowledge sources (Fusion)
+| Source | What | Size |
+|---|---|---|
+| Official documentation | <https://docs.dataminesoftware.com/Fusion/Latest/>: installation and administration, data dictionary, release notes Fusion XI to SP 2.1 | 123 topics, 264 chunks |
+
+The public Fusion help is an installation and administration guide. It has no end-user guide, so everyday logging tasks are mostly not covered.
+
+Other Datamine products can be added with a config file (see [Adding a product](docs/sources-and-ingestion.md#adding-a-product)).
 
 ## Quick start
 Prerequisites: Python 3.11+ (developed on 3.15), Ollama with `llama3.1:8b` and `nomic-embed-text`, PostgreSQL 17 with the pgvector extension. Full setup is in [docs/operations.md](docs/operations.md).
@@ -77,6 +94,7 @@ Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 ## Documentation
 | Document | Read it for |
 |---|---|
+| [docs/implementation-rag.md](docs/implementation-rag.md) | End-to-end implementation, from ingestion to the API and the display ([version française](docs/implementation-rag.fr.md)) |
 | [docs/architecture.md](docs/architecture.md) | Components, data model, design decisions and why |
 | [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md) | Loaders, chunking, incremental ingest, adding a product or source |
 | [docs/retrieval-and-answering.md](docs/retrieval-and-answering.md) | Query planner, hybrid search, score gate, prompt, citations |

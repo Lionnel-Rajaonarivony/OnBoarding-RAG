@@ -19,6 +19,22 @@ const STARTERS = {
     "Are there training videos I can watch?",
     "What is new in CCLAS EL 3.0.6?",
   ],
+  Centric: [
+    "What is Centric and who uses it?",
+    "What are the key features of Centric Mobile?",
+    "What is new in Centric 2.22?",
+    "How do I upgrade Centric to 2.22?",
+    "Which systems can Centric integrate with?",
+    "How does Datamine support production reconciliation?",
+  ],
+  Fusion: [
+    "What is Fusion and what is Fusion Administrator?",
+    "What are the system requirements for Fusion XI?",
+    "How do I install Fusion XI?",
+    "How do I create a user in Fusion?",
+    "How do I create sample standards for QAQC?",
+    "What is new in Fusion XI Service Pack 2.0?",
+  ],
   default: ["What is this product used for?", "Where can I get help or training?"],
 };
 // stage -> [status of the badge (charter §3.5), badge word, explanation]
@@ -28,7 +44,7 @@ const STAGES = {
   checking: ["progress", "In progress", "Checking the material…"],
   generating: ["progress", "In progress", "Writing the answer…"],
 };
-const TYPE_LABEL = { docs: "Docs", video: "Video", brochure: "Brochure" };
+const TYPE_LABEL = { docs: "Docs", video: "Video", brochure: "Brochure", release_notes: "Release notes", web: "Web page" };
 const CARET = "\uE000";            // private-use character: never in real text
 
 let history = [];                            // [{question, answer}]

@@ -26,12 +26,34 @@ Coverage rules:
 - Only if nothing in the context is relevant, reply: "{refusal}" """
 
 
+# Extra grounding rules, added to the system prompt only when the context contains
+# passages of that type (so other products' prompts stay unchanged).
+SOURCE_RULES = {
+    "release_notes": "- Passages from release notes or release highlights describe what changed in a "
+                     "specific {product} version, named in the passage. Say which version a change "
+                     'belongs to (for example "since version 2.22 ..."), and do not present an older '
+                     "change as the latest.",
+    "web": '- Passages labelled "Datamine web page" come from the Datamine website and describe '
+           "Datamine's portfolio in general, often several products at once. Do not present them "
+           "as {product} features unless the passage names {product}.",
+}
+
+
 def source_label(c: Chunk) -> str:
     """Human-readable citation, shown to the user and in the context header."""
     if c.source_type == "brochure":
         return f"{c.doc_title}, page {c.page}"
     if c.source_type == "video":
         return f"Video transcript: {c.doc_title} ({c.section_title.removeprefix('Video ')})"
+    if c.source_type == "release_notes":
+        if not c.page:                                  # release highlights web page
+            return c.doc_title
+        # the chunk's header line is "title | version chapter | topic" (see chunking.py)
+        header = c.text.splitlines()[0] if c.text else ""
+        topic = " > ".join(header.split(" | ")[1:]) or c.section_title
+        return f"{c.doc_title}, page {c.page} ({topic})"
+    if c.source_type == "web":
+        return f"Datamine web page: {c.doc_title}" + (f" ({c.section_title})" if c.section_title else "")
     where = f" ({c.section_title})" if c.section_title else ""
     return f"{c.doc_title}{where}"
 
@@ -42,9 +64,17 @@ def build_context(hits: list[SearchHit]) -> str:
     return "\n\n".join(blocks)
 
 
+def system_prompt(product: str, source_types: set[str]) -> str:
+    base = SYSTEM_PROMPT.format(product=product, refusal=REFUSAL)
+    extra = [SOURCE_RULES[t].format(product=product) for t in sorted(source_types) if t in SOURCE_RULES]
+    if not extra:
+        return base
+    return base + "\n\nRules for some passages in this context:\n" + "\n".join(extra)
+
+
 def build_messages(question: str, hits: list[SearchHit], product: str) -> list[dict]:
     return [
-        {"role": "system", "content": SYSTEM_PROMPT.format(product=product, refusal=REFUSAL)},
+        {"role": "system", "content": system_prompt(product, {h.chunk.source_type for h in hits})},
         {"role": "user",
          "content": f"Context:\n\n{build_context(hits)}\n\nQuestion: {question}"},
     ]

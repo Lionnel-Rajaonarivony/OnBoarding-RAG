@@ -104,7 +104,7 @@ class AskRequest(BaseModel):
 def hit_json(n: int, h: SearchHit) -> dict:
     c = h.chunk
     if c.source.startswith("http"):
-        url = c.source
+        url = c.source + (f"#page={c.page}" if c.page else "")
     else:                                     # local PDF: served by /api/source-file
         url = f"/api/source-file?path={quote(c.source)}" + (f"#page={c.page}" if c.page else "")
     return {"n": n, "score": round(h.score, 4), "via": h.via, "source_type": c.source_type,

@@ -34,7 +34,10 @@ def print_sources(hits: list[SearchHit], answer_text: str) -> None:
         if key in seen:
             continue
         seen.add(key)
-        ref = f"page {c.page}" if c.source_type == "brochure" else c.source
+        if c.page and not c.source.startswith("http"):
+            ref = f"page {c.page}"                       # local PDF
+        else:
+            ref = c.source + (f"#page={c.page}" if c.page else "")
         print(f"  [{i}] {c.doc_title} — {c.section_title or ''} ({ref})".replace(" —  (", " ("))
 
 
