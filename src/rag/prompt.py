@@ -58,25 +58,62 @@ def source_label(c: Chunk) -> str:
     return f"{c.doc_title}{where}"
 
 
-def build_context(hits: list[SearchHit]) -> str:
-    blocks = [f"[{i}] Source: {source_label(h.chunk)}\n{h.chunk.text}"
+SINGLE_PRODUCT_RULE = ("- The context is about {product} only. Do not assume it applies to other "
+                       "Datamine products.")
+MULTI_PRODUCT_RULE = (
+    "- The context covers several Datamine products: {product}. Each passage's label starts with "
+    "the product it belongs to, for example \"Source (Fusion): ...\". A statement from a passage "
+    "applies ONLY to that passage's product: never attribute a feature, menu, setting or step of "
+    "one product to another.\n"
+    "- For a comparison, describe each product from its own passages, then compare them only on "
+    "points the passages cover. Never conclude that a product lacks a feature because the context "
+    "does not mention it; say that the material does not cover it.\n"
+    "- The context holds only a few passages per product, not their full documentation. Never "
+    "judge which product is better, more complete, more comprehensive or more advanced: state "
+    "what each passage says and let the reader compare.\n"
+    "- Passages about how the products work together (integrations) may describe both: say which "
+    "product does what.")
+
+
+def product_phrase(products: list[str]) -> str:
+    return products[0] if len(products) == 1 else ", ".join(products[:-1]) + " and " + products[-1]
+
+
+def build_context(hits: list[SearchHit], multi: bool = False) -> str:
+    def head(c: Chunk) -> str:
+        return f"Source ({c.product})" if multi else "Source"
+    blocks = [f"[{i}] {head(h.chunk)}: {source_label(h.chunk)}\n{h.chunk.text}"
               for i, h in enumerate(hits, 1)]
     return "\n\n".join(blocks)
 
 
-def system_prompt(product: str, source_types: set[str]) -> str:
-    base = SYSTEM_PROMPT.format(product=product, refusal=REFUSAL)
-    extra = [SOURCE_RULES[t].format(product=product) for t in sorted(source_types) if t in SOURCE_RULES]
+def system_prompt(product: str | list[str], source_types: set[str],
+                  missing: list[str] | None = None) -> str:
+    products = [product] if isinstance(product, str) else list(product)
+    phrase = product_phrase(products)
+    base = SYSTEM_PROMPT.format(product=phrase, refusal=REFUSAL)
+    if len(products) > 1:
+        base = base.replace("learn the product ", "learn the products ")
+        base = base.replace(SINGLE_PRODUCT_RULE.format(product=phrase),
+                            MULTI_PRODUCT_RULE.format(product=phrase))
+    extra = [SOURCE_RULES[t].format(product=phrase) for t in sorted(source_types) if t in SOURCE_RULES]
+    if missing:
+        extra.append(f"- No relevant material was found for {product_phrase(missing)}. For the "
+                     "parts of the question about it, say that the documentation available here "
+                     "does not cover it; do not guess.")
     if not extra:
         return base
     return base + "\n\nRules for some passages in this context:\n" + "\n".join(extra)
 
 
-def build_messages(question: str, hits: list[SearchHit], product: str) -> list[dict]:
+def build_messages(question: str, hits: list[SearchHit], product: str | list[str],
+                   missing: list[str] | None = None) -> list[dict]:
+    multi = not isinstance(product, str) and len(product) > 1
     return [
-        {"role": "system", "content": system_prompt(product, {h.chunk.source_type for h in hits})},
+        {"role": "system", "content": system_prompt(product, {h.chunk.source_type for h in hits},
+                                                    missing)},
         {"role": "user",
-         "content": f"Context:\n\n{build_context(hits)}\n\nQuestion: {question}"},
+         "content": f"Context:\n\n{build_context(hits, multi)}\n\nQuestion: {question}"},
     ]
 
 

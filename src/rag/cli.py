@@ -4,7 +4,6 @@ import re
 from . import pipeline
 from .config import TOP_K
 from .prompt import source_label
-from .retriever import Retriever
 from .store import PostgresStore, SearchHit
 
 
@@ -12,7 +11,7 @@ def print_hits(hits: list[SearchHit]) -> None:
     print("\nRetrieved chunks:")
     for i, h in enumerate(hits, 1):
         c = h.chunk
-        print(f"  [{i}] score={h.score:.3f} via={h.via} {c.source_type} | {c.chunk_id}")
+        print(f"  [{i}] {c.product} score={h.score:.3f} via={h.via} {c.source_type} | {c.chunk_id}")
         print(f"      {source_label(c)} | {c.source}")
         print("      " + c.text[:200].replace("\n", " ") + "...")
 
@@ -41,20 +40,24 @@ def print_sources(hits: list[SearchHit], answer_text: str) -> None:
         print(f"  [{i}] {c.doc_title} — {c.section_title or ''} ({ref})".replace(" —  (", " ("))
 
 
-def answer(retriever: Retriever, question: str, product: str, debug: bool = False,
+def answer(store: PostgresStore, question: str, product: str, debug: bool = False,
            use_llm: bool = True, k: int = TOP_K, history: list | None = None) -> str:
     """Run the pipeline and print it. Returns the answer text (for conversation memory)."""
     def show_retrieval(res: pipeline.Result) -> None:
         if debug or not use_llm:
             print("\nSearch queries:", *[f"\n  - {q}" for q in res.queries])
-            print(f"Gate score (your question's best match): {res.gate_score:.3f}")
+            print(f"Products: {', '.join(res.products)}"
+                  + (f"  (no relevant material for {', '.join(res.missing)})" if res.missing else ""))
+            print(f"Gate score (your question's best match): {res.gate_score:.3f}"
+                  + (f"  per product: {', '.join(f'{p} {v:.3f}' for p, v in res.product_scores.items())}"
+                     if len(res.products) > 1 else ""))
             print_hits(res.hits)
         if use_llm:
             print("\nAnswer:")
 
-    res = pipeline.run(retriever, question, product, history, k, use_llm=use_llm,
-                       on_retrieved=show_retrieval,
-                       on_token=lambda piece: print(piece, end="", flush=True))
+    res = pipeline.run_scoped(store, question, product, history, k, use_llm=use_llm,
+                              on_retrieved=show_retrieval,
+                              on_token=lambda piece: print(piece, end="", flush=True))
     if not use_llm:
         return ""
     if res.refused_by_gate:
@@ -67,14 +70,14 @@ def answer(retriever: Retriever, question: str, product: str, debug: bool = Fals
 
 def run(product: str = "CCLAS", use_llm: bool = True) -> None:
     store = PostgresStore()
-    retriever = Retriever(store, product)
     debug = False
     history: list[tuple[str, str]] = []       # short-term memory for follow-up questions
     print(f"{product} RAG Assistant  (/debug toggles retrieval details, /new forgets the "
           "conversation, /quit exits)")
     while True:
         try:
-            q = input(f"\nAsk a question about {product}:\n> ").strip()
+            scope = "Datamine products" if product == "all" else product
+            q = input(f"\nAsk a question about {scope} (name other products to compare):\n> ").strip()
         except (EOFError, KeyboardInterrupt):
             break
         if not q:
@@ -89,4 +92,4 @@ def run(product: str = "CCLAS", use_llm: bool = True) -> None:
             history.clear()
             print("conversation cleared")
             continue
-        history.append((q, answer(retriever, q, product, debug, use_llm, history=history)))
+        history.append((q, answer(store, q, product, debug, use_llm, history=history)))

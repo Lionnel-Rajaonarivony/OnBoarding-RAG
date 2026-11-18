@@ -235,6 +235,34 @@ The case that fails everywhere: a question that is only a bare identifier ("clsB
 
 ---
 
+### 3.5 Questions about several products
+
+**Where:** [`src/rag/products.py`](../src/rag/products.py) chooses the products; `pipeline.run_scoped()` and `pipeline.run_multi()` answer.
+
+**Which products:**
+1. the products **named in the question** (the product name or an `aliases` entry of its TOML, as whole words);
+2. otherwise those named in the **previous question**, so "How do they differ?" keeps its scope;
+3. otherwise the product **selected** in the interface, or every product with "All products".
+
+**One product:** the original path (`pipeline.run()`), unchanged. The evaluation still measures exactly this path.
+
+**Several products:**
+- **Planner:** gets one extra rule: write one query per product, keeping the topic ("QAQC quality control samples in Fusion").
+- **Queries per product,** each product searched in its own corpus:
+  - the question focused on that product ("Compare QAQC in Fusion");
+  - the question itself;
+  - the planner queries that name the product or name no product;
+  - for a product the user named, its overview ("What is Fusion and what is it used for?"), which comparisons need.
+- **A gate per product,** computed only on the queries that are about that product. A generic planner query such as "help and training" matches every corpus and must not open the gate. A product below the threshold is reported as `missing`: its passages are left out and the model is told to say it isn't covered.
+- **Context:** about `k / number of products` passages per product (at least 3), grouped by product, each labelled `Source (Fusion): …`.
+- **Prompt:** the rule "the context is about X only" is replaced by multi-product rules:
+  - a passage applies only to its own product;
+  - a comparison describes each product from its own passages;
+  - never conclude that a product lacks a feature because the context doesn't mention it;
+  - never rank the products ("more comprehensive"), because the context holds only a few passages per product.
+
+**Why per-product search:** "What is the difference between CCLAS and Fusion?" scores 0.773 against CCLAS but only 0.593 against Fusion, and its best Fusion passage was "Table Customization". "What is Fusion used for?" scores 0.746 and finds "Fusion Functionality". A single search would give a one-sided context.
+
 ## 4. Generating the answer
 
 **Where:** [`src/rag/prompt.py`](../src/rag/prompt.py) builds the messages; [`src/rag/generator.py`](../src/rag/generator.py) calls the model.

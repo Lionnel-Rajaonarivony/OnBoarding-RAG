@@ -40,6 +40,11 @@ Centric's public documentation is a [portal page](https://docs.dataminesoftware.
 
 The public Fusion help is an installation and administration guide. It has no end-user guide, so everyday logging tasks are mostly not covered.
 
+## Questions about several products
+Name the products in the question ("What is the difference between CCLAS and Fusion?", "Can CCLAS send assay results to Fusion?"), or choose **All products** in the interface (`--product all` on the command line, `"product": "all"` in the API).
+
+Each product is searched separately, and every passage is labelled with its product. A product with no relevant material is reported rather than guessed. A follow-up such as "How do they differ for QAQC?" keeps the products of the previous question. Details: [docs/implementation-rag.md](docs/implementation-rag.md#35-questions-about-several-products).
+
 Other Datamine products can be added with a config file (see [Adding a product](docs/sources-and-ingestion.md#adding-a-product)).
 
 ## Quick start
@@ -99,6 +104,7 @@ Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 | [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md) | Loaders, chunking, incremental ingest, adding a product or source |
 | [docs/retrieval-and-answering.md](docs/retrieval-and-answering.md) | Query planner, hybrid search, score gate, prompt, citations |
 | [docs/api.md](docs/api.md) | HTTP API (endpoints, streaming events) and the web interface |
+| [docs/api-contract.md](docs/api-contract.md) | API contract: request/response schemas, status codes, SSE event sequences, real example outputs |
 | [docs/evaluation.md](docs/evaluation.md) | Question set, metrics, tuning workflow, current results |
 | [docs/operations.md](docs/operations.md) | Installation, configuration, commands, troubleshooting |
 | [PROGRESS.md](PROGRESS.md) | Chronological project log: what was tried, measured and changed |
@@ -107,6 +113,7 @@ Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 This is an **educational prototype**. Known limitations:
 - **Small model, slow answers.** `llama3.1:8b` sometimes skips `[n]` markers or ignores a prompt rule. A stronger, hosted model is planned after the prototype.
 - **Bare identifiers.** A question that is only an identifier ("clsBOProduct") is refused, because its meaning score is low. Phrase it as a question ("What is the clsBOProduct class in the CCLAS API?").
+- **Comparisons are only as broad as the passages.** A multi-product answer sees about 3 passages per product. The prompt forbids ranking the products, but the 8B model occasionally still writes "more comprehensive".
 - **No reranker.** Occasionally the best page ranks 7th and is not given to the model.
 - **Text only.** Screenshots and images in the docs are not read, and tables are flattened.
 - **Video captions are auto-generated.** A glossary fixes recurring errors, but transcripts can still be wrong. Videos date from 2020 to 2024.

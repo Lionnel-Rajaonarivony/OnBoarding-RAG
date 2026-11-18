@@ -235,6 +235,34 @@ Le cas qui échoue partout : une question réduite à un identifiant nu (« clsB
 
 ---
 
+### 3.5 Questions sur plusieurs produits
+
+**Où :** [`src/rag/products.py`](../src/rag/products.py) choisit les produits ; `pipeline.run_scoped()` et `pipeline.run_multi()` répondent.
+
+**Quels produits :**
+1. les produits **nommés dans la question** (le nom du produit ou une entrée `aliases` de son TOML, en mots entiers) ;
+2. sinon ceux nommés dans la **question précédente**, pour que « How do they differ? » garde son périmètre ;
+3. sinon le produit **sélectionné** dans l'interface, ou tous avec « All products ».
+
+**Un seul produit :** le chemin d'origine (`pipeline.run()`), inchangé. L'évaluation mesure toujours exactement ce chemin.
+
+**Plusieurs produits :**
+- **Planificateur :** il reçoit une règle de plus : une requête par produit, en gardant le sujet (« QAQC quality control samples in Fusion »).
+- **Requêtes par produit,** chaque produit étant cherché dans son propre corpus :
+  - la question recentrée sur ce produit (« Compare QAQC in Fusion ») ;
+  - la question elle-même ;
+  - les requêtes du planificateur qui nomment ce produit ou n'en nomment aucun ;
+  - pour un produit nommé par l'utilisateur, sa présentation (« What is Fusion and what is it used for? »), indispensable pour une comparaison.
+- **Un seuil par produit,** calculé uniquement sur les requêtes qui portent sur ce produit. Une requête générique du planificateur comme « help and training » correspond à tous les corpus et ne doit pas ouvrir le seuil. Un produit sous le seuil est signalé comme `missing` : ses passages sont écartés et le modèle doit dire qu'il n'est pas couvert.
+- **Contexte :** environ `k / nombre de produits` passages par produit (au moins 3), regroupés par produit et étiquetés `Source (Fusion): …`.
+- **Prompt :** la règle « le contexte ne porte que sur X » est remplacée par des règles multi-produits :
+  - un passage ne vaut que pour son produit ;
+  - une comparaison décrit chaque produit à partir de ses propres passages ;
+  - ne jamais conclure qu'un produit n'a pas une fonction parce que le contexte n'en parle pas ;
+  - ne jamais classer les produits (« plus complet »), car le contexte ne contient que quelques passages par produit.
+
+**Pourquoi une recherche par produit :** « What is the difference between CCLAS and Fusion? » obtient 0,773 côté CCLAS mais seulement 0,593 côté Fusion, et son meilleur passage Fusion était « Table Customization ». « What is Fusion used for? » obtient 0,746 et trouve « Fusion Functionality ». Une recherche unique donnerait un contexte déséquilibré.
+
 ## 4. Génération de la réponse
 
 **Où :** [`src/rag/prompt.py`](../src/rag/prompt.py) construit les messages ; [`src/rag/generator.py`](../src/rag/generator.py) appelle le modèle.

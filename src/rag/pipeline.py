@@ -1,16 +1,22 @@
 """The question-answering pipeline, independent of any user interface.
 
-plan -> retrieve -> (gate) -> generate. Used by the CLI and by the evaluation script.
+plan -> retrieve -> (gate) -> generate. Used by the CLI, the API and the evaluation script.
+
+run()         one product (the original path, used by the evaluation)
+run_scoped()  decides which products the question is about (named in it, named in the previous
+              question, or the selected one) and calls run() or run_multi()
+run_multi()   several products: per-product queries, retrieval and gate, labelled context
 """
 import time
 from dataclasses import dataclass, field
 
-from .config import TOP_K
+from . import products as prod
+from .config import MIN_SCORE, TOP_K
 from .generator import generate
 from .prompt import REFUSAL, build_messages
 from .query_planner import plan
 from .retriever import Retriever
-from .store import SearchHit
+from .store import PostgresStore, SearchHit
 
 
 @dataclass
@@ -24,6 +30,9 @@ class Result:
     refused_by_gate: bool = False         # gate_score below MIN_SCORE: LLM not called
     seconds: float = 0.0
     timings: dict = field(default_factory=dict)
+    products: list = field(default_factory=list)        # products answered from
+    product_scores: dict = field(default_factory=dict)  # product -> its gate score
+    missing: list = field(default_factory=list)         # products with no relevant material
 
 
 def run(retriever: Retriever, question: str, product: str, history: list | None = None,
@@ -50,6 +59,88 @@ def run(retriever: Retriever, question: str, product: str, history: list | None 
         else:
             parts = []
             for piece in generate(build_messages(standalone, hits, product)):
+                parts.append(piece)
+                if on_token:
+                    on_token(piece)
+            res.answer = "".join(parts)
+        res.timings["generate"] = time.perf_counter() - t2
+    res.seconds = time.perf_counter() - t0
+    return res
+
+
+def run_scoped(store: PostgresStore, question: str, selected: str, history: list | None = None,
+               k: int = TOP_K, use_planner: bool = True, use_llm: bool = True,
+               on_retrieved=None, on_token=None) -> Result:
+    """selected: a product name or products.ALL."""
+    targets = prod.resolve(question, selected, history)
+    if len(targets) == 1:
+        p = targets[0]
+        retriever = Retriever(store, p)
+
+        def tag(res):
+            res.products, res.product_scores = [p], {p: res.gate_score}
+            if on_retrieved:
+                on_retrieved(res)
+        res = run(retriever, question, p, history, k, use_planner, use_llm, tag, on_token)
+        res.products, res.product_scores = [p], {p: res.gate_score}
+        return res
+    return run_multi(store, question, targets, history, k, use_planner, use_llm,
+                     on_retrieved, on_token)
+
+
+def run_multi(store: PostgresStore, question: str, products: list[str], history: list | None = None,
+              k: int = TOP_K, use_planner: bool = True, use_llm: bool = True,
+              on_retrieved=None, on_token=None) -> Result:
+    """Answer from several products, each searched in its own corpus.
+
+    Per product: queries = the user's question focused on that product, the question itself,
+    and the planner's queries that name it or name no product. Its gate score is the best of
+    the queries that are explicitly about it (generic planner queries such as "help and
+    training" match every corpus and must not open the gate). Products below MIN_SCORE are
+    reported as missing instead of filling the context with weak passages.
+    """
+    t0 = time.perf_counter()
+    phrase = ", ".join(products)
+    if use_planner:
+        standalone, extra = plan(question, history or [], phrase, scope=products)
+    else:
+        standalone, extra = question, []
+    t1 = time.perf_counter()
+    per_product = max(3, k // len(products))
+    hits: list[SearchHit] = []
+    scores: dict[str, float] = {}
+    all_queries: list[str] = [standalone]
+    named = prod.mentioned(f"{question} {standalone}")
+    for p in products:
+        others = [o for o in products if o != p]
+        focused = prod.focus(standalone, p, others)
+        mine = [q for q in extra if p in prod.mentioned(q)]
+        generic = [q for q in extra if not prod.mentioned(q)]
+        # a product the user named gets its overview too: comparisons need "what is X"
+        overview = [f"What is {p} and what is it used for?"] if p in named else []
+        queries = list(dict.fromkeys([focused, standalone, *mine, *overview, *generic]))
+        retriever = Retriever(store, p)
+        found, _ = retriever.search_many(queries, per_product)
+        gate_queries = [focused, standalone, *mine, *overview]
+        scores[p] = max(retriever.last_query_scores.get(q, 0.0) for q in gate_queries)
+        if scores[p] >= MIN_SCORE:
+            hits.extend(found)
+        all_queries += [q for q in queries if q not in all_queries]
+    included = [p for p in products if scores[p] >= MIN_SCORE]
+    missing = [p for p in products if scores[p] < MIN_SCORE]
+    t2 = time.perf_counter()
+    res = Result(question, standalone, all_queries, hits, max(scores.values()),
+                 timings={"plan": t1 - t0, "retrieve": t2 - t1},
+                 products=products, product_scores=scores, missing=missing)
+    if on_retrieved:
+        on_retrieved(res)
+    if use_llm:
+        if not included:
+            res.refused_by_gate = True
+            res.answer = REFUSAL
+        else:
+            parts = []
+            for piece in generate(build_messages(standalone, hits, included, missing)):
                 parts.append(piece)
                 if on_token:
                     on_token(piece)

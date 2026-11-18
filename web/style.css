@@ -135,7 +135,7 @@ a:hover { color: var(--ink); text-decoration: underline; }
 .toggle-chip:has(input:focus-visible) { outline: var(--focus); outline-offset: 2px; }
 
 /* ----------------------------------------------------------- badges (§3.5, §8.5) */
-.status-badge, .type-badge, .cite {
+.status-badge, .type-badge, .product-badge, .cite {
   display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; white-space: nowrap;
   border: 1px solid var(--border); border-radius: var(--radius-badge);
   font-size: 0.75rem; font-weight: 600; line-height: 1.4; color: var(--ink);
@@ -153,6 +153,7 @@ a:hover { color: var(--ink); text-decoration: underline; }
 .status-badge[data-status="problem"] .icon  { --icon: url("/assets/icons/x-circle-fill.svg"); }
 .status-badge[data-status="none"] .icon     { --icon: url("/assets/icons/circle.svg"); }
 .type-badge { background: var(--surface-alt); text-transform: uppercase; min-width: 5rem; justify-content: center; }
+.product-badge { background: var(--accent-tint); justify-content: center; min-width: 4.2rem; }   /* which product a passage is from (multi-product answers) */
 
 /* Citation marker: a counter-style badge; clickable in answers */
 .cite { padding: 0 6px; min-width: 1.6em; justify-content: center; background: var(--surface-alt);
@@ -226,11 +227,11 @@ button.cite:hover { background: var(--accent-tint); }
 .sources { border-top: 1px solid var(--border-soft); padding: 12px 20px 14px; }
 .source-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .source-list li {
-  display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;
   padding: 6px 8px; margin: 0 -8px; border-radius: var(--radius-badge); transition: background-color var(--duration);
 }
 .source-list li.flash { background: var(--accent-tint); box-shadow: inset 3px 0 0 var(--accent); }
-.source-list a { overflow-wrap: anywhere; }
+.source-list a { overflow-wrap: anywhere; flex: 1 1 16rem; min-width: 0; }
 
 /* ------------------------------------------------------- collapsible panel (§8.11) */
 .panel { border-top: 1px solid var(--border-soft); }
@@ -280,8 +281,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--surface-alt)
   .title-icon { display: none; }
   .app-footer { display: none; }
   .nav-health .health-text { font-size: 0.75rem; }
-  .source-list li { grid-template-columns: auto 1fr; justify-items: start; gap: 4px 8px; }
-  .source-list li a { grid-column: 1 / -1; }
+  .source-list li a { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }

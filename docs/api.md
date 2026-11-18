@@ -2,6 +2,8 @@
 
 `src/rag/api.py` (FastAPI) exposes the same pipeline as the CLI and serves the web UI from `web/`.
 
+> The exact contract (every field, status code, SSE sequence and real example outputs) is in [api-contract.md](api-contract.md).
+
 ```powershell
 .\.venv\Scripts\python.exe -I scripts\serve.py              # http://127.0.0.1:8000
 .\.venv\Scripts\python.exe -I scripts\serve.py --port 8080

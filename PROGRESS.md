@@ -320,3 +320,23 @@ Full-answer run (hybrid, before the floor), 34 questions:
 - **Gate check** (22 questions, no LLM): 16 of 16 on-topic answered, 5 of 6 off-topic refused.
   - The exception: "How do I register samples by type in CCLAS EL?" asked under Fusion scores 0.711, just at the threshold, because Fusion has a "Configure Sample Types" page. End to end, the model still refused it correctly (69 s).
 - **Ranking note:** "How do I create a business unit?" ranks the Toolbars page first and "Create a Business Unit" second. The right page is in the top 6, but a reranker would put it first.
+
+## 13. Update: questions about several products
+- **Need:** "What is the difference between CCLAS and Fusion?" couldn't be answered, because every question searched one product only.
+- **Measurement before building:** that question scores 0.773 against CCLAS but 0.593 against Fusion, with an irrelevant top passage ("Table Customization"). "What is Fusion used for?" scores 0.746 and finds "Fusion Functionality". A single search would therefore give a one-sided context, so each product is searched separately.
+- **Implementation:**
+  - `products.py` detects the products named in the question, then in the previous question, then falls back to the selected product or "all".
+  - `pipeline.run_scoped()` keeps the original single-product path; `run_multi()` handles several products:
+    - per-product queries: focused question, overview for named products, the planner's per-product queries;
+    - a per-product gate computed only on product-specific queries;
+    - products with no relevant material reported as `missing`.
+  - Prompt: passages labelled with their product, plus rules against transferring features, inferring absence, or ranking products.
+  - API: `"product": "all"`, and new fields `products`, `product_scores`, `missing` and `hit.product` (additions only).
+  - UI: "All products" option and comparison starters; product badges on sources when several products are involved; per-product scores in the details; "Answered from … material" line.
+  - CLI: `--product all`.
+- **Planner example matters:** with the example "What is Fusion used for?", the planner wrote overview queries even for "Compare QAQC". With a topic-keeping example ("QAQC quality control samples in Fusion"), the CCLAS side found its QC Review page.
+- **End to end:**
+  - "What is the difference between CCLAS and Fusion?" correctly described CCLAS as a LIMS and Fusion as a geological database, and mentioned their integration, with each claim cited from its own product (105 s).
+  - "Compare the licence prices of CCLAS and Fusion" correctly said prices aren't covered (91 s).
+  - The follow-up "How do they differ for QAQC?" was resolved to both products. The first version said "Fusion appears to have a more comprehensive approach", which isn't supported by 3 passages per product. After a no-ranking rule, the answer describes each product separately and notes the partial coverage, though one such phrase remains: a model limit (145 s).
+- **Unchanged:** the single-product prompt (checked byte for byte) and `pipeline.run()`, so the CCLAS evaluation results still apply.

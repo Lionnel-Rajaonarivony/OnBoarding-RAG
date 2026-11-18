@@ -35,8 +35,19 @@ const STARTERS = {
     "How do I create sample standards for QAQC?",
     "What is new in Fusion XI Service Pack 2.0?",
   ],
+  all: [
+    "What is the difference between CCLAS and Fusion?",
+    "Can CCLAS send assay results to Fusion?",
+    "Compare QAQC in CCLAS and Fusion",
+    "How do Centric and Fusion handle user management?",
+    "Which Datamine products manage laboratory samples?",
+    "What is Centric used for compared with CCLAS?",
+  ],
   default: ["What is this product used for?", "Where can I get help or training?"],
 };
+const ALL = "all";                 // product value meaning "every product"
+const productLabel = p => (p === ALL ? "all Datamine products" : p);
+const listProducts = ps => (ps.length < 2 ? ps.join("") : `${ps.slice(0, -1).join(", ")} and ${ps[ps.length - 1]}`);
 // stage -> [status of the badge (charter §3.5), badge word, explanation]
 const STAGES = {
   queued: ["waiting", "Queued", "The assistant is answering another question. Yours starts next."],
@@ -113,7 +124,7 @@ function addAssistantMessage() {
   const t0 = performance.now();
   const timer = setInterval(() => { $(".elapsed", node).textContent = fmtSeconds((performance.now() - t0) / 1000); }, 500);
   return {
-    node, hits: [], text: "",
+    node, hits: [], text: "", products: [], missing: [], multi: false,
     stopTimer() { clearInterval(timer); return (performance.now() - t0) / 1000; },
   };
 }
@@ -141,10 +152,19 @@ function renderAnswer(msg, streaming) {
   if (follow) scrollToBottom();
 }
 
-function sourceItem(hit) {
+function typeBadge(hit) {
+  return `<span class="type-badge">${escapeHtml(TYPE_LABEL[hit.source_type] || hit.source_type)}</span>`;
+}
+
+// shown only when an answer draws on several products
+function productBadge(msg, hit) {
+  return msg.multi && hit.product ? `<span class="product-badge">${escapeHtml(hit.product)}</span>` : "";
+}
+
+function sourceItem(msg, hit) {
   const li = document.createElement("li");
   li.dataset.n = hit.n;
-  li.innerHTML = `<span class="cite">${hit.n}</span><span class="type-badge">${escapeHtml(TYPE_LABEL[hit.source_type] || hit.source_type)}</span>`;
+  li.innerHTML = `<span class="cite">${hit.n}</span>${productBadge(msg, hit)}${typeBadge(hit)}`;
   const a = document.createElement("a");
   a.href = hit.url; a.target = "_blank"; a.rel = "noopener";
   a.textContent = hit.label;
@@ -156,7 +176,7 @@ function renderSources(msg, cited) {
   const list = $(".source-list", msg.node);
   list.innerHTML = "";
   const shown = cited.length ? msg.hits.filter(h => cited.includes(h.n)) : [];
-  shown.forEach(h => list.appendChild(sourceItem(h)));
+  shown.forEach(h => list.appendChild(sourceItem(msg, h)));
   const section = $(".sources", msg.node);
   section.hidden = !shown.length;
 }
@@ -165,11 +185,20 @@ function renderDetails(msg, r) {
   const body = $(".details-body", msg.node);
   const queries = r.queries.map(q => `<li>${escapeHtml(q)}</li>`).join("");
   const gateOk = r.sufficient ? "above the threshold: answered" : "below the threshold: not answered";
+  const products = r.products || [];
+  const perProduct = products.length > 1
+    ? `<dt>Per product</dt><dd>${products.map(p => {
+        const s = (r.product_scores || {})[p] ?? 0;
+        return `${escapeHtml(p)} ${s.toFixed(3)}${s >= r.min_score ? "" : " (no relevant material)"}`;
+      }).join("<br>")}</dd>`
+    : "";
   body.innerHTML = `
     <dl class="kv">
       <dt>Understood as</dt><dd>${escapeHtml(r.standalone)}</dd>
+      <dt>Products</dt><dd>${escapeHtml(listProducts(products)) || "None"}</dd>
       <dt>Search queries</dt><dd><ol>${queries}</ol></dd>
       <dt>Best match</dt><dd>${r.gate_score.toFixed(3)} (threshold ${r.min_score}; ${gateOk})</dd>
+      ${perProduct}
     </dl>`;
   for (const h of r.hits) {
     const div = document.createElement("div");
@@ -177,7 +206,7 @@ function renderDetails(msg, r) {
     div.innerHTML = `
       <div class="hit-head">
         <span class="cite">${h.n}</span>
-        <span class="type-badge">${escapeHtml(TYPE_LABEL[h.source_type] || h.source_type)}</span>
+        ${productBadge(msg, h)}${typeBadge(h)}
         <span class="score-bar" title="cosine similarity ${h.score}"><span style="width:${Math.max(0, Math.min(1, h.score)) * 100}%"></span></span>
         <code>${h.score.toFixed(3)}</code><code>${escapeHtml(h.via)}</code>
       </div>
@@ -236,6 +265,9 @@ async function ask(question) {
       if (event === "status") setStatus(msg, data.stage);
       else if (event === "retrieval") {
         msg.hits = data.hits;
+        msg.products = data.products || [];
+        msg.missing = data.missing || [];
+        msg.multi = msg.products.length > 1;
         renderDetails(msg, data);
         if (!data.sufficient) setStatus(msg, "checking");
       } else if (event === "token") {
@@ -255,6 +287,14 @@ async function ask(question) {
             + " Rephrase it with product terms, or ask about a related topic.");
         } else if (!data.cited.length) {
           addNote(msg, "info", "This answer cites no passage. Check it against the retrieval details.");
+        }
+        if (!data.refused && msg.missing.length) {
+          addNote(msg, "info", `No relevant material found for ${listProducts(msg.missing)}: the answer covers ${listProducts(msg.products.filter(p => !msg.missing.includes(p)))} only.`);
+        }
+        const answeredFrom = msg.products.filter(p => !msg.missing.includes(p));
+        if (!data.refused && answeredFrom.length && (msg.multi || answeredFrom[0] !== els.product.value)) {
+          $(".notes", msg.node).insertAdjacentHTML("beforeend",
+            `<p class="caption">Answered from ${escapeHtml(listProducts(answeredFrom))} material.</p>`);
         }
         $(".status", msg.node).hidden = true;
         $(".notes", msg.node).insertAdjacentHTML("beforeend", `<p class="caption">Answered in ${fmtSeconds(secs)}.</p>`);
@@ -320,8 +360,13 @@ async function loadProducts() {
       o.value = p.product; o.textContent = p.product;
       els.product.appendChild(o);
     }
+    if (list.length > 1) {
+      const o = document.createElement("option");
+      o.value = ALL; o.textContent = "All products";
+      els.product.appendChild(o);
+    }
     const saved = store.get("product");
-    if (saved && list.some(p => p.product === saved)) els.product.value = saved;
+    if (saved && (saved === ALL || list.some(p => p.product === saved))) els.product.value = saved;
   } catch {
     els.product.innerHTML = "<option>CCLAS</option>";
   }
@@ -331,7 +376,7 @@ async function loadProducts() {
 function onProductChange() {
   const p = els.product.value || "CCLAS";
   store.set("product", p);
-  document.querySelectorAll(".product-name").forEach(n => { n.textContent = p; });
+  document.querySelectorAll(".product-name").forEach(n => { n.textContent = productLabel(p); });
   els.starters.innerHTML = "";
   for (const q of STARTERS[p] || STARTERS.default) {
     const b = document.createElement("button");

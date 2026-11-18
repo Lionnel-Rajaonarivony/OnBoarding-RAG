@@ -52,9 +52,11 @@ class Retriever:
         queries can drift towards the corpus and must not open the gate.
         """
         lists, gate_score = [], 0.0
+        self.last_query_scores: dict[str, float] = {}       # best vector score per query
         for i, q in enumerate(dict.fromkeys(queries)):        # de-duplicate, keep order
             hits, best = self.search_one(q, k * 2)
             lists.append(hits)
+            self.last_query_scores[q] = best
             if i == 0:
                 gate_score = best
         taken: set[str] = set()

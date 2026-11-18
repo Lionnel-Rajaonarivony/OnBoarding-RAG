@@ -30,11 +30,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import pipeline
+from . import products as prod
 from .cli import cited_numbers
-from .config import (EMBED_MODEL, LLM_MODEL, MIN_SCORE, PRODUCTS_DIR, ROOT, TOP_K,
-                     load_env, load_product)
+from .config import EMBED_MODEL, LLM_MODEL, MIN_SCORE, ROOT, TOP_K, load_env
 from .prompt import is_refusal, source_label
-from .retriever import Retriever
 from .store import PostgresStore, SearchHit
 
 log = logging.getLogger("rag.api")
@@ -61,18 +60,14 @@ def store() -> PostgresStore:
 
 def products() -> dict[str, dict]:
     """{"CCLAS": config, ...} for every products/*.toml."""
-    out = {}
-    for f in sorted(PRODUCTS_DIR.glob("*.toml")):
-        cfg = load_product(f.stem)
-        out[cfg["product"]] = cfg
-    return out
+    return prod.configs()
 
 
 def check_product(name: str) -> str:
-    known = products()
-    match = next((p for p in known if p.lower() == name.lower()), None)
+    """Configured product name, or "all"; 404 otherwise."""
+    match = prod.canonical(name)
     if not match:
-        raise HTTPException(404, f"unknown product {name!r}; known: {sorted(known)}")
+        raise HTTPException(404, f"unknown product {name!r}; known: {sorted(products())} or 'all'")
     return match
 
 
@@ -85,7 +80,7 @@ class Turn(BaseModel):
 
 class SearchRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
-    product: str = "CCLAS"
+    product: str = Field("CCLAS", description="selected product, or \"all\". Products named in the question (or, for a follow-up, in the previous question) take precedence")
     k: int = Field(TOP_K, ge=1, le=20)
     use_planner: bool = False
     history: list[Turn] = Field(default_factory=list, max_length=20)
@@ -93,7 +88,7 @@ class SearchRequest(BaseModel):
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
-    product: str = "CCLAS"
+    product: str = Field("CCLAS", description="selected product, or \"all\". Products named in the question (or, for a follow-up, in the previous question) take precedence")
     k: int = Field(TOP_K, ge=1, le=20)
     history: list[Turn] = Field(default_factory=list, max_length=20,
                                 description="earlier turns, oldest first (for follow-ups)")
@@ -107,7 +102,8 @@ def hit_json(n: int, h: SearchHit) -> dict:
         url = c.source + (f"#page={c.page}" if c.page else "")
     else:                                     # local PDF: served by /api/source-file
         url = f"/api/source-file?path={quote(c.source)}" + (f"#page={c.page}" if c.page else "")
-    return {"n": n, "score": round(h.score, 4), "via": h.via, "source_type": c.source_type,
+    return {"n": n, "product": c.product, "score": round(h.score, 4), "via": h.via,
+            "source_type": c.source_type,
             "label": source_label(c), "title": c.doc_title, "section": c.section_title,
             "page": c.page, "url": url, "chunk_id": c.chunk_id, "text": c.text}
 
@@ -116,6 +112,9 @@ def retrieval_json(res: pipeline.Result) -> dict:
     return {"question": res.question, "standalone": res.standalone, "queries": res.queries,
             "gate_score": round(res.gate_score, 4), "min_score": MIN_SCORE,
             "sufficient": res.gate_score >= MIN_SCORE,
+            "products": res.products,
+            "product_scores": {p: round(v, 4) for p, v in res.product_scores.items()},
+            "missing": res.missing,
             "hits": [hit_json(i, h) for i, h in enumerate(res.hits, 1)]}
 
 
@@ -166,14 +165,14 @@ def list_products():
 @app.post("/api/search")
 def search(req: SearchRequest):
     product = check_product(req.product)
-    ret = Retriever(store(), product)
+    history = history_tuples(req.history)
     if req.use_planner:
         with LLM_LOCK:
-            res = pipeline.run(ret, req.question, product, history_tuples(req.history),
-                               req.k, use_llm=False)
+            res = pipeline.run_scoped(store(), req.question, product, history, req.k,
+                                      use_llm=False)
     else:
-        res = pipeline.run(ret, req.question, product, k=req.k, use_planner=False,
-                           use_llm=False)
+        res = pipeline.run_scoped(store(), req.question, product, history, req.k,
+                                  use_planner=False, use_llm=False)
     return {**retrieval_json(res), "timings": {k: round(v, 3) for k, v in res.timings.items()}}
 
 
@@ -181,8 +180,8 @@ def search(req: SearchRequest):
 def ask(req: AskRequest):
     product = check_product(req.product)
     with LLM_LOCK:
-        res = pipeline.run(Retriever(store(), product), req.question, product,
-                           history_tuples(req.history), req.k)
+        res = pipeline.run_scoped(store(), req.question, product,
+                                  history_tuples(req.history), req.k)
     return {**retrieval_json(res), **done_json(res)}
 
 
@@ -217,9 +216,9 @@ def ask_stream(req: AskRequest, request: Request):
                 if cancel.is_set():
                     return
                 events.put(("status", {"stage": "planning"}))
-                res = pipeline.run(Retriever(store(), product), req.question, product,
-                                   history_tuples(req.history), req.k,
-                                   on_retrieved=on_retrieved, on_token=on_token)
+                res = pipeline.run_scoped(store(), req.question, product,
+                                          history_tuples(req.history), req.k,
+                                          on_retrieved=on_retrieved, on_token=on_token)
                 events.put(("done", done_json(res)))
             finally:
                 LLM_LOCK.release()
