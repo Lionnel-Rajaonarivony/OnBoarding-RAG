@@ -126,6 +126,7 @@ Plain HTML, CSS and JavaScript, no JavaScript library.
 - **Sources:** only the passages the answer cites, each with a Docs/Video/Brochure badge and a link (docs page, video at the timestamp, or brochure page).
 - **Refusals** get a warning message box with a hint to rephrase. An answer with no citation gets an info box to check it against the details.
 - **Details toggle:** shows the standalone question, the search queries, the best-match score against the threshold, and every retrieved passage with its score, `via` and full text.
+- **Download .md:** under each finished answer, a button saves the question, the answer, any notes and the cited sources (with absolute links) as a Markdown file. It is built in the browser, with no API call. Links to local PDFs point to this server, so they work only while it runs.
 - **Other controls:** New conversation, Stop (aborts the request and stops generation), starter questions for new hires, product selector, and the server health in the navigation bar (Ready / Busy / Offline).
 - Follow-ups: the last 4 turns are sent as `history`.
 - Responsive layout (charter breakpoints 768 and 576 px). Text from the model is HTML-escaped before the small markdown renderer formats it.

@@ -340,3 +340,5 @@ Full-answer run (hybrid, before the floor), 34 questions:
   - "Compare the licence prices of CCLAS and Fusion" correctly said prices aren't covered (91 s).
   - The follow-up "How do they differ for QAQC?" was resolved to both products. The first version said "Fusion appears to have a more comprehensive approach", which isn't supported by 3 passages per product. After a no-ranking rule, the answer describes each product separately and notes the partial coverage, though one such phrase remains: a model limit (145 s).
 - **Unchanged:** the single-product prompt (checked byte for byte) and `pipeline.run()`, so the CCLAS evaluation results still apply.
+
+- **Follow-up (2026-11-18):** each finished answer now has a "Download .md" button (question, answer, notes, cited sources with absolute links), built in the browser.

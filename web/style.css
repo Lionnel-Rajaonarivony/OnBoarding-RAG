@@ -205,6 +205,8 @@ button.cite:hover { background: var(--accent-tint); }
 .answer .caret { display: inline-block; width: .45em; height: 1em; background: var(--accent); vertical-align: -.15em; }
 .notes:empty { display: none; }
 .notes { margin-top: 12px; display: grid; gap: 8px; }
+.msg-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-sm { min-height: 32px; padding: 4px 12px; font-size: 0.82rem; }
 .answer:empty + .notes { margin-top: 0; }
 
 /* -------------------------------------------------------------- messages (§8.9) */
