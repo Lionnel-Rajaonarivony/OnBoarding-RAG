@@ -1,0 +1,11 @@
+product = "Reconcilor"
+
+# Reconcilor's public online help (MadCap Flare, like CCLAS EL and Fusion): a full user guide
+# (getting started, tasks, screens, data analysis, stockpiles, reference data, configuration,
+# system settings and health) plus release notes.
+
+[[sources]]
+type = "flare"
+base_url = "https://docs.dataminesoftware.com/Reconcilor/Latest/"
+toc = "Data/Tocs/Online.js"
+title = "Reconcilor Documentation"

@@ -7,10 +7,13 @@ run_scoped()  decides which products the question is about (named in it, named i
               question, or the selected one) and calls run() or run_multi()
 run_multi()   several products: per-product queries, retrieval and gate, labelled context
 """
+import functools
+import inspect
 import time
 from dataclasses import dataclass, field
 
 from . import products as prod
+from . import usage
 from .config import MIN_SCORE, TOP_K
 from .generator import generate
 from .prompt import REFUSAL, build_messages
@@ -33,8 +36,33 @@ class Result:
     products: list = field(default_factory=list)        # products answered from
     product_scores: dict = field(default_factory=dict)  # product -> its gate score
     missing: list = field(default_factory=list)         # products with no relevant material
+    usage: dict = field(default_factory=dict)           # tokens per stage (usage.Meter.summary())
 
 
+def _metered(fn):
+    """Count the tokens of one pipeline run into Result.usage, and log it once
+    (only the outermost run logs, so run_multi -> ... never double-counts)."""
+    sig = inspect.signature(fn)
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        outermost = usage._current.get() is None
+        with usage.meter() as m:
+            res = fn(*args, **kwargs)
+            res.usage = m.summary()
+        if outermost:
+            bound = sig.bind(*args, **kwargs)
+            bound.apply_defaults()
+            usage.log_run("question", m, products=res.products, missing=res.missing,
+                          use_planner=bound.arguments["use_planner"],
+                          use_llm=bound.arguments["use_llm"],
+                          refused_by_gate=res.refused_by_gate, n_hits=len(res.hits),
+                          n_queries=len(res.queries), seconds=round(res.seconds, 2))
+        return res
+    return wrapper
+
+
+@_metered
 def run(retriever: Retriever, question: str, product: str, history: list | None = None,
         k: int = TOP_K, use_planner: bool = True, use_llm: bool = True,
         on_retrieved=None, on_token=None) -> Result:
@@ -49,7 +77,8 @@ def run(retriever: Retriever, question: str, product: str, history: list | None 
     hits, gate_score = retriever.search_many(queries, k)
     t2 = time.perf_counter()
     res = Result(question, standalone, queries, hits, gate_score,
-                 timings={"plan": t1 - t0, "retrieve": t2 - t1})
+                 timings={"plan": t1 - t0, "retrieve": t2 - t1},
+                 products=[product], product_scores={product: gate_score})
     if on_retrieved:
         on_retrieved(res)
     if use_llm:
@@ -88,6 +117,7 @@ def run_scoped(store: PostgresStore, question: str, selected: str, history: list
                      on_retrieved, on_token)
 
 
+@_metered
 def run_multi(store: PostgresStore, question: str, products: list[str], history: list | None = None,
               k: int = TOP_K, use_planner: bool = True, use_llm: bool = True,
               on_retrieved=None, on_token=None) -> Result:

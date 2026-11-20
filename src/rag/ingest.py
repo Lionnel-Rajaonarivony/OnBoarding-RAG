@@ -5,6 +5,7 @@ Documents that disappeared from the source are removed from the store.
 """
 import time
 
+from . import usage
 from .chunking import chunk_document, doc_hash, doc_key
 from .config import CACHE_DIR, ROOT, load_product
 from .embeddings import embed_documents
@@ -31,6 +32,17 @@ def iter_documents(product_cfg: dict, web_limit: int | None = None):
 
 
 def ingest_product(product: str, store: PostgresStore, web_limit: int | None = None) -> None:
+    """Ingest one product and report the embedding tokens used (only for new or changed
+    documents: unchanged ones are skipped and cost nothing)."""
+    with usage.meter() as m:
+        stats = _ingest_product(product, store, web_limit)
+    s = m.summary()
+    print(f"{stats['product']}: tokens embedded this run: {s['total_tokens']:,}"
+          + (f" ({s['total_tokens'] / stats['chunks_written']:,.0f} per chunk)" if stats["chunks_written"] else ""))
+    usage.log_run("ingest", m, **stats)
+
+
+def _ingest_product(product: str, store: PostgresStore, web_limit: int | None = None) -> dict:
     cfg = load_product(product)
     name = cfg["product"]
     known = store.doc_hashes(name)
@@ -62,3 +74,6 @@ def ingest_product(product: str, store: PostgresStore, web_limit: int | None = N
         store.refresh_keyword_stats()     # word frequencies for keyword-search IDF
     print(f"{name}: new={new} changed={changed} unchanged={skipped} "
           f"removed={len(stale)} chunks_written={chunks_written} ({time.time() - t0:.0f}s)")
+    return {"product": name, "new": new, "changed": changed, "unchanged": skipped,
+            "removed": len(stale), "chunks_written": chunks_written,
+            "seconds": round(time.time() - t0, 1)}

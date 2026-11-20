@@ -123,7 +123,8 @@ def done_json(res: pipeline.Result) -> dict:
             "refused": res.refused_by_gate or is_refusal(res.answer),
             "cited": sorted(cited_numbers(res.answer, len(res.hits))),
             "timings": {k: round(v, 2) for k, v in res.timings.items()},
-            "seconds": round(res.seconds, 2)}
+            "seconds": round(res.seconds, 2),
+            "usage": res.usage}
 
 
 def history_tuples(turns: list[Turn]) -> list[tuple[str, str]]:
@@ -173,7 +174,8 @@ def search(req: SearchRequest):
     else:
         res = pipeline.run_scoped(store(), req.question, product, history, req.k,
                                   use_planner=False, use_llm=False)
-    return {**retrieval_json(res), "timings": {k: round(v, 3) for k, v in res.timings.items()}}
+    return {**retrieval_json(res), "timings": {k: round(v, 3) for k, v in res.timings.items()},
+            "usage": res.usage}
 
 
 @app.post("/api/ask")

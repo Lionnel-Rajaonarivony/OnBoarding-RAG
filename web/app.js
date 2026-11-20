@@ -35,6 +35,14 @@ const STARTERS = {
     "How do I create sample standards for QAQC?",
     "What is new in Fusion XI Service Pack 2.0?",
   ],
+  Reconcilor: [
+    "What is Reconcilor?",
+    "What are reconciliation metrics and comparison values?",
+    "How do I import data into Reconcilor?",
+    "How do I create a stockpile in Reconcilor?",
+    "What dashboards are available in Reconcilor?",
+    "What is new in the latest Reconcilor release?",
+  ],
   all: [
     "What is the difference between CCLAS and Fusion?",
     "Can CCLAS send assay results to Fusion?",
@@ -219,6 +227,22 @@ function renderDetails(msg, r) {
   det.open = els.debug.checked;
 }
 
+const STAGE_LABEL = { embed_documents: "Document embeddings", embed_query: "Query embeddings",
+                      planner: "Query planner", answer: "Answer" };
+
+/** Tokens per stage, added to the details panel when the answer is complete. */
+function renderUsage(msg, u) {
+  if (!u || !u.stages) return;
+  const fmt = n => n.toLocaleString("en-US");
+  const rows = Object.entries(u.stages).map(([name, s]) =>
+    `${escapeHtml(STAGE_LABEL[name] || name)}: ${fmt(s.input_tokens)} in` +
+    (s.output_tokens ? ` / ${fmt(s.output_tokens)} out` : "") +
+    ` <span class="caption">(${escapeHtml(s.model)}, ${s.calls} call${s.calls > 1 ? "s" : ""})</span>`);
+  rows.push(`<strong>Total: ${fmt(u.total_tokens)}</strong> (${fmt(u.input_tokens)} in, ${fmt(u.output_tokens)} out)`);
+  const kv = $(".details-body .kv", msg.node);
+  if (kv) kv.insertAdjacentHTML("beforeend", `<dt>Tokens</dt><dd>${rows.join("<br>")}</dd>`);
+}
+
 // ----------------------------------------------------------------- network
 async function* sseEvents(response) {
   const reader = response.body.getReader();
@@ -297,7 +321,9 @@ async function ask(question) {
             `<p class="caption">Answered from ${escapeHtml(listProducts(answeredFrom))} material.</p>`);
         }
         $(".status", msg.node).hidden = true;
-        $(".notes", msg.node).insertAdjacentHTML("beforeend", `<p class="caption">Answered in ${fmtSeconds(secs)}.</p>`);
+        const tokens = data.usage && data.usage.total_tokens ? ` · ${data.usage.total_tokens.toLocaleString("en-US")} tokens` : "";
+        $(".notes", msg.node).insertAdjacentHTML("beforeend", `<p class="caption">Answered in ${fmtSeconds(secs)}${tokens}.</p>`);
+        renderUsage(msg, data.usage);
         addDownloadButton(msg, question, data);
         history.push({ question, answer: data.answer });
       } else if (event === "error") {

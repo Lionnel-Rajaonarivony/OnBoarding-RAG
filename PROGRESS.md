@@ -342,3 +342,46 @@ Full-answer run (hybrid, before the floor), 34 questions:
 - **Unchanged:** the single-product prompt (checked byte for byte) and `pipeline.run()`, so the CCLAS evaluation results still apply.
 
 - **Follow-up (2026-11-18):** each finished answer now has a "Download .md" button (question, answer, notes, cited sources with absolute links), built in the browser.
+
+## 14. Update: fourth product, Reconcilor
+- **Source:** https://docs.dataminesoftware.com/Reconcilor/Latest/. It is a Flare site like CCLAS EL and Fusion, so only a config file was needed (`products/reconcilor.toml`).
+  - The TOC has 2 chunk files, both read: 364 topics.
+  - Crawled in 404 s at the usual 0.5 s delay: 363 pages, 794 chunks. One topic was too short to keep.
+- **Content:** a full user guide, unlike Fusion's public installation guide: getting started, tasks, screens, data analysis (Continuum, dashboards), stockpiles, reference data, configuration, system settings and health, plus release notes.
+  - Diagrams such as the mine value chain are images and are not read; only the text around them is indexed.
+- **Gate check** (16 questions, no LLM):
+  - 12 of 12 answerable questions pass, all with a relevant top page;
+  - 3 of 3 off-topic questions refused (licence cost 0.698, France, CEO);
+  - a CCLAS question asked under Reconcilor is routed to CCLAS, as designed since section 13.
+  - "What is the F1 factor?" (0.631) is refused correctly: no Reconcilor page mentions F1, F2 or F3.
+- **End to end:**
+  - "What are reconciliation metrics and comparison values?" was answered from the matching page (106 s).
+  - "What is the F1 reconciliation factor in Reconcilor?" passed the gate (0.754) but the model refused correctly (48 s).
+  - "What is the difference between Reconcilor and Centric?" described each product from its own passages, with 4 correctly attributed citations and a note on partial coverage. "More comprehensive" appeared once again, a known limit of the 8B model (156 s).
+- **UI:** Reconcilor starter questions. The product list and "All products" pick it up automatically from the TOML file.
+
+## 15. Update: token accounting (for choosing production models)
+- **Counting:** `src/rag/usage.py` counts every model call with Ollama's exact counts (`prompt_eval_count`, `eval_count`). The stages are document embeddings, query embeddings, planner and answer.
+  - Checked: a cached prompt still reports its full size (919 tokens twice; 14.9 s, then 0.23 s), so counts match what a hosted API bills for input.
+- **Exposed in:**
+  - the API: a `usage` field in answers and search;
+  - the CLI: a `Tokens:` line;
+  - the interface: the total under the answer and a breakdown in the details;
+  - ingest output;
+  - `data/logs/usage.jsonl`.
+- **Tools:** `scripts/token_report.py` (averages, percentiles, corpus, projections, optional prices) and `scripts/token_benchmark.py` (12 fixed questions).
+- **Results** (2026-11-20, 12 questions: 10 answered, 2 refused by the gate):
+
+  | Per answered question | mean | p90 | max |
+  |---|---|---|---|
+  | LLM input (planner + answer) | 2,024 | 2,423 | 2,699 |
+  | LLM output (planner + answer) | 264 | 370 | 396 |
+  | of which answer prompt | 1,751 | 2,172 | 2,441 |
+  | query embeddings | 69 | 133 | 153 |
+  | total | 2,357 | 2,695 | 3,059 |
+
+  - Multi-product questions: about the same input (fewer, shorter passages per product), about 30% more output (290 vs 202) and about 3x more query embeddings.
+  - Refused by the gate: 322 tokens (planner + embeddings only).
+  - Corpus: 1,134,568 embedding tokens for 4,916 chunks (CCLAS 944k, Reconcilor 130k, Fusion 47k, Centric 13k), embedded once. Incremental runs embed only changed pages.
+  - Projection at 100 answered questions/day: about 6.1M LLM input, 0.8M LLM output and 0.2M embedding tokens per month.
+  - The largest answer prompt was 2,441 tokens, so an 8k context window is ample.

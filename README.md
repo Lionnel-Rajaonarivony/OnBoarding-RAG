@@ -40,6 +40,26 @@ Centric's public documentation is a [portal page](https://docs.dataminesoftware.
 
 The public Fusion help is an installation and administration guide. It has no end-user guide, so everyday logging tasks are mostly not covered.
 
+## Knowledge sources (Reconcilor)
+| Source | What | Size |
+|---|---|---|
+| Official documentation | <https://docs.dataminesoftware.com/Reconcilor/Latest/>: full user guide (getting started, tasks, screens, data analysis, stockpiles, reference data, configuration, system settings and health) and release notes | 363 topics, 794 chunks |
+
+## Token accounting
+Every model call is counted with Ollama's exact token counts (`src/rag/usage.py`): document embeddings at ingestion, query embeddings, the query planner, and the answer.
+- **Per question:** the API returns `usage`, the CLI prints a `Tokens:` line, and the interface shows the total under the answer, with a per-stage breakdown in the details.
+- **Per ingest run:** printed at the end and logged.
+- **Everything** is appended to `data/logs/usage.jsonl`. To summarise it:
+  - `python -I scripts/token_report.py [--corpus] [--questions-per-day N] [--price-in X --price-out Y --price-embed Z]` prints averages, percentiles and monthly projections;
+  - `scripts/token_benchmark.py` runs a fixed set of 12 questions to produce figures.
+
+Measured on 2026-11-20 (12 benchmark questions):
+- **An answered question:** about **2,000 LLM input + 260 output tokens** (p90: 2,400 + 370).
+- **A refused question:** about 320 tokens.
+- **The whole corpus:** **1.13M embedding tokens**, embedded once.
+
+Details: PROGRESS.md §15.
+
 ## Questions about several products
 Name the products in the question ("What is the difference between CCLAS and Fusion?", "Can CCLAS send assay results to Fusion?"), or choose **All products** in the interface (`--product all` on the command line, `"product": "all"` in the API).
 

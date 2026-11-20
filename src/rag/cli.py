@@ -4,6 +4,7 @@ import re
 from . import pipeline
 from .config import TOP_K
 from .prompt import source_label
+from .usage import format_summary
 from .store import PostgresStore, SearchHit
 
 
@@ -59,12 +60,14 @@ def answer(store: PostgresStore, question: str, product: str, debug: bool = Fals
                               on_retrieved=show_retrieval,
                               on_token=lambda piece: print(piece, end="", flush=True))
     if not use_llm:
+        print("\nTokens: " + format_summary(res.usage))
         return ""
     if res.refused_by_gate:
         print(res.answer + " (Best retrieval score was too low.)")
     else:
         print()
         print_sources(res.hits, res.answer)
+    print("\nTokens: " + format_summary(res.usage))
     return res.answer
 
 

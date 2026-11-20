@@ -8,6 +8,7 @@ import json
 
 import ollama
 
+from . import usage
 from .config import LLM_MODEL, LLM_NUM_CTX
 
 PLANNER_PROMPT = """You prepare search queries for a documentation search engine about the Datamine product {product}.
@@ -47,6 +48,8 @@ def plan(question: str, history: list[tuple[str, str]], product: str,
                 {"role": "user", "content": f"Conversation so far:\n{convo or '(none)'}\n"
                                             f"Latest message: {question}"},
             ])
+        usage.record("planner", LLM_MODEL, getattr(res, "prompt_eval_count", 0) or 0,
+                     getattr(res, "eval_count", 0) or 0)
         data = json.loads(res["message"]["content"])
         standalone = str(data.get("standalone_question") or question).strip()
         queries = [q.strip() for q in data.get("queries", []) if isinstance(q, str) and q.strip()]

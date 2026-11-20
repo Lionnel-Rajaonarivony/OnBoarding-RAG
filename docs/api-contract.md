@@ -101,6 +101,7 @@ Returned by `/api/ask`, and sent as the `done` event of the stream.
 | `cited` | int[] | Sorted, unique `n` values cited as `[n]` (only `n` between 1 and the number of hits). Forms like `[1, 3]` are not detected; `[1][3]` is |
 | `timings` | object | Seconds per step: `plan`, `retrieve`, `generate` (2 decimals) |
 | `seconds` | float | Total time |
+| `usage` | `Usage` | Tokens consumed by this question, per stage (see [2.6](#26-usage-token-counts)) |
 
 The refusal sentence is exactly: `The available documentation does not contain enough information to answer this.`
 
@@ -125,6 +126,24 @@ With **one product**, behaviour is exactly as before. With **several**:
 - each product is searched in its own corpus with its own queries: the question focused on that product, its overview ("What is X and what is it used for?") when the user named it, and the planner's per-product queries;
 - each product passes the gate on its own (`product_scores`);
 - the model gets passages labelled with their product, and rules that forbid attributing one product's features to another or ranking the products.
+
+### 2.6 `Usage`: token counts
+Returned in `Answer` (`/api/ask`, `done` event) and by `/api/search`. Counts come from the local models' own tokenizers via Ollama, and include cached prompt prefixes, as a hosted API would bill them.
+
+```json
+{"stages": {
+   "embed_query": {"model": "nomic-embed-text", "calls": 4, "input_tokens": 60,  "output_tokens": 0},
+   "planner":     {"model": "llama3.1:8b",      "calls": 1, "input_tokens": 255, "output_tokens": 48},
+   "answer":      {"model": "llama3.1:8b",      "calls": 1, "input_tokens": 1468, "output_tokens": 200}},
+ "input_tokens": 1783, "output_tokens": 248, "total_tokens": 2031}
+```
+| Stage | When | Tokens |
+|---|---|---|
+| `embed_query` | each search query (question, planner queries, per-product queries) | input only |
+| `planner` | query planner call (not with `use_planner: false`) | input + output |
+| `answer` | answer generation (absent when refused by the gate) | input + output |
+
+A stage that didn't run is absent. A stream cancelled during generation has no `done` event, so it reports no usage.
 
 ## 3. GET /api/health
 
@@ -203,7 +222,7 @@ Retrieval only, so it's fast and free. Use it to preview passages, test question
 | `use_planner` | bool | no | `false` | `true`: rewrite the question and add search queries (one LLM call, 10–30 s, waits if an answer is in progress) |
 | `history` | `Turn[]` | no | `[]` | max 20, oldest first. Used to keep the product scope of a follow-up, and by the planner when `use_planner` is `true` |
 
-**200 OK**: `Retrieval` plus `timings` (seconds, 3 decimals; `plan` is `0.0` without the planner).
+**200 OK**: `Retrieval` plus `timings` (seconds, 3 decimals; `plan` is `0.0` without the planner) and `usage` (see [2.6](#26-usage-token-counts)).
 
 Example: answerable question, planner off.
 ```http
