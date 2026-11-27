@@ -52,7 +52,7 @@ Also served, outside the contract:
 | Field | Type | Required | Rules |
 |---|---|---|---|
 | `question` | string | yes | max 2,000 characters |
-| `answer` | string | no (default `""`) | max 8,000 characters. The planner reads only its first 300 characters |
+| `answer` | string | no (default `""`) | max 20,000 characters. The planner reads only its first 300 characters, so clients may send just the start (the web UI sends 2,000) |
 
 ### 2.2 `Hit`: one retrieved passage
 | Field | Type | Meaning |

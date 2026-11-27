@@ -10,6 +10,7 @@ const els = {
 };
 
 const HISTORY_TURNS = 4;                     // earlier turns sent for follow-up questions
+const HISTORY_ANSWER_CHARS = 2000;           // of each earlier answer (long answers would exceed the API limit)
 const STARTERS = {
   CCLAS: [
     "I'm new to CCLAS. Where should I start learning?",
@@ -325,7 +326,8 @@ async function ask(question) {
         $(".notes", msg.node).insertAdjacentHTML("beforeend", `<p class="caption">Answered in ${fmtSeconds(secs)}${tokens}.</p>`);
         renderUsage(msg, data.usage);
         addDownloadButton(msg, question, data);
-        history.push({ question, answer: data.answer });
+        // the server reads only the start of earlier answers (the planner uses 300 characters)
+        history.push({ question, answer: data.answer.slice(0, HISTORY_ANSWER_CHARS) });
       } else if (event === "error") {
         throw new Error(data.message);
       }

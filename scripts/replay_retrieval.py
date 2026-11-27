@@ -7,7 +7,6 @@ queries as saved in the run.
 Usage: python scripts/replay_retrieval.py eval/results/<run>.json
 """
 import argparse
-import functools
 import json
 import sys
 from pathlib import Path
@@ -17,13 +16,24 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from evaluate import PRODUCT, first_rank, matches
-from rag import retriever as retriever_mod
+from rag import embeddings
 from rag.config import TOP_K, load_env
 from rag.retriever import Retriever
 from rag.store import PostgresStore
 
 # same query -> same vector; cache so variants only cost database lookups
-retriever_mod.embed_query = functools.lru_cache(maxsize=None)(retriever_mod.embed_query)
+_vectors: dict[str, object] = {}
+_embed_queries = embeddings.embed_queries
+
+
+def _cached_embed_queries(texts: list[str]) -> list:
+    todo = [t for t in texts if t not in _vectors]
+    if todo:
+        _vectors.update(zip(todo, _embed_queries(todo)))
+    return [_vectors[t] for t in texts]
+
+
+embeddings.embed_queries = _cached_embed_queries
 
 VARIANTS = {          # name: (hybrid, keyword_min_sim, keyword_weight, primary_picks)
     "vector only":                (False, 0.0, 1.0, 1),

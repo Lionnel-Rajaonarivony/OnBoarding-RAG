@@ -306,12 +306,16 @@ The 6 passages are numbered and labelled with a **readable citation label** (`so
 ### 4.3 The model call
 
 ```python
-ollama.chat(model="llama3.1:8b", messages=..., stream=True,
-            options={"temperature": 0.1, "num_ctx": 8192})
+ollama.chat(model="llama3.1:8b", messages=..., stream=True, keep_alive="30m",
+            options={"temperature": 0.1, "num_ctx": 8192, "num_gpu": 19, "num_predict": 2048})
 ```
 
 - **Low `temperature`:** factual, stable answers.
-- **Explicit `num_ctx = 8192`:** Ollama's default is smaller and silently truncates the context. The planner uses the same value, otherwise Ollama reloads the model at every change.
+- **Explicit `num_ctx = 8192`:** Ollama's default is smaller and silently truncates the context.
+- **`num_gpu = 19`:** 19 of the 33 layers on the GPU instead of Ollama's estimate of 11, about 50% faster writing (see section 8).
+- **Shared load options:** the planner uses the same `num_ctx` and `num_gpu` (`config.llm_options()`), otherwise Ollama reloads the model at every change.
+- **`keep_alive = 30m`:** the model stays loaded between questions, and the server preloads it at start.
+- **`num_predict = 2048`:** hard cap on the answer length. A cut answer ends with a note.
 - **Streaming:** pieces of text flow up to the interface as they are produced.
 
 ### 4.4 After generation
@@ -456,19 +460,22 @@ The set has 43 CCLAS questions, each with its expected sources: beginner, how-to
 
 ## 8. Performance and known limitations
 
-**Response time: about 95 s per answer** on a 4 GB laptop GPU.
+**Response time: about 65 s for a 200-token answer** on a 4 GB laptop GPU (about 95 s before the 2026-11-27 tuning). Answer length now dominates: each extra 100 tokens adds about 18 s.
 
 | Step | Time | Cause |
 |---|---|---|
-| Planner | 10–15 s | an extra LLM call |
-| Model reading the passages (about 1,470 tokens) | about 18 s | prompt reading speed |
-| Model writing the answer (about 200 tokens) | about 67 s | 3 tokens/s: 64% of the model runs on the CPU, because 6.2 GB doesn't fit in 4 GB |
+| Planner | about 8 s | an extra LLM call (about 250 tokens in, 45 out) |
+| Model reading the passages (about 1,450 tokens) | about 22 s | prompt reading speed, about 64 tokens/s |
+| Model writing the answer (about 190 tokens) | about 35 s | about 5.5 tokens/s: 14 of the 33 layers still run on the CPU, because 6.2 GB doesn't fit in 4 GB |
 
-**Options without changing the model:**
-- skip the planner for a first question;
-- shorter answers;
-- keep the model loaded;
-- Ollama memory settings.
+**Tuning already applied (same model):**
+- **19 GPU layers** (`LLM_NUM_GPU`): Ollama's own estimate was 11 and left about 1 GB of VRAM unused. Writing went from 3.2–4.0 to 4.6–6.1 tokens/s.
+- **Query embeddings on the CPU** (about 30 ms each): otherwise the embedding model takes VRAM, and loading it onto a full card evicts llama3.1. All of a question's queries go in one call.
+- **Model kept loaded 30 min and preloaded at server start:** no 7–10 s reload for the first question or after a pause.
+
+**Not applied:**
+- **Skipping the planner for a first question:** it would save about 8 s, and the evaluation shows the same retrieval hit rate without it (97%). But its extra queries spread the passages over more topics, which longer answers need.
+- **Quantising the KV cache** (`OLLAMA_KV_CACHE_TYPE=q8_0`, an Ollama server setting): it would free room for about 2 more GPU layers.
 
 A stronger, hosted model is planned after the prototype.
 

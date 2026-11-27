@@ -306,12 +306,16 @@ Les 6 passages sont numérotés et étiquetés par une **étiquette de citation 
 ### 4.3 L'appel au modèle
 
 ```python
-ollama.chat(model="llama3.1:8b", messages=..., stream=True,
-            options={"temperature": 0.1, "num_ctx": 8192})
+ollama.chat(model="llama3.1:8b", messages=..., stream=True, keep_alive="30m",
+            options={"temperature": 0.1, "num_ctx": 8192, "num_gpu": 19, "num_predict": 2048})
 ```
 
 - **`temperature` basse :** réponses factuelles et stables.
-- **`num_ctx = 8192`, explicite :** la valeur par défaut d'Ollama est plus petite et tronque le contexte sans prévenir. Le planificateur utilise la même valeur, sinon Ollama recharge le modèle à chaque changement.
+- **`num_ctx = 8192`, explicite :** la valeur par défaut d'Ollama est plus petite et tronque le contexte sans prévenir.
+- **`num_gpu = 19` :** 19 des 33 couches sur le GPU au lieu des 11 estimées par Ollama, soit une écriture environ 50 % plus rapide (voir section 8).
+- **Mêmes options de chargement :** le planificateur utilise les mêmes `num_ctx` et `num_gpu` (`config.llm_options()`), sinon Ollama recharge le modèle à chaque changement.
+- **`keep_alive = 30m` :** le modèle reste chargé entre deux questions, et le serveur le précharge au démarrage.
+- **`num_predict = 2048` :** limite stricte de longueur de la réponse. Une réponse coupée se termine par une note.
 - **Streaming :** les morceaux de texte remontent au fur et à mesure jusqu'à l'interface.
 
 ### 4.4 Après la génération
@@ -456,19 +460,22 @@ Le jeu contient 43 questions CCLAS, chacune avec ses sources attendues : débuta
 
 ## 8. Performances et limites connues
 
-**Temps de réponse : environ 95 s par réponse** sur un GPU de portable de 4 Go.
+**Temps de réponse : environ 65 s pour une réponse de 200 tokens** sur un GPU de portable de 4 Go (environ 95 s avant le réglage du 27/11/2026). La longueur de la réponse domine désormais : chaque centaine de tokens en plus ajoute environ 18 s.
 
 | Étape | Temps | Cause |
 |---|---|---|
-| Planificateur | 10–15 s | un appel LLM supplémentaire |
-| Lecture des passages par le modèle (environ 1 470 tokens) | environ 18 s | vitesse de lecture du prompt |
-| Écriture de la réponse (environ 200 tokens) | environ 67 s | 3 tokens/s : 64 % du modèle tourne sur le CPU, car 6,2 Go ne tiennent pas dans 4 Go |
+| Planificateur | environ 8 s | un appel LLM supplémentaire (environ 250 tokens lus, 45 écrits) |
+| Lecture des passages par le modèle (environ 1 450 tokens) | environ 22 s | vitesse de lecture du prompt, environ 64 tokens/s |
+| Écriture de la réponse (environ 190 tokens) | environ 35 s | environ 5,5 tokens/s : 14 des 33 couches tournent encore sur le CPU, car 6,2 Go ne tiennent pas dans 4 Go |
 
-**Pistes sans changer de modèle :**
-- sauter le planificateur pour une première question ;
-- des réponses plus courtes ;
-- garder le modèle chargé ;
-- les réglages mémoire d'Ollama.
+**Réglages déjà appliqués (même modèle) :**
+- **19 couches sur le GPU** (`LLM_NUM_GPU`) : l'estimation d'Ollama était de 11 et laissait environ 1 Go de VRAM inutilisé. L'écriture passe de 3,2–4,0 à 4,6–6,1 tokens/s.
+- **Embeddings des requêtes sur le CPU** (environ 30 ms chacun) : sinon le modèle d'embedding occupe de la VRAM, et le charger sur une carte pleine décharge llama3.1. Toutes les requêtes d'une question partent en un seul appel.
+- **Modèle gardé chargé 30 min et préchargé au démarrage du serveur :** plus de rechargement de 7–10 s pour la première question ou après une pause.
+
+**Non appliqué :**
+- **Sauter le planificateur pour une première question :** environ 8 s de gagnées, et l'évaluation montre le même taux de passages trouvés sans lui (97 %). Mais ses requêtes supplémentaires répartissent les passages sur plus de sujets, ce dont les réponses longues ont besoin.
+- **Quantifier le cache KV** (`OLLAMA_KV_CACHE_TYPE=q8_0`, un réglage du serveur Ollama) : de la place pour environ 2 couches GPU de plus.
 
 Le passage à un modèle plus puissant, hébergé, est prévu après le prototype.
 

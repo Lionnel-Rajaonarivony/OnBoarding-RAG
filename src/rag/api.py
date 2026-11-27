@@ -22,6 +22,8 @@ import logging
 import queue
 import re
 import threading
+import time
+from contextlib import asynccontextmanager
 from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -29,7 +31,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import pipeline
+from . import embeddings, generator, pipeline
 from . import products as prod
 from .cli import cited_numbers
 from .config import EMBED_MODEL, LLM_MODEL, MIN_SCORE, ROOT, TOP_K, load_env
@@ -75,7 +77,8 @@ def check_product(name: str) -> str:
 
 class Turn(BaseModel):
     question: str = Field(max_length=2000)
-    answer: str = Field("", max_length=8000)
+    # the planner reads only the first 300 characters; the limit just bounds the request size
+    answer: str = Field("", max_length=20000)
 
 
 class SearchRequest(BaseModel):
@@ -133,10 +136,27 @@ def history_tuples(turns: list[Turn]) -> list[tuple[str, str]]:
 
 # ------------------------------------------------------------------------- app
 
+def _warm_up() -> None:
+    """Load both models at server start, so the first question doesn't wait ~10 s for them."""
+    t = time.perf_counter()
+    try:
+        generator.warm_up()
+        embeddings.embed_query("warm up")
+        log.info("models loaded in %.1f s", time.perf_counter() - t)
+    except Exception as e:                     # Ollama not running yet: the first question loads them
+        log.warning("could not preload the models (%s); the first question will load them", e)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    threading.Thread(target=_warm_up, daemon=True).start()
+    yield
+
+
 app = FastAPI(title="Datamine product assistant API",
               description="Grounded question answering over Datamine product documentation, "
                           "brochures and videos. Answers cite numbered passages.",
-              version="0.1")
+              version="0.1", lifespan=lifespan)
 
 
 @app.get("/api/health")

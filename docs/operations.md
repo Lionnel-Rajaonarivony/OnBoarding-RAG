@@ -8,7 +8,7 @@
 | PostgreSQL | 17 | with the **pgvector** extension (0.8.1) |
 | Python packages | `requirements.txt` | pymupdf, beautifulsoup4, lxml, numpy, httpx, ollama, psycopg[binary], yt-dlp, youtube-transcript-api, fastapi, uvicorn |
 
-Hardware used: a laptop with a 4 GB Quadro T1000. `llama3.1:8b` with an 8k context runs partly on CPU, so an answer takes about 90 s and a planner call 10–15 s. Retrieval itself takes about 30 ms.
+Hardware used: a laptop with a 4 GB Quadro T1000. `llama3.1:8b` with an 8k context runs partly on CPU (19 of 33 layers on the GPU), so a 200-token answer takes about 65 s and a planner call about 8 s. Retrieval itself takes about 0.2 s.
 
 ## First-time setup
 ```powershell
@@ -46,7 +46,7 @@ pgvector has no official Windows binaries, so build it from source:
 | Task | Command |
 |---|---|
 | Ingest or refresh a product | `python -I scripts\ingest.py [product] [--limit N]` |
-| Web UI + HTTP API | `python -I scripts\serve.py [--host 127.0.0.1] [--port 8000]` (see [api.md](api.md)) |
+| Web UI + HTTP API | `python -I scripts\serve.py [--host 127.0.0.1] [--port 8888]` (see [api.md](api.md)) |
 | Ask (interactive) | `python -I scripts\ask.py [--product CCLAS] [--no-llm]` |
 | Ask once | `python -I scripts\ask.py "question" [--debug] [--no-llm] [-k 8]` |
 | Fetch and preview videos (no DB) | `python -I scripts\fetch_videos.py [product] [--show N]` |
@@ -74,13 +74,26 @@ This prints `(product, source_type, documents, chunks)` rows.
 | `eval/results/` | evaluation reports | yes (history is lost) |
 | `.env` | database credentials | no |
 
+## Speed settings
+In `src/rag/config.py`. They were tuned on the dev laptop (4 GB Quadro T1000, 32 GB RAM) on 2026-11-27.
+
+| Setting | Value | Effect |
+|---|---|---|
+| `LLM_NUM_GPU` | 19 | llama3.1 layers on the GPU (out of 33). Ollama's own estimate is 11. Override in `.env` with `LLM_NUM_GPU=<n>` or `LLM_NUM_GPU=auto`. |
+| `LLM_KEEP_ALIVE` | 30m | How long the model stays loaded after a question. The API server also preloads it at start. |
+| `LLM_MAX_ANSWER_TOKENS` | 2048 | Hard cap on one answer (about 1,500 words). |
+| `QUERY_EMBED_OPTIONS` | `{"num_gpu": 0}` | Query embeddings on the CPU, so the embedding model never takes VRAM from llama3.1. |
+
+To re-measure on another machine, ask the same question with different `LLM_NUM_GPU` values and compare `ollama ps` and the answer time.
+
 ## Troubleshooting
 | Symptom | Cause / fix |
 |---|---|
 | `pgvector extension is not installed` | Install pgvector (above), then re-run `setup_db.py`. |
 | `[video n/27] YouTube is rate-limiting caption requests` | YouTube's `IpBlocked` response, which is temporary. Cached videos are still used. Re-run `fetch_videos.py` hours later, then `ingest.py`. |
 | Second ingest re-embeds everything | Should not happen (autocommit is on). Check that `CHUNKER_VERSION` hasn't changed and the glossary hasn't been edited broadly. |
-| Answers are very slow | The model doesn't fit in GPU memory. `ollama ps` shows the CPU/GPU split. Use a smaller `LLM_NUM_CTX` or a smaller or hosted model. |
+| Answers are very slow | The model doesn't fit in GPU memory. `ollama ps` shows the CPU/GPU split: with the default settings it reads `43%/57% CPU/GPU`. If other apps use the GPU, the extra layers spill into shared memory and writing slows down: lower `LLM_NUM_GPU` in `.env` (for example `LLM_NUM_GPU=17`). On another machine, start with `LLM_NUM_GPU=auto`. |
+| `ollama ps` shows `nomic-embed-text` on the GPU | Something embedded with the default options (an ingest, or an old server). Harmless, but it takes VRAM from llama3.1. Restart the API server. |
 | Every question is refused | Check `MIN_SCORE`, that the embedding model is the one used at ingest, and that `stats()` shows chunks for the product. |
 | An off-topic question gets answered | Run it with `--debug` and look at the gate score. Consider raising `MIN_SCORE` slightly, then re-evaluate. |
 | Caption terms are wrong in answers | Add the misheard variant to `[glossary]` in the product TOML and re-ingest (only the affected segments are re-embedded). |

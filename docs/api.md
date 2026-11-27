@@ -5,12 +5,12 @@
 > The exact contract (every field, status code, SSE sequence and real example outputs) is in [api-contract.md](api-contract.md).
 
 ```powershell
-.\.venv\Scripts\python.exe -I scripts\serve.py              # http://127.0.0.1:8000
+.\.venv\Scripts\python.exe -I scripts\serve.py              # http://127.0.0.1:8888
 .\.venv\Scripts\python.exe -I scripts\serve.py --port 8080
 .\.venv\Scripts\python.exe -I scripts\serve.py --host 0.0.0.0   # reachable from the network: NO login, trusted networks only
 ```
-- Web UI: <http://127.0.0.1:8000/>
-- Interactive API docs (Swagger): <http://127.0.0.1:8000/docs>
+- Web UI: <http://127.0.0.1:8888/>
+- Interactive API docs (Swagger): <http://127.0.0.1:8888/docs>
 - OpenAPI schema: `/openapi.json`
 
 ## Endpoints
@@ -78,7 +78,7 @@ Brochure hits link to `/api/source-file?path=data/…pdf#page=N`.
 
 Browsers' `EventSource` only supports GET, so the UI reads the POST response body with `fetch` and parses events itself (`sseEvents` in `web/app.js`). Command-line example:
 ```bash
-curl -N -X POST http://127.0.0.1:8000/api/ask/stream -H "Content-Type: application/json" \
+curl -N -X POST http://127.0.0.1:8888/api/ask/stream -H "Content-Type: application/json" \
      -d '{"question": "What is CCLAS EL?"}'
 ```
 If the client disconnects, generation stops at the next token and frees the GPU.

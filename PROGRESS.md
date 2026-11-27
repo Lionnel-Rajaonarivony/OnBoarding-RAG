@@ -385,3 +385,28 @@ Full-answer run (hybrid, before the floor), 34 questions:
   - Corpus: 1,134,568 embedding tokens for 4,916 chunks (CCLAS 944k, Reconcilor 130k, Fusion 47k, Centric 13k), embedded once. Incremental runs embed only changed pages.
   - Projection at 100 answered questions/day: about 6.1M LLM input, 0.8M LLM output and 0.2M embedding tokens per month.
   - The largest answer prompt was 2,441 tokens, so an 8k context window is ample.
+
+## 16. Update: speed tuning with the same models (2026-11-27)
+- **Diagnosis** (Ollama log):
+  - Ollama put only 11 of llama3.1's 33 layers on the 4 GB GPU, leaving about 1 GB of VRAM unused. Flash attention was already on.
+  - `nomic-embed-text` took another 270 MB of VRAM. Loading it onto a full card evicts llama3.1 (seen in a test).
+- **Measured** (decode tokens/s, 100-token runs, noisy ±20%):
+
+  | GPU layers | 11 (Ollama default) | 14 | 17 | 18 | 19 | 20 | 33 (spills into shared memory) |
+  |---|---|---|---|---|---|---|---|
+  | tokens/s | 3.2–4.0 | 3.4 | 5.0 | 4.6 | 4.6–6.1 | 6.5 | 4.5 |
+
+  Prefill went from about 58 to 64 tokens/s. 19 is kept: 20 leaves almost no VRAM for other apps.
+- **Changes:**
+  - `LLM_NUM_GPU = 19`, overridable in `.env`, shared by the planner and the answer through `config.llm_options()`;
+  - query embeddings on the CPU (`num_gpu: 0`, about 30 ms, same vectors: cosine 0.99999), all of a question's queries in one call;
+  - `keep_alive` 30 min, plus a model preload when the API server starts;
+  - `num_predict = 2048` cap on the answer, with a note when it's cut.
+- **End to end** ("How do I create a stockpile in Reconcilor?", 1,452 tokens in, 191 out): 65.9 s (planner 8.3 s, retrieval 0.2 s, answer 57.4 s), against about 95 s for the same size before.
+- **Fixed:**
+  - the API rejected history answers over 8,000 characters (422), which long answers would hit on the next follow-up. The limit is now 20,000, and the UI sends only the first 2,000 characters (the planner reads 300);
+  - the docs said port 8000; the server's default is 8888.
+- **Not done:**
+  - skipping the planner for first questions: the same 97% hit rate without it, but its queries diversify the passages, which longer answers need;
+  - KV-cache quantisation: an Ollama server setting, not project code.
+

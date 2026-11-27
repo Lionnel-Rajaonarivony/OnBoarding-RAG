@@ -6,7 +6,7 @@ Across queries (from the planner): round-robin merge.
 """
 from .config import (HYBRID_SEARCH, KEYWORD_MAX_DF, KEYWORD_MIN_SIM, KEYWORD_WEIGHT,
                      MIN_SCORE, RRF_K, TOP_K)
-from .embeddings import embed_query
+from . import embeddings
 from .store import PostgresStore, SearchHit
 
 PER_SOURCE = 2      # at most this many chunks from the same page/doc
@@ -26,9 +26,11 @@ class Retriever:
         self.primary_picks = PRIMARY_PICKS
 
     # ------------------------------------------------------------ one query
-    def search_one(self, query: str, n: int) -> tuple[list[SearchHit], float]:
-        """Ranked hits for one query, plus its best pure-vector score (for the gate)."""
-        v = embed_query(query)
+    def search_one(self, query: str, n: int, v=None) -> tuple[list[SearchHit], float]:
+        """Ranked hits for one query, plus its best pure-vector score (for the gate).
+        v: the query's vector, when the caller already embedded it."""
+        if v is None:
+            v = embeddings.embed_query(query)
         vec = self.store.search(v, n, self.product)
         best_vector = vec[0].score if vec else 0.0
         if not self.hybrid:
@@ -53,8 +55,10 @@ class Retriever:
         """
         lists, gate_score = [], 0.0
         self.last_query_scores: dict[str, float] = {}       # best vector score per query
-        for i, q in enumerate(dict.fromkeys(queries)):        # de-duplicate, keep order
-            hits, best = self.search_one(q, k * 2)
+        unique = list(dict.fromkeys(queries))                 # de-duplicate, keep order
+        vectors = embeddings.embed_queries(unique)            # one embedding call for all
+        for i, (q, v) in enumerate(zip(unique, vectors)):
+            hits, best = self.search_one(q, k * 2, v)
             lists.append(hits)
             self.last_query_scores[q] = best
             if i == 0:

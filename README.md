@@ -76,7 +76,7 @@ python -m venv .venv
 # put PGADMIN_URL=postgresql://postgres:<pw>@localhost:5432/postgres in .env, then:
 .\.venv\Scripts\python.exe -I scripts\setup_db.py      # creates the cclas_rag database and user
 .\.venv\Scripts\python.exe -I scripts\ingest.py        # crawl + embed (first run ~1 h, later runs seconds)
-.\.venv\Scripts\python.exe -I scripts\serve.py         # web UI at http://127.0.0.1:8000, API docs at /docs
+.\.venv\Scripts\python.exe -I scripts\serve.py         # web UI at http://127.0.0.1:8888, API docs at /docs
 .\.venv\Scripts\python.exe -I scripts\ask.py           # or: interactive Q&A in the terminal
 ```
 
@@ -112,7 +112,7 @@ In interactive mode: `/debug` shows the search queries, retrieved passages and s
 | Off-topic questions refused | 6/6 |
 | On-topic questions wrongly refused | 0/37 |
 | Answers with valid citations | 36/37 |
-| Time per answer | ~95 s on a 4 GB laptop GPU (model partly on CPU) |
+| Time per answer | ~65 s for a 200-token answer on a 4 GB laptop GPU (model partly on CPU; ~95 s before the speed tuning in [docs/operations.md](docs/operations.md#speed-settings)) |
 
 Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 
@@ -120,6 +120,7 @@ Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 | Document | Read it for |
 |---|---|
 | [docs/implementation-rag.md](docs/implementation-rag.md) | End-to-end implementation, from ingestion to the API and the display ([version française](docs/implementation-rag.fr.md)) |
+| [docs/glossary.md](docs/glossary.md) | Technical terms of RAG and this system (tokens, context window, embeddings, hybrid search, score gate...) |
 | [docs/architecture.md](docs/architecture.md) | Components, data model, design decisions and why |
 | [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md) | Loaders, chunking, incremental ingest, adding a product or source |
 | [docs/retrieval-and-answering.md](docs/retrieval-and-answering.md) | Query planner, hybrid search, score gate, prompt, citations |

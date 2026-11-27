@@ -1,7 +1,7 @@
 """Start the API + web UI.
 
-Usage: python -I scripts/serve.py [--host 127.0.0.1] [--port 8000]
-Then open http://127.0.0.1:8000  (API docs: http://127.0.0.1:8000/docs)
+Usage: python -I scripts/serve.py [--host 127.0.0.1] [--port 8888]
+Then open http://127.0.0.1:8888  (API docs: http://127.0.0.1:8888/docs)
 
 The default host only accepts connections from this computer. Use --host 0.0.0.0
 to let colleagues on the network connect: there is no login, so only do that on
