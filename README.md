@@ -120,6 +120,8 @@ Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 | Document | Read it for |
 |---|---|
 | [docs/implementation-rag.md](docs/implementation-rag.md) | End-to-end implementation, from ingestion to the API and the display ([version française](docs/implementation-rag.fr.md)) |
+| [docs/technology-choices-and-costs.md](docs/technology-choices-and-costs.md) | Why each technology was chosen, production options (hosted model, cloud GPU, in-house GPU) and monthly cost estimates |
+| [docs/demo-it-team.md](docs/demo-it-team.md) | Speaker notes for demonstrating the assistant to the IT team (demo script, Q&A, what IT is asked for) |
 | [docs/glossary.md](docs/glossary.md) | Technical terms of RAG and this system (tokens, context window, embeddings, hybrid search, score gate...) |
 | [docs/architecture.md](docs/architecture.md) | Components, data model, design decisions and why |
 | [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md) | Loaders, chunking, incremental ingest, adding a product or source |
