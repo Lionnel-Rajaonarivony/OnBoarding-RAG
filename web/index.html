@@ -21,6 +21,20 @@
     </div>
   </nav>
 
+  <div class="app-body">
+  <aside id="sidebar" class="sidebar" aria-labelledby="history-title">
+    <div class="sidebar-head">
+      <h2 id="history-title" class="micro-label">Conversation history</h2>
+      <button id="close-sidebar" class="icon-btn sidebar-close" type="button" title="Close the history">
+        <span class="icon i-x-lg" aria-hidden="true"></span><span class="sr-only">Close the history</span>
+      </button>
+    </div>
+    <div id="conv-state" class="sidebar-state" role="status"></div>
+    <ul id="conv-list" class="conv-list"></ul>
+  </aside>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+  <div class="main-col">
   <header class="page-header">
     <div class="page-header-inner">
       <div class="page-title">
@@ -39,6 +53,9 @@
           <input type="checkbox" id="debug">
           <span class="icon i-eye" aria-hidden="true"></span><span>Retrieval details</span>
         </label>
+        <button id="open-sidebar" class="btn btn-new btn-history" type="button" aria-controls="sidebar" aria-expanded="false">
+          History
+        </button>
         <button id="new-chat" class="btn btn-new" type="button">
           <span class="icon i-plus-lg" aria-hidden="true"></span>New conversation
         </button>
@@ -78,9 +95,39 @@
   </form>
 
   <footer class="app-footer">Datamine Learning Assistant © 2026 · educational prototype</footer>
+  </div>
+  </div>
+
+  <dialog id="confirm-delete" class="dialog dialog-confirm" aria-labelledby="confirm-delete-title">
+    <form method="dialog">
+      <div class="dialog-head">
+        <span class="icon i-trash3" aria-hidden="true"></span>
+        <h2 id="confirm-delete-title">Delete conversation?</h2>
+      </div>
+      <p class="dialog-body">Delete “<span class="confirm-title"></span>”? Its questions and answers will be deleted and cannot be restored.</p>
+      <div class="dialog-foot">
+        <button value="cancel" class="btn btn-light" autofocus>Cancel</button>
+        <button value="delete" class="btn btn-danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
 
   <template id="tpl-user">
     <article class="msg user"><div class="bubble"></div></article>
+  </template>
+
+  <template id="tpl-conv">
+    <li class="conv-item">
+      <a class="conv-link"><span class="conv-title"></span><time class="conv-date"></time></a>
+      <div class="conv-actions">
+        <button type="button" class="icon-btn" data-action="rename" title="Rename">
+          <span class="icon i-pencil-square" aria-hidden="true"></span><span class="sr-only">Rename</span>
+        </button>
+        <button type="button" class="icon-btn" data-action="delete" title="Delete">
+          <span class="icon i-trash3" aria-hidden="true"></span><span class="sr-only">Delete</span>
+        </button>
+      </div>
+    </li>
   </template>
 
   <template id="tpl-assistant">

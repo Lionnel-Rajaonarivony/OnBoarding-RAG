@@ -1,4 +1,4 @@
-"""One-off: create the app database and user, then the tables.
+"""One-off: create the app database and user, then the tables (retrieval and saved conversations).
 
 Reads PGADMIN_URL from .env (superuser). Writes DATABASE_URL back to .env.
 Never prints passwords.
@@ -16,6 +16,7 @@ import psycopg
 from psycopg import sql
 
 from rag.config import load_env
+from rag.conversations import ConversationStore
 from rag.store import PostgresStore
 
 load_env()
@@ -47,4 +48,5 @@ if "DATABASE_URL" not in os.environ:
 
 store = PostgresStore()
 store.init_schema()
+ConversationStore().init_schema()     # users, conversations, messages (the API also creates them)
 print("schema ready")

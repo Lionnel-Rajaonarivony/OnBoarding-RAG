@@ -64,6 +64,12 @@ a:hover { color: var(--ink); text-decoration: underline; }
 .i-plus-lg                  { --icon: url("/assets/icons/plus-lg.svg"); }
 .i-x-circle                 { --icon: url("/assets/icons/x-circle.svg"); }
 .i-x-circle-fill            { --icon: url("/assets/icons/x-circle-fill.svg"); }
+.i-x-lg                     { --icon: url("/assets/icons/x-lg.svg"); }
+.i-check-lg                 { --icon: url("/assets/icons/check-lg.svg"); }
+.i-pencil-square            { --icon: url("/assets/icons/pencil-square.svg"); }
+.i-trash3                   { --icon: url("/assets/icons/trash3.svg"); }
+.i-journal-plus             { --icon: url("/assets/icons/journal-plus.svg"); }
+.i-exclamation-circle       { --icon: url("/assets/icons/exclamation-circle.svg"); }
 
 /* ------------------------------------------------------------- navigation (§8.1) */
 .app-nav { background: var(--nav-bg); color: #F3F3F3; }
@@ -120,6 +126,17 @@ a:hover { color: var(--ink); text-decoration: underline; }
 .btn-light:hover { background: var(--surface-alt); }
 .btn-new { background: var(--surface); color: var(--ink); }
 .btn-new:hover, .btn-new:focus-visible { background: var(--accent); color: #FFFFFF; }
+/* §8.4: red only in the confirmation popup of a deletion */
+.btn-danger { background: var(--status-problem); border-color: var(--status-problem); color: #FFFFFF; }
+.btn-danger:hover, .btn-danger:focus-visible { background: color-mix(in srgb, var(--status-problem) 80%, #000000); }
+.btn-danger:disabled, .btn-light:disabled { opacity: .55; cursor: default; }
+.icon-btn {                                     /* §17 D1: 32 × 32 icon buttons with a tooltip */
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; padding: 0; cursor: pointer;
+  background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: var(--radius);
+  transition: background-color var(--duration), color var(--duration), border-color var(--duration);
+}
+.icon-btn:hover { background: var(--surface); border-color: var(--border); color: var(--ink); }
 
 /* Toggle pill (§8.5): hidden checkbox inside a label; on = tint + filled check */
 .toggle-chip {
@@ -176,6 +193,58 @@ button.cite:hover { background: var(--accent-tint); }
   letter-spacing: .4px; color: var(--muted);
 }
 .caption { font-size: 0.8rem; color: var(--muted); }
+
+/* ------------------------------------------------- layout: history + main column */
+.app-body { flex: 1; display: flex; min-height: 0; }
+.main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* ------------------------------------------------------- conversation history */
+.sidebar {
+  width: 280px; flex: none; display: flex; flex-direction: column; overflow-y: auto;
+  background: var(--surface); border-right: 1px solid var(--accent-tint);
+}
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 16px 8px; min-height: 52px; }
+.sidebar-head .micro-label { margin: 0; }
+.sidebar-close { display: none; }
+.sidebar-state:empty { display: none; }
+.sidebar-state { padding: 0 12px 12px; font-size: 0.85rem; }
+.sidebar-state .alert { font-size: 0.82rem; }
+.sidebar-state .btn { margin-top: 8px; }
+.conv-list { list-style: none; margin: 0; padding: 0 8px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.conv-item { display: flex; align-items: center; gap: 2px; border-radius: var(--radius); transition: background-color var(--duration); }
+.conv-item:hover, .conv-item:focus-within { background: var(--surface-alt); }
+.conv-item.current { background: var(--accent-tint); box-shadow: inset 3px 0 0 var(--accent); }
+.conv-link { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 8px 6px 8px 12px; color: var(--ink); font-weight: 400; }
+.conv-link:hover { color: var(--ink); text-decoration: none; }
+.conv-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.88rem; }
+.conv-item.current .conv-title { font-weight: 600; }
+.conv-date { font-size: 0.75rem; color: var(--muted); }
+.conv-actions { display: flex; gap: 2px; padding-right: 4px; opacity: 0; transition: opacity var(--duration); }
+.conv-item:hover .conv-actions, .conv-item:focus-within .conv-actions, .conv-item.current .conv-actions { opacity: 1; }
+.conv-rename { flex: 1; min-width: 0; display: flex; gap: 2px; align-items: center; padding: 4px; }
+.conv-rename .form-control { flex: 1; min-width: 0; min-height: 32px; padding: 4px 8px; font-size: 0.86rem; }
+.sidebar-backdrop { display: none; }
+
+/* ------------------------------------------------------- empty state (§8.14) */
+.empty-state { text-align: center; padding: 40px 20px; }
+.empty-state > .icon { font-size: 2.2rem; color: var(--muted); }
+.empty-state h2, .empty-state h3 { margin: 8px 0 4px; font-size: 1rem; }
+.empty-state p { margin: 0 0 12px; color: var(--muted); }
+.sidebar .empty-state { padding: 24px 8px; }
+.sidebar .empty-state > .icon { font-size: 1.6rem; }
+
+/* ------------------------------------------------------------ popups (§8.10) */
+.dialog {
+  width: min(640px, 100vw - 32px); padding: 0; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(49,48,48,.25);
+}
+.dialog-confirm { width: min(480px, 100vw - 32px); }
+.dialog::backdrop { background: rgba(49,48,48,.4); }
+.dialog-head { display: flex; gap: 10px; align-items: center; padding: 14px 20px; background: var(--surface-alt); }
+.dialog-head h2 { margin: 0; font-size: 1rem; }
+.dialog-head .icon { color: var(--accent); }
+.dialog-body { margin: 0; padding: 16px 20px; overflow-wrap: anywhere; }
+.dialog-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 0 20px 16px; }
 
 /* ------------------------------------------------------------------ thread */
 .thread { flex: 1; overflow-y: auto; padding: 8px var(--pad-x) 12px; display: flex; flex-direction: column; gap: 20px; }
@@ -269,6 +338,21 @@ code { font-family: var(--mono); font-size: .9em; background: var(--surface-alt)
 }
 
 /* ------------------------------------------------------------ responsive (§10) */
+@media (min-width: 901px) {
+  .btn-history { display: none; }
+}
+@media (max-width: 900px) {            /* history becomes a drawer, opened from the header */
+  .sidebar {
+    position: fixed; z-index: 40; top: 0; bottom: 0; left: 0; width: min(320px, 86vw);
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform var(--duration), visibility var(--duration);
+    box-shadow: 0 12px 32px rgba(49,48,48,.25);
+  }
+  body.sidebar-open .sidebar { transform: none; visibility: visible; }
+  .sidebar-close { display: inline-flex; }
+  .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(49,48,48,.4); }
+  .conv-actions { opacity: 1; }
+}
 @media (max-width: 768px) {
   :root { --pad-x: 14px; }
   .app-logo { width: 148px; max-height: 36px; }
@@ -279,7 +363,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--surface-alt)
 }
 @media (max-width: 576px) {
   .page-actions { width: 100%; }
-  .page-actions .btn-new { flex: 1; }
+  .page-actions #new-chat { flex: 1; }
   .title-icon { display: none; }
   .app-footer { display: none; }
   .nav-health .health-text { font-size: 0.75rem; }

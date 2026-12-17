@@ -9,7 +9,7 @@ For an overview of the API and the web interface, see [api.md](api.md).
 | Base URL | `http://127.0.0.1:8888` (default of `scripts/serve.py`; change with `--host` / `--port`) |
 | API version | `0.1` (shown in `/openapi.json`) |
 | Format | JSON, UTF-8. Streaming route: Server-Sent Events (`text/event-stream`) |
-| Authentication | **None.** The server listens on localhost by default; don't expose it beyond a trusted network |
+| Authentication | **None.** The server listens on localhost by default; don't expose it beyond a trusted network. Saved conversations belong to a browser identity cookie (see [§12](#12-saved-conversations)) |
 | Rate limiting | None. LLM work is serialised: one answer at a time (see [Concurrency](#concurrency)) |
 | Machine-readable schema | `GET /openapi.json`; interactive docs at `GET /docs` |
 
@@ -25,6 +25,7 @@ For an overview of the API and the web interface, see [api.md](api.md).
 9. [Errors](#9-errors)
 10. [Concurrency, cancellation and timing](#10-concurrency-cancellation-and-timing)
 11. [Client rules](#11-client-rules)
+12. [Saved conversations](#12-saved-conversations)
 
 ---
 
@@ -38,6 +39,11 @@ For an overview of the API and the web interface, see [api.md](api.md).
 | POST | `/api/ask` | full answer, one JSON response | yes | 60–100 s; about 13 s when refused by the gate |
 | POST | `/api/ask/stream` | full answer, streamed as SSE | yes | same as `/api/ask`, first event immediately |
 | GET | `/api/source-file` | a local PDF cited as a source | no | file download |
+| GET | `/api/conversations` | the requester's saved conversations, most recently updated first | no | < 0.1 s |
+| POST | `/api/conversations` | create a conversation | no | < 0.1 s |
+| GET | `/api/conversations/{id}` | one conversation with all its messages | no | < 0.1 s |
+| PATCH | `/api/conversations/{id}` | rename it | no | < 0.1 s |
+| DELETE | `/api/conversations/{id}` | delete it and its messages | no | < 0.1 s |
 
 Also served, outside the contract:
 - `/` is the web interface (`web/`);
@@ -508,6 +514,9 @@ Errors use FastAPI's format: a JSON object with `detail`.
 | 404 | `/api/source-file` path not allowed | `"not a known source file"` |
 | 422 | invalid body or query (missing field, empty question, `k` out of range, too long) | **list** of validation errors, see below |
 | 503 | `/api/health` can't reach the database | `"database unavailable"` |
+| 404 | `conversation_id` or `/api/conversations/{id}` unknown, deleted, or another user's | `"Conversation not found: it does not exist or has been deleted."` |
+| 422 | `/api/ask(/stream)` with both `conversation_id` and a non-empty `history` | `"Question not sent: a saved conversation provides its own history. Send either conversation_id or history, not both."` |
+| 503 | the conversation tables can't be reached | `"Conversation history unavailable: the database did not respond. Check that PostgreSQL is running, then try again."` |
 | 500 | unexpected failure in a non-streaming route (for example Ollama down during `/api/ask`) | plain text `Internal Server Error` |
 
 422 example, with an empty question and `k = 50`:
@@ -567,8 +576,70 @@ The first question after 5 minutes idle takes about 11 s more, while the model l
 4. **Resolve relative `url`s** (`/api/source-file?...`) against the API base URL.
 5. **Use `done.answer` as the final text** rather than your concatenation of tokens.
 6. **Treat `refused: true` as "not covered"** and offer to rephrase, not as an error.
-7. **Send `history`** (last 4 turns, oldest first) for follow-up questions, so the planner can resolve "it" and "that".
+7. **For follow-up questions**, either pass a `conversation_id` (the server reads the last 4 finished turns of that conversation), or send `history` yourself (last 4 turns, oldest first), so the planner can resolve "it" and "that". Not both.
 8. **Timeouts:**
    - `/api/ask`: at least 3 minutes, more if other users may be queued ahead.
    - Stream: no total timeout. Silences are normal: up to about 30 s while `planning`, and up to about 2 minutes after `queued` (the running answer must finish first). Treat silence as a failure only well beyond that, for example 3 minutes.
 9. **Handle both `detail` shapes** in errors: string (404, 503) and list (422).
+
+---
+
+## 12. Saved conversations
+
+Conversations, their questions and their answers are stored in PostgreSQL (tables in [architecture.md](architecture.md#data-model-postgresql)) and belong to one **user**.
+
+### 12.1 Who the user is
+There is no login yet: the assistant will later run inside another Datamine platform, which will provide the user.
+- **Today, a user is a browser.** On its first `/api/...` call without a valid `dla_uid` cookie, the server returns `Set-Cookie: dla_uid=<random 256-bit token>; Path=/; Max-Age=34560000; HttpOnly; SameSite=Lax` (plus `Secure` over HTTPS).
+- The database keeps only the token's SHA-256 hash (`users.identity = "browser:<hash>"`).
+- **Consequences:** clearing the cookies or using another browser starts an empty history; anyone holding the cookie can read that browser's conversations.
+- **API clients** keep the cookie between calls (`curl -c jar -b jar`, a `requests.Session`, `fetch` with the default `credentials: "same-origin"`).
+- **Moving to the platform:** replace `identity_of()` in `src/rag/identity.py`. See the module's docstring.
+
+Every conversation route filters on the user: another user's conversation is answered **404**, exactly like one that doesn't exist.
+
+### 12.2 Types
+`Conversation`:
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | UUID string | |
+| `title` | string | made from the first question until the user renames it |
+| `title_source` | `"auto"` \| `"user"` | `"user"` once renamed: the title is never replaced automatically again |
+| `product` | string | product selected for the latest question (`"all"` possible) |
+| `created_at`, `updated_at` | ISO 8601 with offset | `updated_at` changes when a question or answer is saved, not on rename |
+| `message_count` | int | questions + answers (list and create only) |
+
+`Message` (in `GET /api/conversations/{id}`):
+| Field | Type | Meaning |
+|---|---|---|
+| `id`, `seq` | int | `seq` orders the messages: 1, 2, 3…, a question always followed by its answer |
+| `role` | `"user"` \| `"assistant"` | |
+| `content` | string | question text, or answer text (partial when stopped) |
+| `status` | string | answers: `"pending"` (being written), `"complete"`, `"stopped"` (client closed the stream), `"error"`, `"interrupted"` (server stopped while writing). Questions: `"complete"` |
+| `metadata` | object | `product` (selected product); answers also `retrieval` (the [`Retrieval`](#23-retrieval-what-retrieval-found) object), and `done` (the [`Answer`](#24-answer-the-outcome-of-generation) fields without `answer`) when complete, or `error` (message) on failure |
+| `created_at`, `updated_at` | ISO 8601 | |
+
+### 12.3 Routes
+| Route | Body | Success | Errors |
+|---|---|---|---|
+| `GET /api/conversations?limit=200` | | 200, `Conversation[]`, most recently updated first (`limit` 1–500) | 503 |
+| `POST /api/conversations` | `{"product": "CCLAS", "title": "optional"}` | 201, `Conversation` (title `"New conversation"` until the first question) | 404 unknown product, 422 title empty or over 120 characters, 503 |
+| `GET /api/conversations/{id}` | | 200, `Conversation` + `messages: Message[]` | 404, 422 bad UUID, 503 |
+| `PATCH /api/conversations/{id}` | `{"title": "CHD basics"}` (whitespace collapsed, 1–120 characters) | 200, `Conversation` | 404, 422, 503 |
+| `DELETE /api/conversations/{id}` | | 204, messages deleted with it | 404, 503 |
+
+### 12.4 Asking in a conversation
+`POST /api/ask` and `/api/ask/stream` accept `"conversation_id": "<uuid>"`, with `history` left empty:
+1. **Before anything is streamed**, the question and an answer placeholder (`pending`) are saved in one transaction. The conversation row is locked meanwhile, so concurrent questions get consecutive `seq` numbers and each answer stays right after its question. The first question also sets the automatic title (whitespace collapsed, cut at a word boundary under 60 characters, `…`).
+2. **The follow-up context** is the conversation's last 4 `complete` answers and their questions (2,000 characters of each answer). Stopped and failed answers are left out.
+3. **At the end** the placeholder becomes `complete`, `stopped` (stream closed by the client: the partial text is kept) or `error`. The `done` event, and the `/api/ask` response, gain three fields:
+
+```jsonc
+{"answer": "…", "cited": [1, 2], …,
+ "conversation_id": "60eb78da-14d2-4751-89db-ba139bed629a",
+ "message_id": 42,                 // the saved answer
+ "saved": true}                    // false: answered, but the answer couldn't be saved
+```
+Without `conversation_id`, nothing is saved and the responses are unchanged.
+
+Errors before the stream starts are HTTP errors: 404 (not this user's conversation), 422 (with `history`), 503 (database).

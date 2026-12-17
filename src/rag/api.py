@@ -13,6 +13,16 @@ Endpoints (interactive docs at /docs):
                                 error     {"message"}
   GET  /api/source-file       the local PDF files named in product configs (for brochure links)
 
+Saved conversations (the requester's own only; someone else's is reported as not found):
+  GET    /api/conversations        list, most recently updated first
+  POST   /api/conversations        create {"product", "title"?}
+  GET    /api/conversations/{id}   one conversation with all its messages
+  PATCH  /api/conversations/{id}   rename {"title"}
+  DELETE /api/conversations/{id}   delete it and its messages
+  /api/ask and /api/ask/stream take an optional "conversation_id": the question and its answer are
+  then saved in that conversation, and the follow-up context comes from its saved messages.
+The requester is identified by a browser cookie (src/rag/identity.py).
+
 The UI (web/) is served at /, and the Datamine graphic charter's assets (logo, icons)
 at /assets. Run with: python -I scripts/serve.py
 """
@@ -23,18 +33,22 @@ import queue
 import re
 import threading
 import time
+import uuid
 from contextlib import asynccontextmanager
 from urllib.parse import quote
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from . import embeddings, generator, pipeline
 from . import products as prod
 from .cli import cited_numbers
-from .config import EMBED_MODEL, LLM_MODEL, MIN_SCORE, ROOT, TOP_K, load_env
+from .config import (EMBED_MODEL, HISTORY_ANSWER_CHARS, HISTORY_TURNS, LLM_MODEL, MIN_SCORE, ROOT,
+                     TOP_K, load_env)
+from .conversations import TITLE_MAX, ConversationStore
+from .identity import BrowserIdentityMiddleware, identity_of
 from .prompt import is_refusal, source_label
 from .store import PostgresStore, SearchHit
 
@@ -58,6 +72,34 @@ def store() -> PostgresStore:
         if _store is None or _store.conn.closed:
             _store = PostgresStore()
         return _store
+
+
+_conversations: ConversationStore | None = None
+_conversations_lock = threading.Lock()
+
+
+def conversations() -> ConversationStore:
+    """Shared conversation store; its tables are created on first use (normally at start-up)."""
+    global _conversations
+    with _conversations_lock:
+        if _conversations is None:
+            cs = ConversationStore()
+            cs.init_schema()                   # raises if the database is down: retried next call
+            _conversations = cs
+        return _conversations
+
+
+DB_DOWN = ("Conversation history unavailable: the database did not respond. "
+           "Check that PostgreSQL is running, then try again.")
+NOT_FOUND = "Conversation not found: it does not exist or has been deleted."
+
+
+def current_user(request: Request) -> uuid.UUID:
+    try:
+        return conversations().ensure_user(identity_of(request))
+    except Exception:
+        log.exception("could not identify the user")
+        raise HTTPException(503, DB_DOWN)
 
 
 def products() -> dict[str, dict]:
@@ -94,7 +136,40 @@ class AskRequest(BaseModel):
     product: str = Field("CCLAS", description="selected product, or \"all\". Products named in the question (or, for a follow-up, in the previous question) take precedence")
     k: int = Field(TOP_K, ge=1, le=20)
     history: list[Turn] = Field(default_factory=list, max_length=20,
-                                description="earlier turns, oldest first (for follow-ups)")
+                                description="earlier turns, oldest first (for follow-ups). "
+                                            "Leave empty with conversation_id")
+    conversation_id: uuid.UUID | None = Field(
+        None, description="save the question and answer in this conversation (one of the "
+                          "requester's); its saved messages then provide the follow-up context")
+
+
+def _clean_title(v: str | None) -> str | None:
+    if v is None:
+        return None
+    v = " ".join(v.split())
+    if not v:
+        raise ValueError("the title is empty")
+    return v
+
+
+class ConversationCreate(BaseModel):
+    product: str = Field("CCLAS", description="selected product, or \"all\"")
+    title: str | None = Field(None, max_length=TITLE_MAX,
+                              description="omit to name it after the first question")
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, v):
+        return _clean_title(v)
+
+
+class ConversationRename(BaseModel):
+    title: str = Field(min_length=1, max_length=TITLE_MAX)
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, v):
+        return _clean_title(v)
 
 
 # ----------------------------------------------------------------- serialising
@@ -134,6 +209,56 @@ def history_tuples(turns: list[Turn]) -> list[tuple[str, str]]:
     return [(t.question, t.answer) for t in turns]
 
 
+ANSWER_FAILED = ("Answer not generated: the assistant failed. "
+                 "Check that Ollama and PostgreSQL are running, then ask again.")
+
+
+def begin_turn(req: AskRequest, product: str, request: Request):
+    """(history, id of the saved answer placeholder or None). With a conversation, the question is
+    saved now and the follow-up context comes from the conversation; without, from the request."""
+    if req.conversation_id is None:
+        return history_tuples(req.history), None
+    if req.history:
+        raise HTTPException(422, "Question not sent: a saved conversation provides its own history. "
+                                 "Send either conversation_id or history, not both.")
+    user = current_user(request)
+    try:
+        started = conversations().start_turn(user, req.conversation_id, req.question, product,
+                                             HISTORY_TURNS, HISTORY_ANSWER_CHARS)
+    except Exception:
+        log.exception("could not save the question")
+        raise HTTPException(503, DB_DOWN)
+    if started is None:
+        raise HTTPException(404, NOT_FOUND)
+    return started
+
+
+def finish_turn(message_id: int | None, status: str, content: str, metadata: dict) -> bool:
+    """Save the answer (complete, stopped or error); False if it couldn't be saved."""
+    if message_id is None:
+        return False
+    try:
+        conversations().finish_turn(message_id, status, content, metadata)
+        return True
+    except Exception:
+        log.exception("could not save answer %s", message_id)
+        return False
+
+
+def saved_answer_metadata(res: pipeline.Result) -> dict:
+    """What the UI needs to show a saved answer again as it was: sources, details, notes."""
+    done = done_json(res)
+    done.pop("answer")
+    return {"retrieval": retrieval_json(res), "done": done}
+
+
+def save_fields(req: AskRequest, message_id: int | None, saved: bool) -> dict:
+    """Added to the answer when it belongs to a conversation."""
+    if message_id is None:
+        return {}
+    return {"conversation_id": str(req.conversation_id), "message_id": message_id, "saved": saved}
+
+
 # ------------------------------------------------------------------------- app
 
 def _warm_up() -> None:
@@ -150,6 +275,10 @@ def _warm_up() -> None:
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     threading.Thread(target=_warm_up, daemon=True).start()
+    try:
+        conversations()                       # create the tables; mark unfinished answers
+    except Exception as e:                     # database down: retried on first use
+        log.warning("conversation history not ready (%s); retrying on first use", e)
     yield
 
 
@@ -157,6 +286,7 @@ app = FastAPI(title="Datamine product assistant API",
               description="Grounded question answering over Datamine product documentation, "
                           "brochures and videos. Answers cite numbered passages.",
               version="0.1", lifespan=lifespan)
+app.add_middleware(BrowserIdentityMiddleware)
 
 
 @app.get("/api/health")
@@ -199,12 +329,17 @@ def search(req: SearchRequest):
 
 
 @app.post("/api/ask")
-def ask(req: AskRequest):
+def ask(req: AskRequest, request: Request):
     product = check_product(req.product)
-    with LLM_LOCK:
-        res = pipeline.run_scoped(store(), req.question, product,
-                                  history_tuples(req.history), req.k)
-    return {**retrieval_json(res), **done_json(res)}
+    history, message_id = begin_turn(req, product, request)
+    try:
+        with LLM_LOCK:
+            res = pipeline.run_scoped(store(), req.question, product, history, req.k)
+    except Exception:
+        finish_turn(message_id, "error", "", {"error": ANSWER_FAILED})
+        raise
+    saved = finish_turn(message_id, "complete", res.answer, saved_answer_metadata(res))
+    return {**retrieval_json(res), **done_json(res), **save_fields(req, message_id, saved)}
 
 
 class _Cancelled(Exception):
@@ -214,19 +349,25 @@ class _Cancelled(Exception):
 @app.post("/api/ask/stream")
 def ask_stream(req: AskRequest, request: Request):
     product = check_product(req.product)
+    # saved before streaming starts, so a failure here is an HTTP error, not a broken stream
+    history, message_id = begin_turn(req, product, request)
     events: queue.Queue = queue.Queue()
     cancel = threading.Event()
+    parts: list[str] = []                    # the answer so far (saved if the user stops it)
+    retrieved: dict = {}
 
     def on_retrieved(res):
         if cancel.is_set():                  # left during planning: don't start generating
             raise _Cancelled
-        events.put(("retrieval", retrieval_json(res)))
+        retrieved["retrieval"] = retrieval_json(res)
+        events.put(("retrieval", retrieved["retrieval"]))
         if res.gate_score >= MIN_SCORE:
             events.put(("status", {"stage": "generating"}))
 
     def on_token(text):
         if cancel.is_set():                  # client went away: stop using the GPU
             raise _Cancelled
+        parts.append(text)
         events.put(("token", {"text": text}))
 
     def worker():
@@ -236,20 +377,22 @@ def ask_stream(req: AskRequest, request: Request):
                 LLM_LOCK.acquire()
             try:
                 if cancel.is_set():
-                    return
+                    raise _Cancelled
                 events.put(("status", {"stage": "planning"}))
-                res = pipeline.run_scoped(store(), req.question, product,
-                                          history_tuples(req.history), req.k,
+                res = pipeline.run_scoped(store(), req.question, product, history, req.k,
                                           on_retrieved=on_retrieved, on_token=on_token)
-                events.put(("done", done_json(res)))
+                # saved before "done" is sent: a client that reloads on "done" sees the answer
+                saved = finish_turn(message_id, "complete", res.answer, saved_answer_metadata(res))
+                events.put(("done", {**done_json(res), **save_fields(req, message_id, saved)}))
             finally:
                 LLM_LOCK.release()
         except _Cancelled:
             log.info("stream cancelled by client")
+            finish_turn(message_id, "stopped", "".join(parts), retrieved)
         except Exception:
             log.exception("ask/stream failed")
-            events.put(("error", {"message": "Answer not generated: the assistant failed. "
-                                             "Check that Ollama and PostgreSQL are running, then ask again."}))
+            finish_turn(message_id, "error", "".join(parts), {**retrieved, "error": ANSWER_FAILED})
+            events.put(("error", {"message": ANSWER_FAILED}))
         finally:
             events.put(None)
 
@@ -276,6 +419,52 @@ def ask_stream(req: AskRequest, request: Request):
 
     return StreamingResponse(stream(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+# ---------------------------------------------------------- saved conversations
+
+def _db(fn, *args):
+    try:
+        return fn(*args)
+    except Exception:
+        log.exception("conversation store error")
+        raise HTTPException(503, DB_DOWN)
+
+
+@app.get("/api/conversations")
+def list_conversations(limit: int = Query(200, ge=1, le=500),
+                       user: uuid.UUID = Depends(current_user)):
+    return _db(conversations().list_for_user, user, limit)
+
+
+@app.post("/api/conversations", status_code=201)
+def create_conversation(body: ConversationCreate, user: uuid.UUID = Depends(current_user)):
+    product = check_product(body.product)
+    return _db(conversations().create, user, product, body.title)
+
+
+@app.get("/api/conversations/{conversation_id}")
+def get_conversation(conversation_id: uuid.UUID, user: uuid.UUID = Depends(current_user)):
+    conv = _db(conversations().get, user, conversation_id)
+    if conv is None:
+        raise HTTPException(404, NOT_FOUND)
+    return conv
+
+
+@app.patch("/api/conversations/{conversation_id}")
+def rename_conversation(conversation_id: uuid.UUID, body: ConversationRename,
+                        user: uuid.UUID = Depends(current_user)):
+    conv = _db(conversations().rename, user, conversation_id, body.title)
+    if conv is None:
+        raise HTTPException(404, NOT_FOUND)
+    return conv
+
+
+@app.delete("/api/conversations/{conversation_id}", status_code=204)
+def delete_conversation(conversation_id: uuid.UUID, user: uuid.UUID = Depends(current_user)):
+    if not _db(conversations().delete, user, conversation_id):
+        raise HTTPException(404, NOT_FOUND)
+    return Response(status_code=204)
 
 
 @app.get("/api/source-file")

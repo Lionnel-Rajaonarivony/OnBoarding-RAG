@@ -48,6 +48,10 @@ LLM_MAX_ANSWER_TOKENS = 2048 # hard cap on one answer: ~1,500 words, more than t
 QUERY_EMBED_OPTIONS = {"num_gpu": 0}
 EMBED_KEEP_ALIVE = "30m"
 
+# Saved conversations (src/rag/conversations.py): context given to the planner for a follow-up.
+HISTORY_TURNS = 4            # earlier question/answer pairs read from the conversation
+HISTORY_ANSWER_CHARS = 2000  # of each earlier answer (the planner itself reads only the first 300)
+
 
 def llm_options(**extra) -> dict:
     """Ollama options for every llama3.1 call. The planner and the answer must share the load

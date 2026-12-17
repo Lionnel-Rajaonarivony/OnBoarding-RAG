@@ -410,3 +410,19 @@ Full-answer run (hybrid, before the floor), 34 questions:
   - skipping the planner for first questions: the same 97% hit rate without it, but its queries diversify the passages, which longer answers need;
   - KV-cache quantisation: an Ollama server setting, not project code.
 
+
+## 17. Update: saved conversations and history (2026-12-17)
+- **Goal:** conversations like ChatGPT's. Every question and answer is saved; a sidebar lists the conversations; one can be reopened, continued with its context, renamed or deleted.
+- **Who the user is:** the project had no login. The assistant will later run inside another Datamine platform, which will provide users, so no login was built. Until then **each browser is one user**, identified by a random HttpOnly cookie (`src/rag/identity.py`); the database keeps only its SHA-256. Moving to the platform means replacing one function (`identity_of`).
+- **Database** (`src/rag/conversations.py`, own connection, created at server start and by `setup_db.py`): `users` → `conversations` → `messages`, each deleted with its parent (cascade). Messages carry `seq`, `role`, `status` (pending / complete / stopped / error / interrupted), timestamps and a `metadata` jsonb holding what the UI needs to show an answer again (passages, scores, cited numbers, tokens).
+- **Saving:** a question and an empty answer (`pending`) are written together, with the conversation row locked, before the answer starts; the answer is filled in at the end, or saved partial when stopped. Tested: 8 questions sent at once to one conversation got consecutive numbers, each answer right after its question.
+- **Context:** with a `conversation_id`, the server reads the last 4 finished turns of the conversation for the planner, instead of trusting a `history` sent by the browser. Stopped or failed answers are left out. Without `conversation_id`, the API, CLI and evaluation behave exactly as before.
+- **Titles:** from the first question (cut at a word boundary under 60 characters), not from the LLM: an LLM title would cost about a minute on the development GPU and hold the one LLM slot. A renamed title is never replaced.
+- **UI:** history sidebar (title, last update, most recent first), inline rename, delete with the charter's confirmation popup (Cancel by default), restored answers with sources, details and download, `#/c/<id>` in the URL (refresh, Back/Forward), loading / empty / not-found / error states, drawer under 900 px.
+- **Tested end to end** (real server, llama3.1:8b, headless Chrome at 1366 and 390 px):
+  - a question saved with its answer, sources and title; after a reload, the same answer, sources and download;
+  - the follow-up "Who uses it?", asked in a reopened conversation, was rewritten from the saved messages as "Who uses the CCLAS Historical Database (CHD)?";
+  - closing the stream saved the partial answer as stopped;
+  - rename (Enter saves, Escape cancels), delete (Enter on the popup cancels; Delete removes the conversation and its messages);
+  - Back/Forward, "Conversation not found", empty history, mobile drawer;
+  - another browser gets 404 for the first browser's conversation, for reading, renaming, deleting and asking.

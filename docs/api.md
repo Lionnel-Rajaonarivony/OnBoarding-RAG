@@ -22,6 +22,8 @@
 | POST | `/api/ask` | full answer as one JSON response | yes |
 | POST | `/api/ask/stream` | full answer streamed as Server-Sent Events | yes |
 | GET | `/api/source-file?path=…` | local source files listed in a product config (the brochure PDF) | no |
+| GET, POST | `/api/conversations` | list (most recent first) or create the requester's saved conversations | no |
+| GET, PATCH, DELETE | `/api/conversations/{id}` | one conversation with its messages; rename; delete with its messages | no |
 
 ### Request bodies
 ```jsonc
@@ -38,7 +40,12 @@
  "k": 6,
  "history": [{"question": "How do I track samples with the CCLAS EL Mobile app?",
               "answer": "…previous answer…"}]}        // oldest first, at most 20; the planner uses the last 2
+
+// or, to save the exchange in a conversation and take the history from it:
+{"question": "And how do I connect it to CCLAS EL first?", "product": "CCLAS",
+ "conversation_id": "60eb78da-14d2-4751-89db-ba139bed629a"}
 ```
+Saved conversations, the browser identity cookie and the `saved` field are described in [api-contract.md §12](api-contract.md#12-saved-conversations).
 
 ### Response: retrieval part (`/api/search`, `/api/ask`, `retrieval` event)
 ```jsonc
@@ -88,7 +95,8 @@ If the client disconnects, generation stops at the next token and frees the GPU.
 - **Validation:** questions are limited to 2,000 characters, history to 20 turns, and `k` to 1–20. An unknown product returns 404, an invalid body returns 422.
 - **File serving:** only paths listed as `path` in a product config are served, so path traversal is refused.
 - **No authentication and no rate limiting.** The default bind is `127.0.0.1`. Add both before exposing the server beyond a trusted network.
-- **Database:** one shared psycopg connection, reopened automatically if it was closed.
+- **Saved conversations belong to a browser**, identified by an HttpOnly cookie (`src/rag/identity.py`), until the platform that will host the assistant provides real users. Each user reaches only their own conversations.
+- **Database:** one shared psycopg connection for retrieval, and a separate one for conversations (`src/rag/conversations.py`), both reopened automatically if they were closed. The conversation tables are created when the server starts.
 
 ## Web interface (`web/`)
 Plain HTML, CSS and JavaScript, no JavaScript library.
@@ -98,6 +106,9 @@ Plain HTML, CSS and JavaScript, no JavaScript library.
 - **Icons** are drawn with a CSS mask (`.icon.i-<name>` in `style.css`), so they take the text colour like the charter's icon font does. Only icons from the charter's dictionary are used, each with its charter meaning:
   - `info-circle`: page title;
   - `plus-lg`: New conversation;
+  - `pencil-square`, `trash3`: rename and delete a conversation (`check-lg`, `x-lg`: save, cancel or close);
+  - `journal-plus`: empty history;
+  - `exclamation-circle`: conversation not found or not loaded;
   - `x-circle`: Stop;
   - `eye`: Retrieval details;
   - `chevron-right`: starter questions;
@@ -128,5 +139,14 @@ Plain HTML, CSS and JavaScript, no JavaScript library.
 - **Details toggle:** shows the standalone question, the search queries, the best-match score against the threshold, and every retrieved passage with its score, `via` and full text.
 - **Download .md:** under each finished answer, a button saves the question, the answer, any notes and the cited sources (with absolute links) as a Markdown file. It is built in the browser, with no API call. Links to local PDFs point to this server, so they work only while it runs.
 - **Other controls:** New conversation, Stop (aborts the request and stops generation), starter questions for new hires, product selector, and the server health in the navigation bar (Ready / Busy / Offline).
-- Follow-ups: the last 4 turns are sent as `history`.
+- **Conversation history (sidebar):**
+  - every question and answer is saved automatically. A new conversation is created on the server at its first question, never by "New conversation" alone, so empty conversations don't pile up;
+  - the list shows each title and its last update ("Today, 14:05", "Yesterday, …", "17 Dec"), most recent first. It refreshes after each question and answer, and when the tab becomes visible again (changes made in other tabs);
+  - the title comes from the first question. **Rename** (pencil) edits it in place: Enter saves, Escape cancels. **Delete** (bin) asks in a charter confirmation popup (§8.10) where Cancel is the default and Enter cancels;
+  - opening a conversation restores each answer as it was: sources, notes, retrieval details, token counts and the .md download (dated on the day of the answer). Stopped or failed answers show their partial text and a note;
+  - the open conversation is in the URL (`#/c/<id>`), so a refresh, a bookmark, Back and Forward reopen it. The browser tab shows its title;
+  - follow-ups use the conversation's saved messages (the server reads the last 4 finished turns), so a reopened conversation continues with its context;
+  - states: "Loading…", "No conversations yet" (charter empty state §8.14), "Conversation not found" (deleted, or another browser's) and "not loaded" errors with Try again;
+  - under 900 px the history becomes a drawer, opened with the **History** button in the header (Escape or the backdrop closes it).
+  - Opening another conversation while an answer is being written stops that answer, as "New conversation" always did; its partial text is saved as stopped.
 - Responsive layout (charter breakpoints 768 and 576 px). Text from the model is HTML-escaped before the small markdown renderer formats it.

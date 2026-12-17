@@ -60,6 +60,11 @@ Measured on 2026-11-20 (12 benchmark questions):
 
 Details: PROGRESS.md §15.
 
+## Conversation history
+Every question and answer is saved in PostgreSQL. A sidebar lists your conversations, most recently updated first. Open one to see it exactly as it was (answers, sources, details) and continue it: follow-ups use its saved messages as context. Each conversation is titled from its first question and can be renamed or deleted (with confirmation). The open conversation is in the URL, so a refresh brings it back.
+
+There is no login yet: the assistant will run inside another Datamine platform, which will provide the users. Until then each browser is one user, identified by a cookie, and sees only its own conversations. Details: [docs/api-contract.md §12](docs/api-contract.md#12-saved-conversations).
+
 ## Questions about several products
 Name the products in the question ("What is the difference between CCLAS and Fusion?", "Can CCLAS send assay results to Fusion?"), or choose **All products** in the interface (`--product all` on the command line, `"product": "all"` in the API).
 
@@ -85,7 +90,7 @@ One-off questions:
 .\.venv\Scripts\python.exe -I scripts\ask.py "How do I register samples by type?" --debug
 .\.venv\Scripts\python.exe -I scripts\ask.py "What is the clsBOProduct class in the CCLAS API?" --no-llm   # retrieval only, instant
 ```
-In interactive mode: `/debug` shows the search queries, retrieved passages and scores; `/new` starts a new conversation; `/quit` exits.
+In interactive mode: `/debug` shows the search queries, retrieved passages and scores; `/new` starts a new conversation; `/quit` exits. (Conversations in the terminal are not saved; the web interface saves them.)
 
 ## How it works in one picture
 ```

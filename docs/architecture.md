@@ -29,6 +29,8 @@ src/rag/
   pipeline.py              plan -> retrieve -> gate -> generate (used by CLI and evaluation)
   cli.py                   interactive loop, debug output, cited-sources list
   api.py                   FastAPI: JSON + streaming (SSE) endpoints, serves web/ and /assets
+  conversations.py         saved conversations: users, conversations, messages (own connection)
+  identity.py              who the user is: browser cookie today, the hosting platform later
 web/                       HTML/CSS/JS chat interface, styled with the Datamine graphic charter
 charte-graphique/          Datamine graphic charter; its assets/ (logo, icons) are served at /assets
 scripts/                   entry points (see operations.md)
@@ -54,11 +56,17 @@ eval/questions.json        evaluation set; results in eval/results/
 | `documents` | one row per source document; drives change detection | `doc_key` PK, `product`, `source_type`, `source`, `content_hash`, `n_chunks`, `updated_at` |
 | `chunks` | retrievable passages | `chunk_id` PK, `doc_key` FK (cascade delete), `product`, `source_type` (`brochure`/`docs`/`video`), `source` (URL or path), `doc_title`, `section_title`, `page`, `text`, `embedding vector(768)`, `tsv` (generated `to_tsvector('english', text)`) |
 | `lexeme_stats` | document frequency per word, for keyword IDF | `word`, `ndoc` |
+| `users` | one row per user identity (today a browser; later the platform's user) | `id` uuid PK, `identity` unique (`browser:<sha256 of the cookie>`), `created_at`, `last_seen_at` |
+| `conversations` | a user's saved conversations | `id` uuid PK, `user_id` FK → `users` (cascade delete), `title`, `title_source` (`auto`/`user`), `product`, `created_at`, `updated_at` |
+| `messages` | questions and answers, in order | `id` PK, `conversation_id` FK → `conversations` (cascade delete), `seq` (unique per conversation), `role` (`user`/`assistant`), `content`, `status` (`pending`/`complete`/`stopped`/`error`/`interrupted`), `metadata` jsonb (product; for answers the retrieval and answer details the UI needs to show them again), `created_at`, `updated_at` |
 
 Indexes:
 - HNSW on `embedding` (`vector_cosine_ops`);
 - GIN on `tsv`;
-- B-tree on `product` and `doc_key`.
+- B-tree on `product` and `doc_key`;
+- B-tree on `conversations(user_id, updated_at DESC)` for the history list.
+
+The conversation tables are created by `scripts/setup_db.py` and, if missing, when the API starts (`ConversationStore.init_schema`). They are independent of ingestion: re-ingesting never touches them.
 
 Session settings: `hnsw.ef_search = 200` for recall, and `hnsw.iterative_scan = strict_order` so filtered queries still return k rows.
 
@@ -79,6 +87,10 @@ Identifiers:
 | **Score gate on the user's own question** | A cheap refusal path that cannot be fooled by planner queries that drift toward the corpus. | Gate on the best of all queries: let off-topic questions through. |
 | **One config file per product** | New products need no code changes. | Hard-coded sources. |
 | **TOML config** | Standard library (`tomllib`). | YAML: PyYAML has no wheel for Python 3.15. |
+| **Conversations saved on the server, context read from them** | A reopened conversation continues with the right context, from any tab; the client can't send a tampered or oversized history. | Browser storage: lost with the browser and not shareable with the future platform. |
+| **Question and answer placeholder saved together, answer filled in at the end** | Messages stay ordered even with two tabs; a refresh during an answer still shows the question; a stop keeps the partial answer. | Saving both at the end: a crash would lose the question. |
+| **Browser cookie as the user, behind one function** | The hosting platform will provide users; until then each browser is separate, with no login to build and throw away. | Local accounts with passwords: a login system that the platform makes redundant. |
+| **Title from the first question, not from the LLM** | Instant and free; the LLM takes about a minute per call on the development GPU and serves one request at a time. | An LLM-written title: better wording, but it would delay the next answer. |
 
 ## Extending
 - **New product:** see [sources-and-ingestion.md#adding-a-product](sources-and-ingestion.md#adding-a-product).
