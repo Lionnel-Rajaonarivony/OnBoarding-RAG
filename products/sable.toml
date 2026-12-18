@@ -1,0 +1,38 @@
+product = "SABLE"
+
+# SABLE's public documentation (https://docs.dataminesoftware.com/SABLE) is a portal page, like
+# Centric's, that links to a full online help site (MadCap Flare, like CCLAS EL, Fusion and
+# Reconcilor), a release notes PDF and a release highlights post. The Exploration Solutions FAQ
+# is the Datamine page the portal links under "More Information". The portal's other link,
+# sable.co.za, is a marketing website, not documentation, and is not ingested.
+
+[[sources]]
+type = "flare"
+base_url = "https://docs.dataminesoftware.com/SABLE/Latest/"
+toc = "Data/Tocs/Online.js"
+title = "SABLE Documentation"
+
+[[sources]]
+type = "pdf"
+url = "https://docs.dataminesoftware.com/SABLE/SABLE%207%20Release%20Notes.pdf"
+title = "SABLE Release Notes"   # no version here: each chunk names its own version (chapter)
+source_type = "release_notes"
+use_toc = true             # section names from the PDF bookmarks (version > topic)
+layout = "blocks"          # one line per paragraph / bullet instead of per wrapped line
+skip_pages = [1, 2, 3, 7]  # cover, copyright, contents, back cover
+
+[[sources]]
+type = "web_page"
+url = "https://dataminesoftware.com/sable-7-4-public-release/"
+title = "SABLE 7.4 Release Highlights"
+source_type = "release_notes"
+selector = ".elementor-widget-theme-post-content"
+stop_at = "Want to know more?"
+
+[[sources]]
+type = "web_page"
+url = "https://dataminesoftware.com/solutions/exploration/"
+title = "Datamine Exploration Solutions FAQ"
+selector = ".elementor-widget-ucaddon_content_accordion"
+split = "faq"
+drop_lines = ["Learn More", "View more"]

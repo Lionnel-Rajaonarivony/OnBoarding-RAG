@@ -146,12 +146,12 @@ figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:8px}
       <div class="s"><b>Official sources</b>help sites (MadCap Flare), brochures and release notes (PDF), web FAQ, YouTube captions</div><span class="ar">→</span>
       <div class="s"><b>Loaders</b>clean text, titles, page numbers, video timestamps</div><span class="ar">→</span>
       <div class="s"><b>Passages</b>split at headings, ≤ 1,500 characters (~350 tokens), 150 of overlap</div><span class="ar">→</span>
-      <div class="s"><b>Embeddings</b><code>nomic-embed-text</code>: 768 numbers per passage, 1.13 M tokens in all, once</div><span class="ar">→</span>
+      <div class="s"><b>Embeddings</b><code>nomic-embed-text</code>: 768 numbers per passage, about 1.2 M tokens in all, once</div><span class="ar">→</span>
       <div class="s"><b>PostgreSQL + pgvector</b>text, vectors, metadata and a full-text index in one database</div>
     </div>
     <div class="two">
       <div>
-        <h3>4,916 passages, by product</h3>
+        <h3>4,870 passages, by product</h3>
         <div id="corpus" style="margin-top:10px"></div>
         <p class="small">Each product is one config file (<code>products/*.toml</code>); adding a product needs no code.</p>
       </div>
@@ -242,7 +242,7 @@ figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:8px}
       <div class="fig1"><b>0 of 37</b><span>valid questions wrongly refused</span></div>
       <div class="fig1"><b>36 of 37</b><span>answers with valid citations</span></div>
     </div>
-    <p class="small" style="margin-top:18px">Evaluation set <code>eval/questions.json</code> (CCLAS), run on 13 Nov 2026. Products: CCLAS, Centric, Fusion, Reconcilor.</p>
+    <p class="small" style="margin-top:18px">Evaluation set <code>eval/questions.json</code> (CCLAS), run on 13 Nov 2026. Products: CCLAS, SABLE, Centric, Fusion, Reconcilor.</p>
   </div>
 </section>
 
@@ -310,8 +310,8 @@ document.addEventListener("keydown", e => {
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
 show(0);
 
-const C = [["CCLAS", 3757], ["Reconcilor", 794], ["Fusion", 264], ["Centric", 101]];
-document.getElementById("corpus").innerHTML = C.map(c => `<div class="hbar"><span>${c[0]}</span><span class="b"><i style="width:${(c[1] / 3757 * 100).toFixed(1)}%"></i></span><span class="num">${c[1].toLocaleString("en-US")}</span></div>`).join("");
+const C = [["CCLAS", 3383], ["Reconcilor", 733], ["SABLE", 410], ["Fusion", 243], ["Centric", 101]];
+document.getElementById("corpus").innerHTML = C.map(c => `<div class="hbar"><span>${c[0]}</span><span class="b"><i style="width:${(c[1] / 3383 * 100).toFixed(1)}%"></i></span><span class="num">${c[1].toLocaleString("en-US")}</span></div>`).join("");
 
 const T = [["Planner", 8.3, "#608BA6"], ["Search", .2, "#fab219"], ["Reading the prompt", 22.7, "#7d8a93"], ["Writing the answer", 34.7, "#313030"]];
 document.getElementById("time").innerHTML = T.map(t => `<div style="flex:${Math.max(t[1], .8)};background:${t[2]}">${t[1] >= 6 ? t[1] + " s" : ""}</div>`).join("");

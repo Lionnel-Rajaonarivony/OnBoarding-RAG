@@ -46,12 +46,21 @@ const STARTERS = {
     "What dashboards are available in Reconcilor?",
     "What is new in the latest Reconcilor release?",
   ],
+  SABLE: [
+    "What is SABLE and what is it used for?",
+    "How do I dispatch a sample batch in TrackSamp?",
+    "What is SatQC used for?",
+    "What is the ETL Mapper?",
+    "How do I configure the Barton Q classification?",
+    "What is new in SABLE 7.4?",
+  ],
   all: [
     "What is the difference between CCLAS and Fusion?",
     "Can CCLAS send assay results to Fusion?",
     "Compare QAQC in CCLAS and Fusion",
     "How do Centric and Fusion handle user management?",
     "Which Datamine products manage laboratory samples?",
+    "What is the difference between SABLE and Fusion?",
     "What is Centric used for compared with CCLAS?",
   ],
   default: ["What is this product used for?", "Where can I get help or training?"],
@@ -88,11 +97,25 @@ function escapeHtml(s) {
   return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+/** "1, 3" or "2-4" (a small model's citation variants) -> [1, 3] or [2, 3, 4]. Same rule as
+    cited_numbers() in src/rag/cli.py. */
+function citeList(group) {
+  const out = [];
+  for (const part of group.split(/[,;]/)) {
+    const ends = part.split(/[–-]/).map(x => parseInt(x, 10)).filter(Number.isFinite);
+    if (ends.length === 2 && ends[0] <= ends[1] && ends[1] - ends[0] <= 10) {
+      for (let n = ends[0]; n <= ends[1]; n++) out.push(n);
+    } else out.push(...ends);
+  }
+  return out;
+}
+
 /** Minimal, safe markdown: input is escaped first, then a few patterns are formatted. */
 function renderMarkdown(text, nHits) {
   const inline = s => escapeHtml(s)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[(\d+(?:\s*[,;–-]\s*\d+)+)\]/g, (m, g) => citeList(g).map(n => `[${n}]`).join(""))
     .replace(/\[(\d+)\]/g, (m, n) => (+n >= 1 && +n <= nHits)
       ? `<button type="button" class="cite" data-n="${n}" title="Show source ${n}">${n}</button>` : m);
   const out = [];

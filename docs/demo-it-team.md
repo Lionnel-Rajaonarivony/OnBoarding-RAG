@@ -48,7 +48,7 @@ There are three things I'd like from this meeting:
 
 ## 2. The problem and the idea (2 min)
 
-"New employees have to learn several products: CCLAS, Centric, Fusion and Reconcilor. The information exists, but it's spread over thousands of help pages, PDFs and videos. Finding the right page takes time, and asking a colleague takes their time.
+"New employees have to learn several products: CCLAS, Centric, Fusion, Reconcilor and SABLE. The information exists, but it's spread over thousands of help pages, PDFs and videos. Finding the right page takes time, and asking a colleague takes their time.
 
 A general chatbot isn't the answer. It doesn't know our products well, it invents plausible details, and it can't say where an answer came from.
 
@@ -88,7 +88,7 @@ While it works (about 1 minute):
 ### 3.3 Another product
 **Do:** product **Reconcilor**, then ask "How do I create a stockpile in Reconcilor?"
 
-"Same approach for a different product: steps from the user guide, with links. Adding a product means writing a small configuration file that says where its documentation is. That's how Centric, Fusion and Reconcilor were added after CCLAS."
+"Same approach for a different product: steps from the user guide, with links. Adding a product means writing a small configuration file that says where its documentation is. That's how Centric, Fusion, Reconcilor and SABLE were added after CCLAS."
 
 ### 3.4 Comparing products, plus a follow-up
 **Do:** ask "What is the difference between CCLAS and Fusion?" (any product selected).
@@ -118,7 +118,7 @@ While it works (about 1 minute):
  ─────────────────                ───────────────────                  ───────
  docs.dataminesoftware.com  ──►   load ─► split into passages   ──►   PostgreSQL 17
  brochures (PDF)                       ─► embeddings (meaning         + pgvector
- release notes, web pages                 as 768 numbers)               (4,916 passages)
+ release notes, web pages                 as 768 numbers)               (4,870 passages)
  YouTube captions                      skips unchanged pages
 
  Question ─► rewrite into search queries (LLM) ─► hybrid search (meaning + rare keywords)
@@ -296,9 +296,9 @@ Technically yes: a new loader per source type. But it changes the data classific
 
 | | |
 |---|---|
-| Products | 4: CCLAS, Centric, Fusion, Reconcilor |
-| Passages in the knowledge base | 4,916 (CCLAS 3,757 · Reconcilor 794 · Fusion 264 · Centric 101) |
-| Knowledge base size in tokens | 1.13 million, embedded once |
+| Products | 5: CCLAS, Centric, Fusion, Reconcilor, SABLE |
+| Passages in the knowledge base | 4,870 (CCLAS 3,383 · Reconcilor 733 · SABLE 410 · Fusion 243 · Centric 101) |
+| Knowledge base size in tokens | 1.2 million, embedded once |
 | Right source found | 97% of test questions |
 | Off-topic refused / valid wrongly refused | 6 of 6 / 0 of 37 |
 | Tokens per question | about 2,000 in, 260–1,550 out |

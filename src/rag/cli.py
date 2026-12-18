@@ -17,8 +17,20 @@ def print_hits(hits: list[SearchHit]) -> None:
         print("      " + c.text[:200].replace("\n", " ") + "...")
 
 
+_CITE = re.compile(r"\[(\d+(?:\s*[,;–-]\s*\d+)*)\]")    # [1], and a small model's [1, 3] / [2-4]
+
+
 def cited_numbers(answer_text: str, n_hits: int) -> set[int]:
-    return {int(n) for n in re.findall(r"\[(\d+)\]", answer_text)} & set(range(1, n_hits + 1))
+    """Passage numbers the answer cites. Same rule as citeList() in web/app.js."""
+    found: set[int] = set()
+    for group in _CITE.findall(answer_text):
+        for part in re.split(r"[,;]", group):
+            ends = [int(x) for x in re.split(r"[–-]", part) if x.strip()]
+            if len(ends) == 2 and ends[0] <= ends[1] <= ends[0] + 10:
+                found.update(range(ends[0], ends[1] + 1))
+            else:
+                found.update(ends)
+    return found & set(range(1, n_hits + 1))
 
 
 def print_sources(hits: list[SearchHit], answer_text: str) -> None:

@@ -426,3 +426,38 @@ Full-answer run (hybrid, before the floor), 34 questions:
   - rename (Enter saves, Escape cancels), delete (Enter on the popup cancels; Delete removes the conversation and its messages);
   - Back/Forward, "Conversation not found", empty history, mobile drawer;
   - another browser gets 404 for the first browser's conversation, for reading, renaming, deleting and asking.
+
+## 17. Update: fifth product, SABLE (2026-12-17)
+- **Sources:** SABLE's [portal](https://docs.dataminesoftware.com/SABLE) links to:
+  - a MadCap Flare help site (`Data/Tocs/Online.js`, like Reconcilor);
+  - the SABLE 7 Release Notes PDF (7.4, October 2025);
+  - the 7.4 release highlights post;
+  - the Exploration Solutions FAQ.
+
+  Config: `products/sable.toml`, reusing the Centric PDF and web-page options. sable.co.za (a marketing site) is not ingested.
+- **Ingested:** 75 documents, 410 chunks (help 61 topics / 386; release notes 14; FAQ 10), 63,907 embedding tokens, 4 minutes.
+- **Gate check** (14 questions):
+  - all 10 SABLE questions pass (0.735–0.853), and 8 of them have the expected topic first;
+  - "capital of France" (0.540) and "licence price" (0.693) are refused;
+  - a CCLAS question with SABLE selected goes to CCLAS;
+  - "SABLE vs Fusion" searches both (0.780 / 0.749).
+- **Bug found and fixed, all Flare products:** `extract_text` emitted each table row and then again every `<p>`/`<li>` inside its cells, so table text was duplicated.
+  - Fix: skip blocks inside a `<tr>`.
+  - Re-ingested from the cache: CCLAS 273 pages, Reconcilor 21, Fusion 4, SABLE 1.
+  - Chunks went from 5,326 to 4,870 (CCLAS 3,757 → 3,383, Reconcilor 794 → 733, Fusion 264 → 243).
+- **CCLAS retrieval evaluation after the fix:**
+  - hit@6 97% raw and planned (unchanged);
+  - MRR 0.86 / 0.87 (was 0.87 / 0.88);
+  - gate 0/37 wrongly refused, 6/6 off-topic refused.
+- **Known miss:** "What are the system requirements for SABLE?" does not retrieve the System requirements topic.
+  - **Why:** its chunks are spec tables (CPU, memory, storage) that score 0.59–0.65 on meaning, and "system" and "requirements" are too common for keyword search (in 676 and 905 chunks).
+  - **Possible fix:** a third ranked list that matches the question against page titles ("system requirements" is the topic's title), evaluated with `replay_retrieval.py` before adoption.
+
+## 18. Fix: answers without citations (2026-12-17)
+- **Symptom:** some answers showed "This answer cites no passage".
+- **Cause:** the 2026-11-27 prompt rewrite added a closing "Where to read more" list of document titles. The 8B model sometimes treated that list as its citations and wrote no [n] in the text: 1 of 3 test answers, "What is SABLE and what is it used for?".
+- **Fix:**
+  - the prompt requires at least one [n] in every paragraph and step, numbers each title in "Where to read more" (for example "What is CCLAS EL [1]"), and says the list does not replace citations;
+  - `cited_numbers()` (cli.py) and the UI also read [1, 3] and [2-4].
+- **Check:** 6 of 6 answers cited, including the SABLE question.
+

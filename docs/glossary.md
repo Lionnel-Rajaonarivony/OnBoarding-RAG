@@ -127,7 +127,7 @@ An answer of 1,000–1,200 words (≈1,300–1,600 tokens) fits. One of 2,500–
 - chunks under 80 characters are dropped;
 - every chunk starts with a header line ("title | section") so it makes sense alone.
 
-The corpus is 4,916 chunks.
+The corpus is 4,870 chunks (five products).
 
 ### Chunk overlap
 **What it is:** repeating the end of one chunk at the start of the next, so a sentence cut at a boundary is still whole in at least one chunk.
@@ -147,7 +147,7 @@ The corpus is 4,916 chunks.
 
 ### Embedding
 **What it is:** a list of numbers (a vector) that represents the *meaning* of a text, produced by an embedding model. Texts with similar meaning get vectors that point in similar directions, even when they share no words: "register a sample" and "log a new specimen" land close together. This is what makes semantic search possible.
-**Here:** `nomic-embed-text` (local, through Ollama) produces 768 numbers per text (`EMBED_DIM = 768`). Every chunk is embedded once at ingestion (1.13M tokens for the whole corpus), and every search query is embedded at question time (tens of tokens).
+**Here:** `nomic-embed-text` (local, through Ollama) produces 768 numbers per text (`EMBED_DIM = 768`). Every chunk is embedded once at ingestion (about 1.2M tokens for the whole corpus), and every search query is embedded at question time (tens of tokens).
 
 ### Embedding model vs LLM
 **What it is:** two different models. An embedding model only turns text into vectors: it's small, fast and generates no text. The LLM generates text. You can change one without the other, but changing the embedding model means re-embedding the whole corpus, because vectors from different models aren't comparable.

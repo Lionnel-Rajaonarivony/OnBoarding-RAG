@@ -129,7 +129,9 @@ def extract_text(html: str) -> tuple[str, str | None]:
     for el in main.find_all(_BLOCKS):
         if el.name == "tr":
             text = " | ".join(c.get_text(" ", strip=True) for c in el.find_all(["th", "td"]))
-        elif el.find(_BLOCKS) and el.name != "tr":
+        elif el.find_parent("tr") is not None:
+            continue                    # paragraph or list inside a table cell: its row has it
+        elif el.find(_BLOCKS):
             continue                    # container; its children are emitted instead
         else:
             text = el.get_text(" ", strip=True)

@@ -1,0 +1,5652 @@
+[
+ {
+  "id": "beg-01",
+  "category": "beginner",
+  "question": "What is CCLAS EL?",
+  "out_of_scope": false,
+  "expected": [
+   "What-is-CCLAS-EL",
+   "B-Introduction-Topics/Functionality",
+   "brochure"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.792,
+   "max_score": 0.792,
+   "gate_score": 0.792,
+   "queries": [
+    "What is CCLAS EL?"
+   ],
+   "hits": [
+    {
+     "score": 0.792,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.786,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.751,
+     "via": "vector",
+     "label": "What's New in CCLAS EL 2?",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-2-Whats-New.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.749,
+     "via": "vector",
+     "label": "What's New in CCLAS EL 3?",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-Whats-New.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.745,
+     "via": "vector",
+     "label": "CCLAS EL and Fusion Integration (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/CCLAS-EL-and-Fusion-Intgn.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.742,
+     "via": "vector",
+     "label": "Overview (CCLAS EL Mobile User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/Overview.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.792,
+   "max_score": 0.792,
+   "gate_score": 0.792,
+   "queries": [
+    "What is CCLAS EL?",
+    "CCLAS EL definition",
+    "CCLAS EL overview",
+    "CCLAS EL features"
+   ],
+   "hits": [
+    {
+     "score": 0.792,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.768,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.728,
+     "via": "vector+keyword",
+     "label": "What's New in CCLAS EL 3?",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-Whats-New.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.726,
+     "via": "vector+keyword",
+     "label": "What's New in CCLAS EL 2?",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-2-Whats-New.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.766,
+     "via": "vector",
+     "label": "Overview (CCLAS EL Mobile User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/Overview.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.753,
+     "via": "vector",
+     "label": "Overview (CCLAS EL Client Web Portal User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/M-CCLAS-EL-Client-Web-Portal/Overview.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "beg-02",
+  "category": "beginner",
+  "question": "Who are the typical users of CCLAS?",
+  "out_of_scope": false,
+  "expected": [
+   "brochure:p1"
+  ],
+  "raw": {
+   "rank": 5,
+   "top_score": 0.72,
+   "max_score": 0.72,
+   "gate_score": 0.72,
+   "queries": [
+    "Who are the typical users of CCLAS?"
+   ],
+   "hits": [
+    {
+     "score": 0.72,
+     "via": "vector",
+     "label": "Maintaining Staff Accounts (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintaining-Staff-Accounts.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.705,
+     "via": "vector",
+     "label": "Logging In To a Laboratory (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Logging-In-To-a-Lab.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.702,
+     "via": "vector",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (0:07-1:37, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=7s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.698,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (0:00-1:46, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=0s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.698,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 1",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 1,
+     "expected": true
+    },
+    {
+     "score": 0.697,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (1:41-3:16, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=101s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": null,
+   "top_score": 0.72,
+   "max_score": 0.72,
+   "gate_score": 0.72,
+   "queries": [
+    "Who are the typical users of CCLAS?",
+    "CCLAS typical users",
+    "CCLAS user demographics",
+    "CCLAS user profiles"
+   ],
+   "hits": [
+    {
+     "score": 0.72,
+     "via": "vector",
+     "label": "Maintaining Staff Accounts (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintaining-Staff-Accounts.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.704,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 13",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 13,
+     "expected": false
+    },
+    {
+     "score": 0.705,
+     "via": "vector",
+     "label": "Logging In To a Laboratory (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Logging-In-To-a-Lab.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.668,
+     "via": "vector",
+     "label": "Registering for CCLAS EL Mobile (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/08-Registering-for-CCLAS-EL-Mobile.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.702,
+     "via": "vector",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (0:07-1:37, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=7s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.694,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.3 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-3.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "beg-03",
+  "category": "beginner",
+  "question": "Where can I get help or support for CCLAS EL?",
+  "out_of_scope": false,
+  "expected": [
+   "Getting-Help-for-CCLAS",
+   "Accessing-Help-from-the-App"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.802,
+   "max_score": 0.802,
+   "gate_score": 0.802,
+   "queries": [
+    "Where can I get help or support for CCLAS EL?"
+   ],
+   "hits": [
+    {
+     "score": 0.802,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.79,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.788,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.772,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.5 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-5.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.77,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.3 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-3.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.768,
+     "via": "vector",
+     "label": "Accessing Help from the Application (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Accessing-Help-from-the-App.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.802,
+   "max_score": 0.802,
+   "gate_score": 0.802,
+   "queries": [
+    "Where can I get help or support for CCLAS EL?",
+    "CCLAS EL support",
+    "CCLAS EL help resources",
+    "CCLAS EL training and videos"
+   ],
+   "hits": [
+    {
+     "score": 0.802,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.753,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.761,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (7:47-9:21, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=467s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.79,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.783,
+     "via": "vector",
+     "label": "Overview (CCLAS EL Mobile User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/Overview.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.739,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (0:02-1:57, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=2s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "beg-04",
+  "category": "beginner",
+  "question": "I'm new to CCLAS. Are there training videos I can watch?",
+  "out_of_scope": false,
+  "expected": [
+   "K-Knowledge-Base/Webinars",
+   "K-Knowledge-Base/Back-to-Basics",
+   "K-Knowledge-Base/Velox-Training",
+   "youtube.com/watch"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.788,
+   "max_score": 0.788,
+   "gate_score": 0.788,
+   "queries": [
+    "I'm new to CCLAS. Are there training videos I can watch?"
+   ],
+   "hits": [
+    {
+     "score": 0.788,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (7:47-9:21, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=467s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.77,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (0:02-1:57, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=2s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.761,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (9:16-10:41, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=556s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.753,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (6:13-7:52, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=373s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.778,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (3:30-4:53, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=210s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.753,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (12:22-14:18, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=742s",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.788,
+   "max_score": 0.788,
+   "gate_score": 0.788,
+   "queries": [
+    "I'm new to CCLAS. Are there training videos I can watch?",
+    "CCLAS training videos",
+    "CCLAS documentation",
+    "CCLAS help resources"
+   ],
+   "hits": [
+    {
+     "score": 0.788,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (7:47-9:21, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=467s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.74,
+     "via": "vector+keyword",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.767,
+     "via": "vector",
+     "label": "Accessing Help from the Application (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Accessing-Help-from-the-App.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.77,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (0:02-1:57, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=2s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.768,
+     "via": "vector",
+     "label": "Configuring the CCLAS Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-CCLAS-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.76,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "beg-05",
+  "category": "beginner",
+  "question": "Is there a tutorial that walks through setting up a job all the way to registering it?",
+  "out_of_scope": false,
+  "expected": [
+   "E2E-ex-of-job-config-to-reg"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.788,
+   "max_score": 0.788,
+   "gate_score": 0.788,
+   "queries": [
+    "Is there a tutorial that walks through setting up a job all the way to registering it?"
+   ],
+   "hits": [
+    {
+     "score": 0.788,
+     "via": "vector+keyword",
+     "label": "End to end example of job configuration to registration (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/E2E-ex-of-job-config-to-reg.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.768,
+     "via": "vector+keyword",
+     "label": "End to end example of job configuration to registration (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/E2E-ex-of-job-config-to-reg.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.76,
+     "via": "vector+keyword",
+     "label": "Configure the registration environment (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/Config-regn-env.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.786,
+     "via": "vector",
+     "label": "Configuring the Job Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Job-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.784,
+     "via": "vector",
+     "label": "Maintaining Jobs (Operations > Registration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Maintaining-Jobs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.778,
+     "via": "vector",
+     "label": "Job Templates (Knowledge Base > Knowledge Base\u2014Videos > Back to Basics)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Back-to-Basics/Job-Tpls.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.788,
+   "max_score": 0.806,
+   "gate_score": 0.788,
+   "queries": [
+    "Is there a tutorial that walks through setting up a job all the way to registering it?",
+    "CCLAS job setup tutorial",
+    "CCLAS job registration process",
+    "CCLAS tutorial for beginners"
+   ],
+   "hits": [
+    {
+     "score": 0.788,
+     "via": "vector+keyword",
+     "label": "End to end example of job configuration to registration (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/E2E-ex-of-job-config-to-reg.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.763,
+     "via": "vector",
+     "label": "Create a job from scratch (Operations > Registration > Maintaining Jobs)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Create-a-job-from-scratch.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.806,
+     "via": "vector",
+     "label": "Registering Jobs via the Client Web Portal (CCLAS EL Client Web Portal User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/M-CCLAS-EL-Client-Web-Portal/Registering-Jobs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.761,
+     "via": "vector",
+     "label": "Configuring the CCLAS Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-CCLAS-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.768,
+     "via": "vector+keyword",
+     "label": "End to end example of job configuration to registration (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/E2E-ex-of-job-config-to-reg.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.778,
+     "via": "vector",
+     "label": "PROFILE\u2014JobSaveAs Form (Screens\u2014CCLAS 2 > PROFILE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/PROFILE/PROFILE-JobSaveAs.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "beg-06",
+  "category": "beginner",
+  "question": "What are the main benefits of CCLAS for a laboratory?",
+  "out_of_scope": false,
+  "expected": [
+   "brochure:p2",
+   "brochure:p3",
+   "brochure:p15"
+  ],
+  "raw": {
+   "rank": null,
+   "top_score": 0.799,
+   "max_score": 0.809,
+   "gate_score": 0.809,
+   "queries": [
+    "What are the main benefits of CCLAS for a laboratory?"
+   ],
+   "hits": [
+    {
+     "score": 0.799,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Sample Storage (6:38-8:28, published 2020)",
+     "source": "https://www.youtube.com/watch?v=cFAl7W_uTlM&t=398s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.764,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Laboratory Maintenance (2:00-3:36, published 2020)",
+     "source": "https://www.youtube.com/watch?v=iGyWF5WZpYQ&t=120s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.809,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 12",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 12,
+     "expected": false
+    },
+    {
+     "score": 0.794,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 4",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 4,
+     "expected": false
+    },
+    {
+     "score": 0.751,
+     "via": "keyword",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (5:34-7:02, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=334s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.793,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (1:41-3:16, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=101s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 2,
+   "top_score": 0.799,
+   "max_score": 0.809,
+   "gate_score": 0.809,
+   "queries": [
+    "What are the main benefits of CCLAS for a laboratory?",
+    "CCLAS laboratory benefits",
+    "CCLAS features",
+    "CCLAS advantages"
+   ],
+   "hits": [
+    {
+     "score": 0.799,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Sample Storage (6:38-8:28, published 2020)",
+     "source": "https://www.youtube.com/watch?v=cFAl7W_uTlM&t=398s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.738,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 2",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 2,
+     "expected": true
+    },
+    {
+     "score": 0.687,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (5:34-7:02, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=334s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.764,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Laboratory Maintenance (2:00-3:36, published 2020)",
+     "source": "https://www.youtube.com/watch?v=iGyWF5WZpYQ&t=120s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.697,
+     "via": "vector+keyword",
+     "label": "What's New in CCLAS EL 3?",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-Whats-New.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.809,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 12",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 12,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "bro-01",
+  "category": "brochure",
+  "question": "How did Iluka Resources benefit from CCLAS?",
+  "out_of_scope": false,
+  "expected": [
+   "brochure:p6",
+   "brochure:p9"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.776,
+   "max_score": 0.839,
+   "gate_score": 0.839,
+   "queries": [
+    "How did Iluka Resources benefit from CCLAS?"
+   ],
+   "hits": [
+    {
+     "score": 0.776,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 9",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 9,
+     "expected": true
+    },
+    {
+     "score": 0.839,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 6",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 6,
+     "expected": true
+    },
+    {
+     "score": 0.755,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 7",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 7,
+     "expected": false
+    },
+    {
+     "score": 0.763,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 8",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 8,
+     "expected": false
+    },
+    {
+     "score": 0.679,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (1:41-3:16, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=101s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.676,
+     "via": "vector",
+     "label": "Turning Data Into Dollars (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/Turning-Data-Into-Dollars.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.776,
+   "max_score": 0.799,
+   "gate_score": 0.839,
+   "queries": [
+    "How did Iluka Resources benefit from CCLAS?",
+    "CCLAS benefits Iluka Resources",
+    "Iluka Resources case study CCLAS",
+    "CCLAS customer success story Iluka Resources"
+   ],
+   "hits": [
+    {
+     "score": 0.776,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 9",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 9,
+     "expected": true
+    },
+    {
+     "score": 0.799,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 6",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 6,
+     "expected": true
+    },
+    {
+     "score": 0.715,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 8",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 8,
+     "expected": false
+    },
+    {
+     "score": 0.755,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 7",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 7,
+     "expected": false
+    },
+    {
+     "score": 0.679,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (1:41-3:16, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=101s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.627,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 2",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 2,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "bro-02",
+  "category": "brochure",
+  "question": "What problems did Iluka have before adopting CCLAS?",
+  "out_of_scope": false,
+  "expected": [
+   "brochure:p7"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.79,
+   "max_score": 0.79,
+   "gate_score": 0.79,
+   "queries": [
+    "What problems did Iluka have before adopting CCLAS?"
+   ],
+   "hits": [
+    {
+     "score": 0.79,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 7",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 7,
+     "expected": true
+    },
+    {
+     "score": 0.726,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 9",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 9,
+     "expected": false
+    },
+    {
+     "score": 0.721,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 8",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 8,
+     "expected": false
+    },
+    {
+     "score": 0.716,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 6",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 6,
+     "expected": false
+    },
+    {
+     "score": 0.635,
+     "via": "vector+keyword",
+     "label": "Warning message: No More Users Can Login (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Warn-msg-No-More-Usrs-Can-Login.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.618,
+     "via": "vector+keyword",
+     "label": "Communicating with Datamine Support to Report a Problem (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Cmmnctng-with-DM-Spprt-to-Rpt-a-Prblm.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.79,
+   "max_score": 0.79,
+   "gate_score": 0.79,
+   "queries": [
+    "What problems did Iluka have before adopting CCLAS?",
+    "problems Iluka faced before adopting CCLAS",
+    "CCLAS features and benefits",
+    "CCLAS user guide or documentation"
+   ],
+   "hits": [
+    {
+     "score": 0.79,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 7",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 7,
+     "expected": true
+    },
+    {
+     "score": 0.71,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 9",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 9,
+     "expected": false
+    },
+    {
+     "score": 0.752,
+     "via": "vector+keyword",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.708,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Sample Storage (6:38-8:28, published 2020)",
+     "source": "https://www.youtube.com/watch?v=cFAl7W_uTlM&t=398s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.777,
+     "via": "vector",
+     "label": "Configuration",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/Configuration.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.721,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 8",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 8,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "bro-03",
+  "category": "brochure",
+  "question": "What results did Rio Tinto get from CCLAS?",
+  "out_of_scope": false,
+  "expected": [
+   "brochure:p13",
+   "brochure:p14"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.823,
+   "max_score": 0.823,
+   "gate_score": 0.823,
+   "queries": [
+    "What results did Rio Tinto get from CCLAS?"
+   ],
+   "hits": [
+    {
+     "score": 0.823,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 14",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 14,
+     "expected": true
+    },
+    {
+     "score": 0.811,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 13",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 13,
+     "expected": true
+    },
+    {
+     "score": 0.786,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 10",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 10,
+     "expected": false
+    },
+    {
+     "score": 0.739,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 11",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 11,
+     "expected": false
+    },
+    {
+     "score": 0.72,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 12",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 12,
+     "expected": false
+    },
+    {
+     "score": 0.683,
+     "via": "vector",
+     "label": "Video transcript: Using CCLAS Solution in BHP Olympic Dam Laboratory I Customer feedback I Datamine Software (0:12-1:39, published 2022)",
+     "source": "https://www.youtube.com/watch?v=JaPDAB1AwhQ&t=12s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.823,
+   "max_score": 0.823,
+   "gate_score": 0.823,
+   "queries": [
+    "What results did Rio Tinto get from CCLAS?",
+    "CCLAS results",
+    "Rio Tinto CCLAS",
+    "CCLAS use case"
+   ],
+   "hits": [
+    {
+     "score": 0.823,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 14",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 14,
+     "expected": true
+    },
+    {
+     "score": 0.748,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 9",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 9,
+     "expected": false
+    },
+    {
+     "score": 0.775,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 10",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 10,
+     "expected": false
+    },
+    {
+     "score": 0.708,
+     "via": "vector+keyword",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.811,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 13",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 13,
+     "expected": true
+    },
+    {
+     "score": 0.745,
+     "via": "vector",
+     "label": "Configuring the CCLAS Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-CCLAS-Application.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ops-01",
+  "category": "how-to",
+  "question": "How can I change my password in CCLAS EL?",
+  "out_of_scope": false,
+  "expected": [
+   "Changing-Your-Password/Changing-Your-Password",
+   "cclasellogon-NewPwdV3",
+   "GENERIC-ChangePwd"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.854,
+   "max_score": 0.854,
+   "gate_score": 0.854,
+   "queries": [
+    "How can I change my password in CCLAS EL?"
+   ],
+   "hits": [
+    {
+     "score": 0.854,
+     "via": "vector+keyword",
+     "label": "Changing Your Password (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Changing-Your-Password.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.816,
+     "via": "vector+keyword",
+     "label": "Logging In (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/09-Logging-in.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.814,
+     "via": "vector+keyword",
+     "label": "Password requirements (Operations > General Operations > Changing Your Password)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Password-requirements.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.797,
+     "via": "vector+keyword",
+     "label": "Registering for CCLAS EL Mobile (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/08-Registering-for-CCLAS-EL-Mobile.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.795,
+     "via": "vector+keyword",
+     "label": "CCLAS EL New Password Form (Screens\u2014CCLAS 3 > CCLAS Log In)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V3/cclasellogon/cclasellogon-NewPwdV3.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.787,
+     "via": "vector+keyword",
+     "label": "GENERIC\u2014Login Form (Screens\u2014CCLAS 2 > GENERIC)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/GENERIC/GENERIC-Login.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.854,
+   "max_score": 0.854,
+   "gate_score": 0.854,
+   "queries": [
+    "How can I change my password in CCLAS EL?",
+    "change password in CCLAS EL",
+    "CCLAS EL password management",
+    "CCLAS EL user account settings"
+   ],
+   "hits": [
+    {
+     "score": 0.854,
+     "via": "vector+keyword",
+     "label": "Changing Your Password (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Changing-Your-Password.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.778,
+     "via": "vector+keyword",
+     "label": "Password requirements (Operations > General Operations > Changing Your Password)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Password-requirements.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.776,
+     "via": "vector",
+     "label": "Program Settings - CCLAS (Appendices > Appendix\u2014Program Settings)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Program-Settings/Program-Settings---CCLAS.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.816,
+     "via": "vector+keyword",
+     "label": "Logging In (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/09-Logging-in.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.759,
+     "via": "vector+keyword",
+     "label": "Maintaining Staff Accounts (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintaining-Staff-Accounts.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.794,
+     "via": "vector+keyword",
+     "label": "CCLAS EL New Password Form (Screens\u2014CCLAS 3 > CCLAS Log In)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V3/cclasellogon/cclasellogon-NewPwdV3.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ops-02",
+  "category": "how-to",
+  "question": "What rules must a new password follow?",
+  "out_of_scope": false,
+  "expected": [
+   "Password-requirements"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.781,
+   "max_score": 0.781,
+   "gate_score": 0.781,
+   "queries": [
+    "What rules must a new password follow?"
+   ],
+   "hits": [
+    {
+     "score": 0.781,
+     "via": "vector+keyword",
+     "label": "Password requirements (Operations > General Operations > Changing Your Password)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Password-requirements.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.753,
+     "via": "vector+keyword",
+     "label": "Password requirements (Operations > General Operations > Changing Your Password)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Password-requirements.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.746,
+     "via": "vector+keyword",
+     "label": "Changing Your Password (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Changing-Your-Password.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.722,
+     "via": "vector+keyword",
+     "label": "Changing Your Password (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Changing-Your-Password.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.707,
+     "via": "vector+keyword",
+     "label": "GENERIC\u2014ChangePwd Form (Screens\u2014CCLAS 2 > GENERIC)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/GENERIC/GENERIC-ChangePwd.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.704,
+     "via": "vector+keyword",
+     "label": "CCLAS EL New Password Form (Screens\u2014CCLAS 3 > CCLAS Log In)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V3/cclasellogon/cclasellogon-NewPwdV3.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.781,
+   "max_score": 0.781,
+   "gate_score": 0.781,
+   "queries": [
+    "What rules must a new password follow?",
+    "CCLAS password policy",
+    "password requirements CCLAS",
+    "CCLAS password rules"
+   ],
+   "hits": [
+    {
+     "score": 0.781,
+     "via": "vector+keyword",
+     "label": "Password requirements (Operations > General Operations > Changing Your Password)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Password-requirements.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.767,
+     "via": "vector+keyword",
+     "label": "Password requirements (Operations > General Operations > Changing Your Password)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Password-requirements.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.747,
+     "via": "vector+keyword",
+     "label": "Changing Your Password (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Changing-Your-Password.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.746,
+     "via": "vector+keyword",
+     "label": "Changing Your Password (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Changing-Your-Password/Changing-Your-Password.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.735,
+     "via": "vector+keyword",
+     "label": "Maintaining Staff Accounts (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintaining-Staff-Accounts.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.747,
+     "via": "vector+keyword",
+     "label": "CCLAS EL New Password Form (Screens\u2014CCLAS 3 > CCLAS Log In)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V3/cclasellogon/cclasellogon-NewPwdV3.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ops-03",
+  "category": "how-to",
+  "question": "How do I register samples by sample type?",
+  "out_of_scope": false,
+  "expected": [
+   "Registering-Samples-by-Type"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.837,
+   "max_score": 0.837,
+   "gate_score": 0.837,
+   "queries": [
+    "How do I register samples by sample type?"
+   ],
+   "hits": [
+    {
+     "score": 0.837,
+     "via": "vector",
+     "label": "Register samples by type (Operations > Registration > Registering Samples by Type)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Registering-Samples-by-Type/Register-samples-by-type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.832,
+     "via": "vector",
+     "label": "Registering Samples by Type (Operations > Registration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Registering-Samples-by-Type/Registering-Samples-by-Type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.818,
+     "via": "vector",
+     "label": "Update a sample of a specific type (Operations > Registration > Registering Samples by Type)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Registering-Samples-by-Type/Update-a-sample-of-a-specific-type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.81,
+     "via": "vector",
+     "label": "Register a sample using an instrument run list sample (Operations > Data Entry and Upload Operations > Capturing Data using On-line Data Capture Sessions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/54-Data-Entry-and-Upl-Ops/Capturing-Data-using-On-line-Data-Capture/Register-a-sample-using-an-instrument-run-list-sample.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.802,
+     "via": "vector",
+     "label": "Configuring the Sample Type Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Sample-Type-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.79,
+     "via": "vector",
+     "label": "Register samples for a job (Operations > Registration > Maintaining Jobs)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Register-samples-for-a-job.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.837,
+   "max_score": 0.837,
+   "gate_score": 0.837,
+   "queries": [
+    "How do I register samples by sample type?",
+    "register samples by sample type in CCLAS",
+    "CCLAS sample registration process",
+    "sample type classification in CCLAS"
+   ],
+   "hits": [
+    {
+     "score": 0.837,
+     "via": "vector",
+     "label": "Register samples by type (Operations > Registration > Registering Samples by Type)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Registering-Samples-by-Type/Register-samples-by-type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.835,
+     "via": "vector",
+     "label": "Registering Samples by Type (Operations > Registration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Registering-Samples-by-Type/Registering-Samples-by-Type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.79,
+     "via": "vector",
+     "label": "Registering Jobs via the Client Web Portal (CCLAS EL Client Web Portal User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/M-CCLAS-EL-Client-Web-Portal/Registering-Jobs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.779,
+     "via": "vector",
+     "label": "CONFIG\u2014IdentRulesEdit Form (Screens\u2014CCLAS 2 > CONFIG)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CONFIG/CONFIG-IdentRulesEdit.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.818,
+     "via": "vector",
+     "label": "Update a sample of a specific type (Operations > Registration > Registering Samples by Type)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Registering-Samples-by-Type/Update-a-sample-of-a-specific-type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.788,
+     "via": "vector",
+     "label": "Maintaining Jobs (Operations > Registration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Maintaining-Jobs.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ops-04",
+  "category": "how-to",
+  "question": "How can I see and change the status of a job?",
+  "out_of_scope": false,
+  "expected": [
+   "Viewing-and-Updating-Job-Status"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.817,
+   "max_score": 0.817,
+   "gate_score": 0.817,
+   "queries": [
+    "How can I see and change the status of a job?"
+   ],
+   "hits": [
+    {
+     "score": 0.817,
+     "via": "vector",
+     "label": "Viewing and Updating Job Status (Operations > Reporting)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/60-Reporting/Viewing-and-Updating-Job-Status/Viewing-and-Updating-Job-Status.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.801,
+     "via": "vector",
+     "label": "View and update the status of a job (Operations > Reporting > Viewing and Updating Job Status)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/60-Reporting/Viewing-and-Updating-Job-Status/View-and-update-the-status-of-a-job.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.797,
+     "via": "vector",
+     "label": "Configuring the Job Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Job-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.776,
+     "via": "vector",
+     "label": "Reviewing Job Status and Reports via the Client Web Portal (CCLAS EL Client Web Portal User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/M-CCLAS-EL-Client-Web-Portal/Reviewing-Job-Status-and-Reports.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.77,
+     "via": "vector",
+     "label": "View and update the status of a job (Operations > Reporting > Viewing and Updating Job Status)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/60-Reporting/Viewing-and-Updating-Job-Status/View-and-update-the-status-of-a-job.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.77,
+     "via": "vector",
+     "label": "Activate a job for analysis (Operations > Registration > Maintaining Jobs)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Activate-a-job-for-analysis.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.817,
+   "max_score": 0.817,
+   "gate_score": 0.817,
+   "queries": [
+    "How can I see and change the status of a job?",
+    "CCLAS job status",
+    "CCLAS job management",
+    "CCLAS job lifecycle"
+   ],
+   "hits": [
+    {
+     "score": 0.817,
+     "via": "vector",
+     "label": "Viewing and Updating Job Status (Operations > Reporting)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/60-Reporting/Viewing-and-Updating-Job-Status/Viewing-and-Updating-Job-Status.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.774,
+     "via": "vector",
+     "label": "PROFILE\u2014Status Form (Screens\u2014CCLAS 2 > PROFILE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/PROFILE/PROFILE-Status.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.725,
+     "via": "vector",
+     "label": "Managing the Database Connection and Security (Configuration > Environment and Connection Setup)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/01-Env-and-Conn-Setup/Managing-the-Database-Connection-and-Security-Check/Managing-the-Database-Connection-and-Security.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.728,
+     "via": "vector",
+     "label": "Archiving Jobs (Operations > Archiving and Retrieving Jobs)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/70-Arch-and-Rtrv-Ops/Archiving-Jobs/Archiving-Jobs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.801,
+     "via": "vector",
+     "label": "View and update the status of a job (Operations > Reporting > Viewing and Updating Job Status)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/60-Reporting/Viewing-and-Updating-Job-Status/View-and-update-the-status-of-a-job.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.755,
+     "via": "vector",
+     "label": "Reviewing Job Status and Reports via the Client Web Portal (CCLAS EL Client Web Portal User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/M-CCLAS-EL-Client-Web-Portal/Reviewing-Job-Status-and-Reports.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ops-05",
+  "category": "how-to",
+  "question": "How do I produce a revenue report?",
+  "out_of_scope": false,
+  "expected": [
+   "Create-the-revenue-report",
+   "Generating-Financial-Reports"
+  ],
+  "raw": {
+   "rank": 4,
+   "top_score": 0.834,
+   "max_score": 0.844,
+   "gate_score": 0.844,
+   "queries": [
+    "How do I produce a revenue report?"
+   ],
+   "hits": [
+    {
+     "score": 0.834,
+     "via": "vector+keyword",
+     "label": "REVENUE\u2014Revenue Form (Screens\u2014CCLAS 2 > REVENUE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/REVENUE/REVENUE-Revenue.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.78,
+     "via": "vector+keyword",
+     "label": "REVENUE\u2014Revenue Form (Screens\u2014CCLAS 2 > REVENUE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/REVENUE/REVENUE-Revenue.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.772,
+     "via": "vector+keyword",
+     "label": "Revenue Report Templates (Configuration > Reporting Configuration > Configuring Reports)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/30-Report-Config/Configuring-Reports/Revenue_Report_Templates/Revenue-Report-Templates.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.844,
+     "via": "vector",
+     "label": "Create the revenue report (Operations > Invoicing and Finance > Generating Financial Reports)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Financial-Reports/Create-the-revenue-report.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.844,
+     "via": "vector",
+     "label": "Create the revenue report (Operations > Invoicing and Finance > Generating Financial Reports)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Financial-Reports/Create-the-revenue-report.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.787,
+     "via": "vector",
+     "label": "Generating Financial Reports (Operations > Invoicing and Finance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Financial-Reports/Generating-Financial-Reports.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 5,
+   "top_score": 0.834,
+   "max_score": 0.834,
+   "gate_score": 0.844,
+   "queries": [
+    "How do I produce a revenue report?",
+    "CCLAS revenue report generation",
+    "CCLAS reporting features",
+    "CCLAS user guide"
+   ],
+   "hits": [
+    {
+     "score": 0.834,
+     "via": "vector+keyword",
+     "label": "REVENUE\u2014Revenue Form (Screens\u2014CCLAS 2 > REVENUE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/REVENUE/REVENUE-Revenue.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.73,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 2",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 2,
+     "expected": false
+    },
+    {
+     "score": 0.762,
+     "via": "vector+keyword",
+     "label": "Overview (CCLAS EL Mobile User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/Overview.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.78,
+     "via": "vector+keyword",
+     "label": "REVENUE\u2014Revenue Form (Screens\u2014CCLAS 2 > REVENUE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/REVENUE/REVENUE-Revenue.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.775,
+     "via": "vector+keyword",
+     "label": "Create the revenue report (Operations > Invoicing and Finance > Generating Financial Reports)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Financial-Reports/Create-the-revenue-report.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.701,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 3",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 3,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ops-06",
+  "category": "how-to",
+  "question": "How do I set waiting times on an analysis?",
+  "out_of_scope": false,
+  "expected": [
+   "Setting-Waiting-Times-on-Analysis"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.756,
+   "max_score": 0.756,
+   "gate_score": 0.756,
+   "queries": [
+    "How do I set waiting times on an analysis?"
+   ],
+   "hits": [
+    {
+     "score": 0.756,
+     "via": "vector+keyword",
+     "label": "Setting Waiting Times on Analysis (Operations > Batch Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/50-Batch-Ops/Setting-Waiting-Times-on-Analysis/Setting-Waiting-Times-on-Analysis.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.752,
+     "via": "vector+keyword",
+     "label": "Set Samples to a Batching Waiting State (Operations > Batch Operations > Setting Waiting Times on Analysis)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/50-Batch-Ops/Setting-Waiting-Times-on-Analysis/Set-samples-to-a-batching-waiting-state.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.737,
+     "via": "vector+keyword",
+     "label": "Set Samples to a Batching Ready State (Operations > Batch Operations > Setting Waiting Times on Analysis)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/50-Batch-Ops/Setting-Waiting-Times-on-Analysis/Set-samples-to-a-batching-ready-state.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.729,
+     "via": "vector+keyword",
+     "label": "Setting Waiting Times on Analysis (Operations > Batch Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/50-Batch-Ops/Setting-Waiting-Times-on-Analysis/Setting-Waiting-Times-on-Analysis.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.666,
+     "via": "vector+keyword",
+     "label": "Batch Operations (Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/50-Batch-Ops/Batch-Operations.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.658,
+     "via": "vector+keyword",
+     "label": "BATCH\u2014Waiting Form (Screens\u2014CCLAS 2 > BATCH)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/BATCH/BATCH-Waiting.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.756,
+   "max_score": 0.77,
+   "gate_score": 0.756,
+   "queries": [
+    "How do I set waiting times on an analysis?",
+    "waiting times in CCLAS",
+    "analysis settings in CCLAS",
+    "CCLAS configuration options"
+   ],
+   "hits": [
+    {
+     "score": 0.756,
+     "via": "vector+keyword",
+     "label": "Setting Waiting Times on Analysis (Operations > Batch Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/50-Batch-Ops/Setting-Waiting-Times-on-Analysis/Setting-Waiting-Times-on-Analysis.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.694,
+     "via": "vector+keyword",
+     "label": "BATCH\u2014Waiting Form (Screens\u2014CCLAS 2 > BATCH)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/BATCH/BATCH-Waiting.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.77,
+     "via": "vector",
+     "label": "Program Settings\u2014GLOBALSETTINGS for CCLASMGR (Appendices > Appendix\u2014Program Settings)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Program-Settings/Program-Settings---GLOBALSETTINGS-for-CCLASMGR.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.746,
+     "via": "vector",
+     "label": "Configuring the CCLAS Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-CCLAS-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.752,
+     "via": "vector+keyword",
+     "label": "Set Samples to a Batching Waiting State (Operations > Batch Operations > Setting Waiting Times on Analysis)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/50-Batch-Ops/Setting-Waiting-Times-on-Analysis/Set-samples-to-a-batching-waiting-state.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.681,
+     "via": "vector+keyword",
+     "label": "Managing CCLAS EL Licences (Configuration > Environment and Connection Setup)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/01-Env-and-Conn-Setup/Managing-CCLAS-Licences/Managing-CCLAS-Licences.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ops-07",
+  "category": "how-to",
+  "question": "How do I create an invoice for a job?",
+  "out_of_scope": false,
+  "expected": [
+   "65-Inv-and-Finance"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.869,
+   "max_score": 0.869,
+   "gate_score": 0.869,
+   "queries": [
+    "How do I create an invoice for a job?"
+   ],
+   "hits": [
+    {
+     "score": 0.869,
+     "via": "vector",
+     "label": "Create an invoice for one job (Operations > Invoicing and Finance > Generating Invoices)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Invoices/Create-an-invoice-for-one-job.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.827,
+     "via": "vector",
+     "label": "INVOICE\u2014InvoiceSelectJob Form (Screens\u2014CCLAS 2 > INVOICE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/INVOICE/INVOICE-InvoiceSelectJob.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.823,
+     "via": "vector",
+     "label": "Create the invoice document (Operations > Invoicing and Finance > Generating Invoices)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Invoices/Create-the-invoice-document.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.811,
+     "via": "vector",
+     "label": "Generating Invoices (Operations > Invoicing and Finance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Invoices/Generating-Invoices.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.805,
+     "via": "vector",
+     "label": "Create the invoice document (Operations > Invoicing and Finance > Generating Invoices)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Invoices/Create-the-invoice-document.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.805,
+     "via": "vector",
+     "label": "Create an invoice for multiple jobs linked to the same client (Operations > Invoicing and Finance > Generating Invoices)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Invoices/Create-an-invoice-for-multiple-jobs-linked-to-the-same-client.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.869,
+   "max_score": 0.869,
+   "gate_score": 0.869,
+   "queries": [
+    "How do I create an invoice for a job?",
+    "How to create an invoice in CCLAS",
+    "CCLAS job invoice creation",
+    "Invoice generation in CCLAS"
+   ],
+   "hits": [
+    {
+     "score": 0.869,
+     "via": "vector",
+     "label": "Create an invoice for one job (Operations > Invoicing and Finance > Generating Invoices)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Invoices/Create-an-invoice-for-one-job.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.802,
+     "via": "vector",
+     "label": "INVOICE\u2014EditInvoice Form (Screens\u2014CCLAS 2 > INVOICE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/INVOICE/INVOICE-JobSaveAs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.809,
+     "via": "vector+keyword",
+     "label": "INVOICE\u2014InvoiceSelectJob Form (Screens\u2014CCLAS 2 > INVOICE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/INVOICE/INVOICE-InvoiceSelectJob.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.744,
+     "via": "vector",
+     "label": "Configuring the Invoice Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Invoice-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.823,
+     "via": "vector",
+     "label": "Create the invoice document (Operations > Invoicing and Finance > Generating Invoices)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Invoices/Create-the-invoice-document.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.79,
+     "via": "vector",
+     "label": "Access a custom form from the Invoice application (Operations > Invoicing and Finance > Generating Invoices)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/65-Inv-and-Finance/Generating-Invoices/Access-a-custom-form-from-the-Invoice-application.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "cfg-01",
+  "category": "configuration",
+  "question": "How do I add a new staff member to CCLAS EL?",
+  "out_of_scope": false,
+  "expected": [
+   "Maintaining-Staff-Accounts",
+   "Addng-New-Staff_Mmbr"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.84,
+   "max_score": 0.84,
+   "gate_score": 0.84,
+   "queries": [
+    "How do I add a new staff member to CCLAS EL?"
+   ],
+   "hits": [
+    {
+     "score": 0.84,
+     "via": "vector",
+     "label": "Adding a New Staff Member to CCLAS EL (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Addng-New-Staff_Mmbr-to-CCLAS.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.787,
+     "via": "vector",
+     "label": "Maintain staff accounts (3.0.6) (Configuration > User Access and Menu Configuration > Maintaining Staff Accounts)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintain-staff-accounts-V3.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.782,
+     "via": "vector",
+     "label": "Maintain staff accounts (Configuration > User Access and Menu Configuration > Maintaining Staff Accounts)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintain-staff-accounts-V2.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.779,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.6 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-6.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.777,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.6 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-6.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.762,
+     "via": "vector",
+     "label": "Maintaining Staff Accounts (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintaining-Staff-Accounts.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.84,
+   "max_score": 0.84,
+   "gate_score": 0.84,
+   "queries": [
+    "How do I add a new staff member to CCLAS EL?",
+    "add new staff member to CCLAS EL",
+    "CCLAS EL",
+    "CCLAS EL staff management"
+   ],
+   "hits": [
+    {
+     "score": 0.84,
+     "via": "vector",
+     "label": "Adding a New Staff Member to CCLAS EL (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Addng-New-Staff_Mmbr-to-CCLAS.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.786,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.776,
+     "via": "vector",
+     "label": "Maintaining Staff Accounts (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintaining-Staff-Accounts.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.787,
+     "via": "vector",
+     "label": "Maintain staff accounts (3.0.6) (Configuration > User Access and Menu Configuration > Maintaining Staff Accounts)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintain-staff-accounts-V3.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.784,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.6 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-6.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.775,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "cfg-02",
+  "category": "configuration",
+  "question": "How are staff roles maintained?",
+  "out_of_scope": false,
+  "expected": [
+   "Maintaining-Staff-Roles",
+   "staff-role-appV3"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.83,
+   "max_score": 0.83,
+   "gate_score": 0.83,
+   "queries": [
+    "How are staff roles maintained?"
+   ],
+   "hits": [
+    {
+     "score": 0.83,
+     "via": "vector+keyword",
+     "label": "Maintaining Staff Roles (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Roles/Maintaining-Staff-Roles.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.811,
+     "via": "vector+keyword",
+     "label": "Maintain staff roles (Configuration > User Access and Menu Configuration > Maintaining Staff Roles)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Roles/Maintain-staff-roles.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.81,
+     "via": "vector+keyword",
+     "label": "Maintain staff roles (Configuration > User Access and Menu Configuration > Maintaining Staff Roles)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Roles/Maintain-staff-roles.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.801,
+     "via": "vector+keyword",
+     "label": "Maintaining Staff Roles (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Roles/Maintaining-Staff-Roles.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.76,
+     "via": "vector+keyword",
+     "label": "Maintaining Staff Accounts (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Accounts/Maintaining-Staff-Accounts.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.749,
+     "via": "vector+keyword",
+     "label": "STAFF\u2014StaffEdit Form (Screens\u2014CCLAS 2 > STAFF)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/STAFF/STAFF-StaffEdit.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.83,
+   "max_score": 0.83,
+   "gate_score": 0.83,
+   "queries": [
+    "How are staff roles maintained?",
+    "staff roles maintenance",
+    "CCLAS staff role management",
+    "CCLAS user roles"
+   ],
+   "hits": [
+    {
+     "score": 0.83,
+     "via": "vector+keyword",
+     "label": "Maintaining Staff Roles (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Roles/Maintaining-Staff-Roles.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.796,
+     "via": "vector+keyword",
+     "label": "STAFF\u2014StaffEdit Form (Screens\u2014CCLAS 2 > STAFF)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/STAFF/STAFF-StaffEdit.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.732,
+     "via": "vector+keyword",
+     "label": "Maintaining Staff Roles (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Roles/Maintaining-Staff-Roles.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.811,
+     "via": "vector+keyword",
+     "label": "Maintain staff roles (Configuration > User Access and Menu Configuration > Maintaining Staff Roles)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Roles/Maintain-staff-roles.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.726,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.6 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-6.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.81,
+     "via": "vector+keyword",
+     "label": "Maintain staff roles (Configuration > User Access and Menu Configuration > Maintaining Staff Roles)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Roles/Maintain-staff-roles.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "cfg-03",
+  "category": "configuration",
+  "question": "How do I set up pricing schedules?",
+  "out_of_scope": false,
+  "expected": [
+   "Maintaining-Pricing-Schedules"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.84,
+   "max_score": 0.84,
+   "gate_score": 0.84,
+   "queries": [
+    "How do I set up pricing schedules?"
+   ],
+   "hits": [
+    {
+     "score": 0.84,
+     "via": "vector",
+     "label": "Maintain pricing schedules (Configuration > Pricing Configuration > Maintaining Pricing Schedules)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Pricing-Schedules/Maintain-pricing-schedules.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.834,
+     "via": "vector",
+     "label": "Maintain pricing schedules (Configuration > Pricing Configuration > Maintaining Pricing Schedules)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Pricing-Schedules/Maintain-pricing-schedules.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.798,
+     "via": "vector",
+     "label": "Maintaining Pricing Schedules (Configuration > Pricing Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Pricing-Schedules/Maintaining-Pricing-Schedules.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.789,
+     "via": "vector",
+     "label": "Configuring the Setup Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Setup-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.785,
+     "via": "vector",
+     "label": "Configuring the Setup Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Setup-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.778,
+     "via": "vector",
+     "label": "Maintaining Pricing Schedules (Configuration > Pricing Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Pricing-Schedules/Maintaining-Pricing-Schedules.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.84,
+   "max_score": 0.84,
+   "gate_score": 0.84,
+   "queries": [
+    "How do I set up pricing schedules?",
+    "pricing schedules",
+    "CCLAS pricing setup",
+    "CCLAS user guide"
+   ],
+   "hits": [
+    {
+     "score": 0.84,
+     "via": "vector",
+     "label": "Maintain pricing schedules (Configuration > Pricing Configuration > Maintaining Pricing Schedules)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Pricing-Schedules/Maintain-pricing-schedules.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.786,
+     "via": "vector",
+     "label": "Maintaining Pricing Schedules (Configuration > Pricing Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Pricing-Schedules/Maintaining-Pricing-Schedules.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.73,
+     "via": "vector",
+     "label": "Access a custom form from the Pricing node (Configuration > Pricing Configuration > Maintaining Pricing Schedules)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Pricing-Schedules/Access-a-custom-form-from-the-Pricing-node.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.762,
+     "via": "vector+keyword",
+     "label": "Overview (CCLAS EL Mobile User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/Overview.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.834,
+     "via": "vector",
+     "label": "Maintain pricing schedules (Configuration > Pricing Configuration > Maintaining Pricing Schedules)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Pricing-Schedules/Maintain-pricing-schedules.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.715,
+     "via": "vector",
+     "label": "CONFIG\u2014PriceSaveAs Form (Screens\u2014CCLAS 2 > CONFIG)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CONFIG/CONFIG-PriceSaveAs.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "cfg-04",
+  "category": "configuration",
+  "question": "How do I configure a connection to a laboratory instrument?",
+  "out_of_scope": false,
+  "expected": [
+   "Instrument-Connections",
+   "CONFIG-InstrumentEdit"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.783,
+   "max_score": 0.783,
+   "gate_score": 0.783,
+   "queries": [
+    "How do I configure a connection to a laboratory instrument?"
+   ],
+   "hits": [
+    {
+     "score": 0.783,
+     "via": "vector",
+     "label": "Configuring Instrument Connections (Configuration > Test Configuration > Instrument Automation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Instrument-Automation/Configuring-Instrument-Connections.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.76,
+     "via": "vector",
+     "label": "Maintain instruments (Configuration > Test Configuration > Maintaining Instruments)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Maintaining-Instruments/Maintain-instruments.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.736,
+     "via": "vector",
+     "label": "Configuring the Setup Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Setup-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.734,
+     "via": "vector",
+     "label": "Maintain laboratories (Configuration > Domain Configuration > Maintaining Laboratories)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/08-Domain-Config/Maintaining-Laboratories/Maintain-laboratories.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.73,
+     "via": "vector",
+     "label": "Configuring the Setup Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Setup-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.727,
+     "via": "vector",
+     "label": "Configuring Instrument Connections (Configuration > Test Configuration > Instrument Automation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Instrument-Automation/Configuring-Instrument-Connections.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.783,
+   "max_score": 0.783,
+   "gate_score": 0.783,
+   "queries": [
+    "How do I configure a connection to a laboratory instrument?",
+    "configure a connection to a laboratory instrument",
+    "CCLAS connection settings",
+    "instrument connection configuration"
+   ],
+   "hits": [
+    {
+     "score": 0.783,
+     "via": "vector",
+     "label": "Configuring Instrument Connections (Configuration > Test Configuration > Instrument Automation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Instrument-Automation/Configuring-Instrument-Connections.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.762,
+     "via": "vector",
+     "label": "Setting the Connection to CCLAS EL (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/06-Setting-the-Connection-to-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.76,
+     "via": "vector",
+     "label": "Maintain instruments (Configuration > Test Configuration > Maintaining Instruments)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Maintaining-Instruments/Maintain-instruments.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.747,
+     "via": "vector",
+     "label": "Configuring Instrument Connections (Configuration > Test Configuration > Instrument Automation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Instrument-Automation/Configuring-Instrument-Connections.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.76,
+     "via": "vector",
+     "label": "Configuring the Language and Database Connection for V2 (Configuration > Environment and Connection Setup)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/01-Env-and-Conn-Setup/Configuring-Lang-and-DB-Conn-for-V2/Configuring-Lang-and-DB-Conn-for-V2.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.738,
+     "via": "vector",
+     "label": "Configuring the Setup Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Setup-Application.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "mob-01",
+  "category": "mobile-portal",
+  "question": "How do I track samples with the CCLAS EL Mobile app?",
+  "out_of_scope": false,
+  "expected": [
+   "N-CCLAS-EL-Mobile",
+   "CCLAS-EL-Mobile-App"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.886,
+   "max_score": 0.886,
+   "gate_score": 0.886,
+   "queries": [
+    "How do I track samples with the CCLAS EL Mobile app?"
+   ],
+   "hits": [
+    {
+     "score": 0.886,
+     "via": "vector+keyword",
+     "label": "Tracking Samples (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/12-Tracking-Samples.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.864,
+     "via": "vector+keyword",
+     "label": "CCLAS EL \u2014Mobile App (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/CCLAS-EL-Mobile-App.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.833,
+     "via": "vector+keyword",
+     "label": "Video transcript: Sample Tracking with CCLAS Mobile App | Dion Borg | Datamine Webinar (8:06-9:41, published 2024)",
+     "source": "https://www.youtube.com/watch?v=Vb_mQVnCbmA&t=486s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.819,
+     "via": "vector+keyword",
+     "label": "Video transcript: Sample Tracking with CCLAS Mobile App | Dion Borg | Datamine Webinar (15:18-17:12, published 2024)",
+     "source": "https://www.youtube.com/watch?v=Vb_mQVnCbmA&t=918s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.856,
+     "via": "vector",
+     "label": "Tracking Samples (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/12-Tracking-Samples.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.854,
+     "via": "vector",
+     "label": "Viewing and Sending Collections (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/13-Viewing-and-Sending-Collections.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.886,
+   "max_score": 0.886,
+   "gate_score": 0.886,
+   "queries": [
+    "How do I track samples with the CCLAS EL Mobile app?",
+    "CCLAS EL Mobile app",
+    "track samples with CCLAS EL Mobile app",
+    "CCLAS EL Mobile app features"
+   ],
+   "hits": [
+    {
+     "score": 0.886,
+     "via": "vector+keyword",
+     "label": "Tracking Samples (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/12-Tracking-Samples.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.814,
+     "via": "vector+keyword",
+     "label": "CCLAS EL \u2014Mobile App (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/CCLAS-EL-Mobile-App.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.794,
+     "via": "vector",
+     "label": "Overview (CCLAS EL Mobile User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/Overview.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.833,
+     "via": "vector+keyword",
+     "label": "Video transcript: Sample Tracking with CCLAS Mobile App | Dion Borg | Datamine Webinar (8:06-9:41, published 2024)",
+     "source": "https://www.youtube.com/watch?v=Vb_mQVnCbmA&t=486s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.775,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.819,
+     "via": "vector+keyword",
+     "label": "Video transcript: Sample Tracking with CCLAS Mobile App | Dion Borg | Datamine Webinar (15:18-17:12, published 2024)",
+     "source": "https://www.youtube.com/watch?v=Vb_mQVnCbmA&t=918s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "mob-02",
+  "category": "mobile-portal",
+  "question": "Can clients register jobs online themselves?",
+  "out_of_scope": false,
+  "expected": [
+   "M-CCLAS-EL-Client-Web-Portal/Registering-Jobs",
+   "Client-Web-Portal"
+  ],
+  "raw": {
+   "rank": 4,
+   "top_score": 0.727,
+   "max_score": 0.727,
+   "gate_score": 0.727,
+   "queries": [
+    "Can clients register jobs online themselves?"
+   ],
+   "hits": [
+    {
+     "score": 0.727,
+     "via": "vector",
+     "label": "Maintaining Jobs (Operations > Registration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Maintaining-Jobs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.696,
+     "via": "vector",
+     "label": "Registration (Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Registration.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.693,
+     "via": "vector",
+     "label": "Configuring the Job Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Job-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.693,
+     "via": "vector",
+     "label": "Registering Jobs via the Client Web Portal (CCLAS EL Client Web Portal User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/M-CCLAS-EL-Client-Web-Portal/Registering-Jobs.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.683,
+     "via": "vector",
+     "label": "PROFILE\u2014JobSaveAs Form (Screens\u2014CCLAS 2 > PROFILE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/PROFILE/PROFILE-JobSaveAs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.682,
+     "via": "vector",
+     "label": "Maintaining Clients (Configuration > Registration Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/11-Regn-Config/Maintaining-Clients/Maintaining-Clients.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 4,
+   "top_score": 0.727,
+   "max_score": 0.799,
+   "gate_score": 0.727,
+   "queries": [
+    "Can clients register jobs online themselves?",
+    "client online registration",
+    "job registration process",
+    "client self-service portal"
+   ],
+   "hits": [
+    {
+     "score": 0.727,
+     "via": "vector",
+     "label": "Maintaining Jobs (Operations > Registration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Maintaining-Jobs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.735,
+     "via": "vector",
+     "label": "Maintain clients (Configuration > Registration Configuration > Maintaining Clients)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/11-Regn-Config/Maintaining-Clients/Maintain-clients.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.799,
+     "via": "vector",
+     "label": "Maintaining Jobs (Operations > Registration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Maintaining-Jobs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.711,
+     "via": "vector+keyword",
+     "label": "Client Web Portal (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/Client-Web-Portal.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.696,
+     "via": "vector",
+     "label": "Registration (Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Registration.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.722,
+     "via": "vector",
+     "label": "Maintain clients (Configuration > Registration Configuration > Maintaining Clients)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/11-Regn-Config/Maintaining-Clients/Maintain-clients.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "mob-03",
+  "category": "follow-up",
+  "question": "And how do I connect it to CCLAS EL first?",
+  "out_of_scope": false,
+  "expected": [
+   "Setting-the-Connection-to-CCLAS-EL"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.811,
+   "max_score": 0.811,
+   "gate_score": 0.811,
+   "queries": [
+    "And how do I connect it to CCLAS EL first?"
+   ],
+   "hits": [
+    {
+     "score": 0.811,
+     "via": "vector",
+     "label": "Setting the Connection to CCLAS EL (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/06-Setting-the-Connection-to-CCLAS-EL.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.787,
+     "via": "vector",
+     "label": "Setting the Connection to CCLAS EL (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/06-Setting-the-Connection-to-CCLAS-EL.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.785,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.6 Local Installation and Upgrade Guide (CCLAS EL Installation Guides)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-Installation-Guides/CCLAS-EL-3-0-6-Local-Installation-and-Upgrade-Guide.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.781,
+     "via": "vector",
+     "label": "Accessing the Client Web Portal (CCLAS EL Client Web Portal User Guide)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/M-CCLAS-EL-Client-Web-Portal/Accessing-the-CWP.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.78,
+     "via": "vector",
+     "label": "CCLAS EL 2.50 Local Installation and Upgrade Guide (CCLAS EL Installation Guides)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-Installation-Guides/CCLAS-EL-2-50-Local-Installation-and-Upgrade-Guide.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.775,
+     "via": "vector",
+     "label": "Launching Applications without using the Menu (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Launching-Apps-without-using-the-Menu.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.826,
+   "max_score": 0.826,
+   "gate_score": 0.826,
+   "queries": [
+    "And how do I connect the CCLAS EL Mobile app to CCLAS EL first?",
+    "CCLAS EL Mobile app connection process",
+    "CCLAS EL Mobile app setup",
+    "CCLAS EL Mobile app configuration"
+   ],
+   "hits": [
+    {
+     "score": 0.826,
+     "via": "vector",
+     "label": "Setting the Connection to CCLAS EL (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/06-Setting-the-Connection-to-CCLAS-EL.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.769,
+     "via": "vector+keyword",
+     "label": "CCLAS EL \u2014Mobile App (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/CCLAS-EL-Mobile-App.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.797,
+     "via": "vector",
+     "label": "Synchronising the Configuration (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/11-Synchronising-the-Configuration.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.801,
+     "via": "vector",
+     "label": "Accessing the Main Menu (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/03-Accessing-the-Main-Menu.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.791,
+     "via": "vector",
+     "label": "Setting the Connection to CCLAS EL (CCLAS EL Mobile User Guide > Using CCLAS EL Mobile)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/N-CCLAS-EL-Mobile/User-Guide/03-Using-CCLAS-EL-Mobile/Processes/06-Setting-the-Connection-to-CCLAS-EL.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.73,
+     "via": "keyword",
+     "label": "Video transcript: Sample Tracking with CCLAS Mobile App | Dion Borg | Datamine Webinar (11:09-13:26, published 2024)",
+     "source": "https://www.youtube.com/watch?v=Vb_mQVnCbmA&t=669s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ver-01",
+  "category": "versions-compliance",
+  "question": "What is new in CCLAS EL 3.0.6?",
+  "out_of_scope": false,
+  "expected": [
+   "Release-Notes/CCLAS-EL-3-0-6"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.797,
+   "max_score": 0.846,
+   "gate_score": 0.846,
+   "queries": [
+    "What is new in CCLAS EL 3.0.6?"
+   ],
+   "hits": [
+    {
+     "score": 0.797,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.6 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-6.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.795,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.6 Application Server Upgrade Guide (CCLAS EL Installation Guides)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-Installation-Guides/CCLAS-EL-3-0-6-Application-Server-Upgrade-Guide.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.846,
+     "via": "vector",
+     "label": "What's New in CCLAS EL 3?",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-Whats-New.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.825,
+     "via": "vector",
+     "label": "What's New in CCLAS EL 2?",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-2-Whats-New.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.823,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.79,
+     "via": "keyword",
+     "label": "CCLAS EL 3.0.6 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-6.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.797,
+   "max_score": 0.846,
+   "gate_score": 0.846,
+   "queries": [
+    "What is new in CCLAS EL 3.0.6?",
+    "CCLAS EL 3.0.6 features",
+    "CCLAS EL 3.0.6 updates",
+    "CCLAS EL 3.0.6 release notes"
+   ],
+   "hits": [
+    {
+     "score": 0.797,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.6 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-6.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.768,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.6 Application Server Upgrade Guide (CCLAS EL Installation Guides)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-Installation-Guides/CCLAS-EL-3-0-6-Application-Server-Upgrade-Guide.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.783,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.6 Application Server Upgrade Guide (CCLAS EL Installation Guides)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-Installation-Guides/CCLAS-EL-3-0-6-Application-Server-Upgrade-Guide.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.767,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.6 Local Installation and Upgrade Guide (CCLAS EL Installation Guides)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-Installation-Guides/CCLAS-EL-3-0-6-Local-Installation-and-Upgrade-Guide.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.779,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.6 Local Installation and Upgrade Guide (CCLAS EL Installation Guides)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-Installation-Guides/CCLAS-EL-3-0-6-Local-Installation-and-Upgrade-Guide.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.846,
+     "via": "vector",
+     "label": "What's New in CCLAS EL 3?",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-Whats-New.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ver-02",
+  "category": "versions-compliance",
+  "question": "What are the system requirements for CCLAS EL?",
+  "out_of_scope": false,
+  "expected": [
+   "X-System-Requirements"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.849,
+   "max_score": 0.849,
+   "gate_score": 0.849,
+   "queries": [
+    "What are the system requirements for CCLAS EL?"
+   ],
+   "hits": [
+    {
+     "score": 0.849,
+     "via": "vector",
+     "label": "CCLAS EL System Requirements",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-System-Requirements/CCLAS-EL-System-Requirements.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.831,
+     "via": "vector",
+     "label": "CCLAS EL System Requirements",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-System-Requirements/CCLAS-EL-System-Requirements.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.787,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.5 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-5.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.781,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.77,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.77,
+     "via": "vector",
+     "label": "CCLAS EL Compliance",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-Compliance/CCLAS-EL-Compliance.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.849,
+   "max_score": 0.849,
+   "gate_score": 0.849,
+   "queries": [
+    "What are the system requirements for CCLAS EL?",
+    "CCLAS EL system requirements",
+    "CCLAS EL documentation",
+    "CCLAS EL training"
+   ],
+   "hits": [
+    {
+     "score": 0.849,
+     "via": "vector",
+     "label": "CCLAS EL System Requirements",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-System-Requirements/CCLAS-EL-System-Requirements.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.79,
+     "via": "vector+keyword",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.742,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (0:02-1:57, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=2s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.831,
+     "via": "vector",
+     "label": "CCLAS EL System Requirements",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/X-System-Requirements/CCLAS-EL-System-Requirements.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.737,
+     "via": "vector+keyword",
+     "label": "CCLAS EL 3.0.5 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-5.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.738,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (7:47-9:21, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=467s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "ver-03",
+  "category": "versions-compliance",
+  "question": "Does CCLAS help a laboratory comply with ISO 17025?",
+  "out_of_scope": false,
+  "expected": [
+   "O-LIMS-Compliance",
+   "X-Compliance",
+   "brochure:p3"
+  ],
+  "raw": {
+   "rank": 4,
+   "top_score": 0.784,
+   "max_score": 0.784,
+   "gate_score": 0.784,
+   "queries": [
+    "Does CCLAS help a laboratory comply with ISO 17025?"
+   ],
+   "hits": [
+    {
+     "score": 0.784,
+     "via": "vector+keyword",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (1:41-3:16, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=101s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.777,
+     "via": "vector+keyword",
+     "label": "Audit-Ready by Default (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/CCLAS-EL-Audit-Ready-by-Default.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.769,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 4",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 4,
+     "expected": false
+    },
+    {
+     "score": 0.73,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 3",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 3,
+     "expected": true
+    },
+    {
+     "score": 0.733,
+     "via": "vector+keyword",
+     "label": "Datamine LIMS Compliance with ISO/IEC 17025:2017 \u2013 Clause 7.11.2 (LIMS Compliance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/O-LIMS-Compliance/Datamine-LIMS-ISO-IEC-17025-Compliance.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.73,
+     "via": "vector+keyword",
+     "label": "Datamine LIMS Compliance with ISO/IEC 17025:2017 \u2013 Clause 7.11.2 (LIMS Compliance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/O-LIMS-Compliance/Datamine-LIMS-ISO-IEC-17025-Compliance.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 2,
+   "top_score": 0.784,
+   "max_score": 0.784,
+   "gate_score": 0.784,
+   "queries": [
+    "Does CCLAS help a laboratory comply with ISO 17025?",
+    "CCLAS ISO 17025 compliance",
+    "CCLAS laboratory accreditation",
+    "ISO 17025 standard"
+   ],
+   "hits": [
+    {
+     "score": 0.784,
+     "via": "vector+keyword",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (1:41-3:16, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=101s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.717,
+     "via": "vector+keyword",
+     "label": "Datamine LIMS Compliance with ISO/IEC 17025:2017 \u2013 Clause 7.11.2 (LIMS Compliance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/O-LIMS-Compliance/Datamine-LIMS-ISO-IEC-17025-Compliance.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.76,
+     "via": "vector+keyword",
+     "label": "CCLAS Brochure, page 4",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 4,
+     "expected": false
+    },
+    {
+     "score": 0.777,
+     "via": "vector+keyword",
+     "label": "Audit-Ready by Default (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/CCLAS-EL-Audit-Ready-by-Default.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.714,
+     "via": "vector+keyword",
+     "label": "Datamine LIMS Compliance with ISO/IEC 17025:2017 \u2013 Clause 7.11.2 (LIMS Compliance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/O-LIMS-Compliance/Datamine-LIMS-ISO-IEC-17025-Compliance.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.752,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 12",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 12,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "id-01",
+  "category": "identifier",
+  "question": "What does the GROUPPRICE_PRICE table contain?",
+  "out_of_scope": false,
+  "expected": [
+   "GROUPPRICE-PRICE-Table"
+  ],
+  "raw": {
+   "rank": 2,
+   "top_score": 0.79,
+   "max_score": 0.79,
+   "gate_score": 0.79,
+   "queries": [
+    "What does the GROUPPRICE_PRICE table contain?"
+   ],
+   "hits": [
+    {
+     "score": 0.79,
+     "via": "vector+keyword",
+     "label": "GROUPPRICE Table (Appendices > Appendix\u2014Database Schema)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Database-Schema/GROUPPRICE-Table.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.782,
+     "via": "vector+keyword",
+     "label": "GROUPPRICE_PRICE Table (Appendices > Appendix\u2014Database Schema)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Database-Schema/GROUPPRICE-PRICE-Table.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.766,
+     "via": "vector+keyword",
+     "label": "GROUPPRICE_PRICE Table (Appendices > Appendix\u2014Database Schema)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Database-Schema/GROUPPRICE-PRICE-Table.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.749,
+     "via": "vector+keyword",
+     "label": "Program Settings - GROUPPRICE (Appendices > Appendix\u2014Program Settings)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Program-Settings/Program-Settings---GROUPPRICE.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.762,
+     "via": "vector",
+     "label": "Maintaining Price Groups (Configuration > Pricing Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Price-Groups/Maintaining-Price-Groups.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.713,
+     "via": "keyword",
+     "label": "clsBDGroupprice (Appendices > Appendix\u2014CCLAS API > CCCFG01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCCFG01/clsBDGroupprice.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 2,
+   "top_score": 0.79,
+   "max_score": 0.79,
+   "gate_score": 0.79,
+   "queries": [
+    "What does the GROUPPRICE_PRICE table contain?",
+    "GROUPPRICE_PRICE table contents",
+    "GROUPPRICE_PRICE table fields",
+    "GROUPPRICE_PRICE table data"
+   ],
+   "hits": [
+    {
+     "score": 0.79,
+     "via": "vector+keyword",
+     "label": "GROUPPRICE Table (Appendices > Appendix\u2014Database Schema)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Database-Schema/GROUPPRICE-Table.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.761,
+     "via": "vector+keyword",
+     "label": "GROUPPRICE_PRICE Table (Appendices > Appendix\u2014Database Schema)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Database-Schema/GROUPPRICE-PRICE-Table.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.782,
+     "via": "vector+keyword",
+     "label": "GROUPPRICE_PRICE Table (Appendices > Appendix\u2014Database Schema)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Database-Schema/GROUPPRICE-PRICE-Table.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.749,
+     "via": "vector+keyword",
+     "label": "Program Settings - GROUPPRICE (Appendices > Appendix\u2014Program Settings)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Program-Settings/Program-Settings---GROUPPRICE.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.762,
+     "via": "vector",
+     "label": "Maintaining Price Groups (Configuration > Pricing Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/10-Pricing-Config/Maintaining-Price-Groups/Maintaining-Price-Groups.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.7,
+     "via": "vector+keyword",
+     "label": "Configuring the Setup Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Setup-Application.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "id-02",
+  "category": "identifier",
+  "question": "What is the clsBOProduct class in the CCLAS API?",
+  "out_of_scope": false,
+  "expected": [
+   "clsBOProduct"
+  ],
+  "raw": {
+   "rank": 3,
+   "top_score": 0.764,
+   "max_score": 0.775,
+   "gate_score": 0.775,
+   "queries": [
+    "What is the clsBOProduct class in the CCLAS API?"
+   ],
+   "hits": [
+    {
+     "score": 0.764,
+     "via": "vector+keyword",
+     "label": "clsBDProduct (Appendices > Appendix\u2014CCLAS API > CCSCH01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCSCH01/clsBDProduct.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.775,
+     "via": "vector",
+     "label": "clsBDLab (Appendices > Appendix\u2014CCLAS API > CCLAB01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCLAB01/clsBDLab.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.74,
+     "via": "keyword",
+     "label": "clsBOProduct (Appendices > Appendix\u2014CCLAS API > CCSCH01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCSCH01/clsBOProduct.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.764,
+     "via": "vector",
+     "label": "clsBDLob (Appendices > Appendix\u2014CCLAS API > CCLAB01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCLAB01/clsBDLob.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.758,
+     "via": "vector",
+     "label": "clsBDSpc (Appendices > Appendix\u2014CCLAS API > CCSPC01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCSPC01/clsBDSpc.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.758,
+     "via": "vector",
+     "label": "clsBDStphysicaltype (Appendices > Appendix\u2014CCLAS API > CCSTRK01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCSTRK01/clsBDStphysicaltype.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 5,
+   "top_score": 0.764,
+   "max_score": 0.775,
+   "gate_score": 0.775,
+   "queries": [
+    "What is the clsBOProduct class in the CCLAS API?",
+    "clsBOProduct class in CCLAS API",
+    "CCLAS API",
+    "clsBOProduct class"
+   ],
+   "hits": [
+    {
+     "score": 0.764,
+     "via": "vector+keyword",
+     "label": "clsBDProduct (Appendices > Appendix\u2014CCLAS API > CCSCH01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCSCH01/clsBDProduct.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.75,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.775,
+     "via": "vector",
+     "label": "clsBDLab (Appendices > Appendix\u2014CCLAS API > CCLAB01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCLAB01/clsBDLab.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.749,
+     "via": "vector",
+     "label": "Configuring the CCLAS Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-CCLAS-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.74,
+     "via": "keyword",
+     "label": "clsBOProduct (Appendices > Appendix\u2014CCLAS API > CCSCH01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCSCH01/clsBOProduct.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.762,
+     "via": "vector",
+     "label": "clsBDLob (Appendices > Appendix\u2014CCLAS API > CCLAB01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCLAB01/clsBDLob.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "id-03",
+  "category": "identifier",
+  "question": "What are SamTrack script hooks?",
+  "out_of_scope": false,
+  "expected": [
+   "SamTrack-Script-Hooks"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.819,
+   "max_score": 0.819,
+   "gate_score": 0.819,
+   "queries": [
+    "What are SamTrack script hooks?"
+   ],
+   "hits": [
+    {
+     "score": 0.819,
+     "via": "vector+keyword",
+     "label": "SamTrack Script Hooks (Customisation > Application Customisation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/G-Custom/80-App-Custmstn/SamTrack_Script_Hooks/SamTrack-Script-Hooks.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.775,
+     "via": "vector+keyword",
+     "label": "SamTrack Script Hooks (Customisation > Application Customisation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/G-Custom/80-App-Custmstn/SamTrack_Script_Hooks/SamTrack-Script-Hooks.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.709,
+     "via": "vector+keyword",
+     "label": "SAMPLETRACK\u2014SamTrack Form (Screens\u2014CCLAS 2 > SAMPLETRACK)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/SAMPLETRACK/SAMPLETRACK-SamTrack.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.704,
+     "via": "vector+keyword",
+     "label": "Configuring the SamTrack Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-SamTrack-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.703,
+     "via": "vector+keyword",
+     "label": "Configuring the SamTrack Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-SamTrack-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.682,
+     "via": "vector+keyword",
+     "label": "SAMPLETRACK\u2014AddSample Form (Screens\u2014CCLAS 2 > SAMPLETRACK)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/SAMPLETRACK/SAMPLETRACK-AddSample.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.819,
+   "max_score": 0.819,
+   "gate_score": 0.819,
+   "queries": [
+    "What are SamTrack script hooks?",
+    "CCLAS SamTrack script hooks",
+    "CCLAS script hooks definition",
+    "CCLAS SamTrack scripting"
+   ],
+   "hits": [
+    {
+     "score": 0.819,
+     "via": "vector+keyword",
+     "label": "SamTrack Script Hooks (Customisation > Application Customisation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/G-Custom/80-App-Custmstn/SamTrack_Script_Hooks/SamTrack-Script-Hooks.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.761,
+     "via": "vector+keyword",
+     "label": "CCLAS Menu Script Hooks (Customisation > Application Customisation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/G-Custom/80-App-Custmstn/CCLAS_Menu_Script_Hooks/CCLAS-Menu-Script-Hooks.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.764,
+     "via": "vector+keyword",
+     "label": "SAMPLETRACK\u2014SamTrack Form (Screens\u2014CCLAS 2 > SAMPLETRACK)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/SAMPLETRACK/SAMPLETRACK-SamTrack.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.775,
+     "via": "vector+keyword",
+     "label": "SamTrack Script Hooks (Customisation > Application Customisation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/G-Custom/80-App-Custmstn/SamTrack_Script_Hooks/SamTrack-Script-Hooks.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.667,
+     "via": "vector+keyword",
+     "label": "clsBDProfjob (Appendices > Appendix\u2014CCLAS API > CCPROF01)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/CCLAS-API/CCPROF01/clsBDProfjob.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.76,
+     "via": "vector+keyword",
+     "label": "Configuring the SamTrack Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-SamTrack-Application.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "vid-01",
+  "category": "video-only",
+  "question": "What is the CCLAS Historical Database (CHD) used for?",
+  "out_of_scope": false,
+  "expected": [
+   "watch?v=Fm9cPcjgUqE",
+   "watch?v=3dDFpZ_W1as"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.848,
+   "max_score": 0.848,
+   "gate_score": 0.848,
+   "queries": [
+    "What is the CCLAS Historical Database (CHD) used for?"
+   ],
+   "hits": [
+    {
+     "score": 0.848,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (11:04-12:42, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=664s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.81,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (0:02-1:44, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=2s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.805,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (15:40-17:12, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=940s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.802,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (8:06-9:40, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=486s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.796,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (6:04-8:10, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=364s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.788,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (9:36-11:07, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=576s",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.848,
+   "max_score": 0.848,
+   "gate_score": 0.848,
+   "queries": [
+    "What is the CCLAS Historical Database (CHD) used for?",
+    "CCLAS Historical Database (CHD) purpose",
+    "CCLAS CHD usage",
+    "CCLAS CHD application"
+   ],
+   "hits": [
+    {
+     "score": 0.848,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (11:04-12:42, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=664s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.763,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (15:40-17:12, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=940s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.81,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (0:02-1:44, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=2s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.74,
+     "via": "vector+keyword",
+     "label": "Video transcript: CC Webinar 5 - CHD (Power BI Reports) (0:02-2:29, published 2020)",
+     "source": "https://www.youtube.com/watch?v=3dDFpZ_W1as&t=2s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.802,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (8:06-9:40, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=486s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.737,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (4:36-6:09, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=276s",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "vid-02",
+  "category": "video-only",
+  "question": "How can a laboratory keep track of staff training records?",
+  "out_of_scope": false,
+  "expected": [
+   "watch?v=newjXiGTC1E"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.765,
+   "max_score": 0.765,
+   "gate_score": 0.765,
+   "queries": [
+    "How can a laboratory keep track of staff training records?"
+   ],
+   "hits": [
+    {
+     "score": 0.765,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (3:30-4:53, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=210s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.747,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (6:13-7:52, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=373s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.755,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (0:02-1:57, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=2s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.722,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (9:16-10:41, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=556s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.713,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (1:52-3:37, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=112s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.729,
+     "via": "vector",
+     "label": "Maintaining Staff Groups (Configuration > User Access and Menu Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/09-User-and-Menu-Config/Maintaining-Staff-Groups/Maintaining-Staff-Groups.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.765,
+   "max_score": 0.801,
+   "gate_score": 0.765,
+   "queries": [
+    "How can a laboratory keep track of staff training records?",
+    "CCLAS staff training records management",
+    "CCLAS training record tracking",
+    "CCLAS laboratory staff training compliance"
+   ],
+   "hits": [
+    {
+     "score": 0.765,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (3:30-4:53, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=210s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.801,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (0:02-1:57, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=2s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.768,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (7:47-9:21, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=467s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.747,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (6:13-7:52, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=373s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.765,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (9:16-10:41, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=556s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.713,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (1:52-3:37, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=112s",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "vid-03",
+  "category": "video-only",
+  "question": "Can CCLAS work with robotic sample preparation systems?",
+  "out_of_scope": false,
+  "expected": [
+   "watch?v=N-H6-Y-s104"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.808,
+   "max_score": 0.808,
+   "gate_score": 0.808,
+   "queries": [
+    "Can CCLAS work with robotic sample preparation systems?"
+   ],
+   "hits": [
+    {
+     "score": 0.808,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (19:51-21:33, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1191s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.773,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (18:22-19:57, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1102s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.768,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (21:28-23:07, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1288s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.749,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (16:48-18:26, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1008s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.756,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (24:52-27:09, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1492s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.762,
+     "via": "vector",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (16:46-18:31, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=1006s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.808,
+   "max_score": 0.808,
+   "gate_score": 0.808,
+   "queries": [
+    "Can CCLAS work with robotic sample preparation systems?",
+    "CCLAS robotic sample preparation systems",
+    "CCLAS integration with robotic systems",
+    "CCLAS compatibility with automated sample preparation"
+   ],
+   "hits": [
+    {
+     "score": 0.808,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (19:51-21:33, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1191s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.759,
+     "via": "vector+keyword",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.773,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (18:22-19:57, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1102s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.745,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (16:48-18:26, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1008s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.712,
+     "via": "keyword",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.768,
+     "via": "vector+keyword",
+     "label": "Video transcript: Robotics Integration with LIMS Webinar (21:28-23:07, published 2021)",
+     "source": "https://www.youtube.com/watch?v=N-H6-Y-s104&t=1288s",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "vid-04",
+  "category": "video-only",
+  "question": "What are Datamine's Laboratory Advisory Services?",
+  "out_of_scope": false,
+  "expected": [
+   "watch?v=yGS3-Iy75f4"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.83,
+   "max_score": 0.83,
+   "gate_score": 0.83,
+   "queries": [
+    "What are Datamine's Laboratory Advisory Services?"
+   ],
+   "hits": [
+    {
+     "score": 0.83,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (11:41-13:15, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=701s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.819,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (14:34-16:22, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=874s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.812,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (0:05-1:38, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=5s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.803,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (10:05-11:48, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=605s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.797,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (3:09-4:50, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=189s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.785,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (1:33-3:14, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=93s",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.83,
+   "max_score": 0.83,
+   "gate_score": 0.83,
+   "queries": [
+    "What are Datamine's Laboratory Advisory Services?",
+    "Datamine Laboratory Advisory Services",
+    "Datamine CCLAS",
+    "Datamine training and support"
+   ],
+   "hits": [
+    {
+     "score": 0.83,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (11:41-13:15, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=701s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.785,
+     "via": "vector",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (1:39-3:24, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=99s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.676,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (1:33-3:14, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=93s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.819,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (14:34-16:22, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=874s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.777,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (0:00-1:46, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=0s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.717,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "vid-05",
+  "category": "video-only",
+  "question": "Who is the general manager of CCLAS?",
+  "out_of_scope": false,
+  "expected": [
+   "watch?v=fKSpPwSbAtU",
+   "watch?v=JrwXg6JogeA"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.757,
+   "max_score": 0.757,
+   "gate_score": 0.757,
+   "queries": [
+    "Who is the general manager of CCLAS?"
+   ],
+   "hits": [
+    {
+     "score": 0.757,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg - CCLAS General Manager (0:00-1:33, published 2020)",
+     "source": "https://www.youtube.com/watch?v=fKSpPwSbAtU&t=0s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.747,
+     "via": "vector",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (0:07-1:37, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=7s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.714,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (0:00-1:46, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=0s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.688,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 13",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 13,
+     "expected": false
+    },
+    {
+     "score": 0.688,
+     "via": "vector",
+     "label": "Video transcript: Sample Tracking with CCLAS Mobile App | Dion Borg | Datamine Webinar (0:00-1:44, published 2024)",
+     "source": "https://www.youtube.com/watch?v=Vb_mQVnCbmA&t=0s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.684,
+     "via": "vector",
+     "label": "Logging In To a Laboratory (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Logging-In-To-a-Lab.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.757,
+   "max_score": 0.757,
+   "gate_score": 0.757,
+   "queries": [
+    "Who is the general manager of CCLAS?",
+    "CCLAS general manager",
+    "CCLAS leadership",
+    "CCLAS contact information"
+   ],
+   "hits": [
+    {
+     "score": 0.757,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg - CCLAS General Manager (0:00-1:33, published 2020)",
+     "source": "https://www.youtube.com/watch?v=fKSpPwSbAtU&t=0s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.694,
+     "via": "vector",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (0:07-1:37, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=7s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.728,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.689,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg Introduces CCLAS - Datamine's LIMS (0:00-1:46, published 2020)",
+     "source": "https://www.youtube.com/watch?v=JrwXg6JogeA&t=0s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.709,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.671,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 12",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 12,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "vid-06",
+  "category": "video+docs",
+  "question": "How are consumables managed in CCLAS EL?",
+  "out_of_scope": false,
+  "expected": [
+   "watch?v=sQtgyMIl-nA",
+   "Configuring-the-Consumables-Application",
+   "Maintaining-Consumables",
+   "CONSUMABLES-Consumables"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.807,
+   "max_score": 0.807,
+   "gate_score": 0.807,
+   "queries": [
+    "How are consumables managed in CCLAS EL?"
+   ],
+   "hits": [
+    {
+     "score": 0.807,
+     "via": "vector+keyword",
+     "label": "Maintain consumables (Operations > Consumables > Maintaining Consumables)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/42-Consumables/Maintaining-Consumables/Maintain-consumables.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.807,
+     "via": "vector+keyword",
+     "label": "CONSUMABLES\u2014Consumables Form (Screens\u2014CCLAS 2 > CONSUMABLES)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CONSUMABLES/CONSUMABLES-Consumables.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.8,
+     "via": "vector+keyword",
+     "label": "CONSUMABLES\u2014ConsumableEdit Form (Screens\u2014CCLAS 2 > CONSUMABLES)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CONSUMABLES/CONSUMABLES-ConsumableEdit.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.798,
+     "via": "vector+keyword",
+     "label": "Access a custom form from the Consumables application (Operations > Consumables > Maintaining Consumables)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/42-Consumables/Maintaining-Consumables/Access-a-custom-form-from-the-Consumables-application.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.794,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Consumables (16:08-17:53, published 2020)",
+     "source": "https://www.youtube.com/watch?v=sQtgyMIl-nA&t=968s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.786,
+     "via": "vector+keyword",
+     "label": "Record consumable supply (Operations > Consumables > Recording Consumable Supply)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/42-Consumables/Recording-Consumable-Supply/Record-consumable-supply.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.807,
+   "max_score": 0.807,
+   "gate_score": 0.807,
+   "queries": [
+    "How are consumables managed in CCLAS EL?",
+    "consumables management in CCLAS EL",
+    "CCLAS EL consumables",
+    "CCLAS EL management"
+   ],
+   "hits": [
+    {
+     "score": 0.807,
+     "via": "vector+keyword",
+     "label": "Maintain consumables (Operations > Consumables > Maintaining Consumables)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/42-Consumables/Maintaining-Consumables/Maintain-consumables.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.765,
+     "via": "vector+keyword",
+     "label": "CONSUMABLES\u2014Consumables Form (Screens\u2014CCLAS 2 > CONSUMABLES)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CONSUMABLES/CONSUMABLES-Consumables.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.742,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Consumables (3:22-4:55, published 2020)",
+     "source": "https://www.youtube.com/watch?v=sQtgyMIl-nA&t=202s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.765,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.731,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Consumables (19:30-20:19, published 2020)",
+     "source": "https://www.youtube.com/watch?v=sQtgyMIl-nA&t=1170s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.742,
+     "via": "vector",
+     "label": "Managing the Database Connection and Security (Configuration > Environment and Connection Setup)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/01-Env-and-Conn-Setup/Managing-the-Database-Connection-and-Security-Check/Managing-the-Database-Connection-and-Security.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "vid-07",
+  "category": "video+docs",
+  "question": "How does CCLAS help track instrument calibrations?",
+  "out_of_scope": false,
+  "expected": [
+   "watch?v=A59ZVIPlWD4",
+   "Balance-Calibrations",
+   "Laboratory-Maintenance-Application"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.848,
+   "max_score": 0.848,
+   "gate_score": 0.848,
+   "queries": [
+    "How does CCLAS help track instrument calibrations?"
+   ],
+   "hits": [
+    {
+     "score": 0.848,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (4:43-6:21, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=283s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.805,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (7:29-8:54, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=449s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.803,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (19:41-21:14, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=1181s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.801,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (3:16-4:48, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=196s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.797,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (0:00-1:47, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=0s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.796,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (14:47-16:33, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=887s",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.848,
+   "max_score": 0.848,
+   "gate_score": 0.848,
+   "queries": [
+    "How does CCLAS help track instrument calibrations?",
+    "CCLAS instrument calibration tracking",
+    "CCLAS calibration management",
+    "CCLAS help and support"
+   ],
+   "hits": [
+    {
+     "score": 0.848,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (4:43-6:21, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=283s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.749,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (13:22-14:51, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=802s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.744,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.805,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (7:29-8:54, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=449s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.783,
+     "via": "vector+keyword",
+     "label": "Video transcript: [WEBINAR] CCLAS EL Velox - Tracking Instrument Calibrations (0:00-1:47, published 2020)",
+     "source": "https://www.youtube.com/watch?v=A59ZVIPlWD4&t=0s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.742,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "vid-08",
+  "category": "video+docs",
+  "question": "How do I record laboratory maintenance?",
+  "out_of_scope": false,
+  "expected": [
+   "watch?v=iGyWF5WZpYQ",
+   "78-Routine-Lab-Mntnce",
+   "Laboratory-Maintenance-Application"
+  ],
+  "raw": {
+   "rank": 1,
+   "top_score": 0.827,
+   "max_score": 0.827,
+   "gate_score": 0.827,
+   "queries": [
+    "How do I record laboratory maintenance?"
+   ],
+   "hits": [
+    {
+     "score": 0.827,
+     "via": "vector",
+     "label": "Audit a laboratory maintenance event by maintenance type (Operations > Routine Laboratory Maintenance > Recording and Viewing Historical Laboratory Maintenance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/78-Routine-Lab-Mntnce/Recording-and-Viewing-Historical-Laboratory-Maintenance/Audit-a-laboratory-maintenance-event-by-maintenance-type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.824,
+     "via": "vector",
+     "label": "Audit a laboratory maintenance event by schedule (Operations > Routine Laboratory Maintenance > Recording and Viewing Historical Laboratory Maintenance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/78-Routine-Lab-Mntnce/Recording-and-Viewing-Historical-Laboratory-Maintenance/Audit-a-laboratory-maintenance-event-by-schedule.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.809,
+     "via": "vector",
+     "label": "Recording and Viewing Historical Laboratory Maintenance (Operations > Routine Laboratory Maintenance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/78-Routine-Lab-Mntnce/Recording-and-Viewing-Historical-Laboratory-Maintenance/Recording-and-Viewing-Historical-Laboratory-Maintenance.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.809,
+     "via": "vector",
+     "label": "View historical laboratory maintenance by maintenance type (Operations > Routine Laboratory Maintenance > Recording and Viewing Historical Laboratory Maintenance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/78-Routine-Lab-Mntnce/Recording-and-Viewing-Historical-Laboratory-Maintenance/View-historical-laboratory-maintenance-by-maintenance-type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.808,
+     "via": "vector",
+     "label": "Routine Laboratory Maintenance (Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/78-Routine-Lab-Mntnce/Routine-Laboratory-Maintenance.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.807,
+     "via": "vector",
+     "label": "View historical laboratory maintenance by schedule (Operations > Routine Laboratory Maintenance > Recording and Viewing Historical Laboratory Maintenance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/78-Routine-Lab-Mntnce/Recording-and-Viewing-Historical-Laboratory-Maintenance/View-historical-laboratory-maintenance-by-schedule.htm",
+     "page": null,
+     "expected": true
+    }
+   ]
+  },
+  "planned": {
+   "rank": 1,
+   "top_score": 0.827,
+   "max_score": 0.827,
+   "gate_score": 0.827,
+   "queries": [
+    "How do I record laboratory maintenance?",
+    "record laboratory maintenance in CCLAS",
+    "CCLAS maintenance recording process",
+    "CCLAS user manual or training on maintenance recording"
+   ],
+   "hits": [
+    {
+     "score": 0.827,
+     "via": "vector",
+     "label": "Audit a laboratory maintenance event by maintenance type (Operations > Routine Laboratory Maintenance > Recording and Viewing Historical Laboratory Maintenance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/78-Routine-Lab-Mntnce/Recording-and-Viewing-Historical-Laboratory-Maintenance/Audit-a-laboratory-maintenance-event-by-maintenance-type.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.799,
+     "via": "vector",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Laboratory Maintenance (3:31-5:16, published 2020)",
+     "source": "https://www.youtube.com/watch?v=iGyWF5WZpYQ&t=211s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.742,
+     "via": "vector",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Laboratory Maintenance (8:39-10:30, published 2020)",
+     "source": "https://www.youtube.com/watch?v=iGyWF5WZpYQ&t=519s",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.763,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - Tracking Staff Training (0:02-1:57, published 2020)",
+     "source": "https://www.youtube.com/watch?v=newjXiGTC1E&t=2s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.824,
+     "via": "vector",
+     "label": "Audit a laboratory maintenance event by schedule (Operations > Routine Laboratory Maintenance > Recording and Viewing Historical Laboratory Maintenance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/78-Routine-Lab-Mntnce/Recording-and-Viewing-Historical-Laboratory-Maintenance/Audit-a-laboratory-maintenance-event-by-schedule.htm",
+     "page": null,
+     "expected": true
+    },
+    {
+     "score": 0.783,
+     "via": "vector",
+     "label": "LABMAINTENANCE\u2014LabmaintAuditEdit Form (Screens\u2014CCLAS 2 > LABMAINTENANCE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/LABMAINTENANCE/LABMAINTENANCE-LabmaintAuditEdit.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": false
+ },
+ {
+  "id": "oos-01",
+  "category": "out-of-scope",
+  "question": "How much does a CCLAS licence cost?",
+  "out_of_scope": true,
+  "expected": [],
+  "raw": {
+   "rank": null,
+   "top_score": 0.698,
+   "max_score": 0.698,
+   "gate_score": 0.698,
+   "queries": [
+    "How much does a CCLAS licence cost?"
+   ],
+   "hits": [
+    {
+     "score": 0.698,
+     "via": "vector",
+     "label": "LICENCE\u2014Licence Form (Screens\u2014CCLAS 2 > LICENCE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/LICENCE/LICENCE-Licence.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.695,
+     "via": "vector",
+     "label": "Logging In To a Laboratory (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Logging-In-To-a-Lab.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.694,
+     "via": "vector",
+     "label": "Managing CCLAS EL Licences (Configuration > Environment and Connection Setup)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/01-Env-and-Conn-Setup/Managing-CCLAS-Licences/Managing-CCLAS-Licences.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.692,
+     "via": "vector",
+     "label": "Managing CCLAS EL Licences (Configuration > Environment and Connection Setup)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/01-Env-and-Conn-Setup/Managing-CCLAS-Licences/Managing-CCLAS-Licences.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.688,
+     "via": "vector",
+     "label": "CCLAS EL 3.0.3 (What's New in CCLAS EL 3?)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Release-Notes/CCLAS-EL-3-0-3.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.687,
+     "via": "vector",
+     "label": "Update the CCLAS licence using a file (Configuration > Environment and Connection Setup > Managing CCLAS EL Licences)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/01-Env-and-Conn-Setup/Managing-CCLAS-Licences/Update-the-CCLAS-licence-using-a-file.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": null,
+   "top_score": 0.698,
+   "max_score": 0.699,
+   "gate_score": 0.698,
+   "queries": [
+    "How much does a CCLAS licence cost?",
+    "CCLAS licence cost",
+    "CCLAS pricing",
+    "CCLAS licensing fees"
+   ],
+   "hits": [
+    {
+     "score": 0.698,
+     "via": "vector",
+     "label": "LICENCE\u2014Licence Form (Screens\u2014CCLAS 2 > LICENCE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/LICENCE/LICENCE-Licence.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.677,
+     "via": "vector",
+     "label": "CONFIG\u2014PriceSaveAs Form (Screens\u2014CCLAS 2 > CONFIG)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CONFIG/CONFIG-PriceSaveAs.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.699,
+     "via": "vector+keyword",
+     "label": "Logging In To a Laboratory (Operations > General Operations)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/00-General-Operations/Logging-In-To-a-Lab.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.675,
+     "via": "vector",
+     "label": "CCLAS Brochure, page 9",
+     "source": "data/CCLAS-Brochure_EN_250227.pdf",
+     "page": 9,
+     "expected": false
+    },
+    {
+     "score": 0.698,
+     "via": "vector+keyword",
+     "label": "Managing CCLAS EL Licences (Configuration > Environment and Connection Setup)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/01-Env-and-Conn-Setup/Managing-CCLAS-Licences/Managing-CCLAS-Licences.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.674,
+     "via": "vector",
+     "label": "CONFIG\u2014PriceEdit Form (Screens\u2014CCLAS 2 > CONFIG)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CONFIG/CONFIG-PriceEdit.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": true
+ },
+ {
+  "id": "oos-02",
+  "category": "out-of-scope",
+  "question": "How do I install AssayNet?",
+  "out_of_scope": true,
+  "expected": [],
+  "raw": {
+   "rank": null,
+   "top_score": 0.63,
+   "max_score": 0.63,
+   "gate_score": 0.63,
+   "queries": [
+    "How do I install AssayNet?"
+   ],
+   "hits": [
+    {
+     "score": 0.63,
+     "via": "vector",
+     "label": "Maintain client quotes (Configuration > Registration Configuration > Maintaining Clients)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/11-Regn-Config/Maintaining-Clients/Maintain-client-quotes.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.624,
+     "via": "vector",
+     "label": "Maintain analytes for a product (Configuration > Test Configuration > Maintaining Products)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Maintaining-Products/Maintain-analytes-for-a-product.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.62,
+     "via": "vector",
+     "label": "Maintain laboratories (Configuration > Domain Configuration > Maintaining Laboratories)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/08-Domain-Config/Maintaining-Laboratories/Maintain-laboratories.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.617,
+     "via": "vector",
+     "label": "Access a custom form from the Status codes node (Configuration > Test Configuration > Maintaining Status Codes)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Maintaining-Status-Codes/Access-a-custom-form-from-the-Status-codes-node.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.615,
+     "via": "vector",
+     "label": "Configuring the Setup Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-Setup-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.611,
+     "via": "vector",
+     "label": "Access a custom form from the Laboratory\u00a0sections node (Configuration > Test Configuration > Maintaining Laboratory Sections)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Maintaining-Laboratory-Sections/Access-a-custom-form-from-the-Laboratory-sections-node.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": null,
+   "top_score": 0.63,
+   "max_score": 0.786,
+   "gate_score": 0.63,
+   "queries": [
+    "How do I install AssayNet?",
+    "What is CCLAS",
+    "How do I get help with CCLAS",
+    "How do I install AssayNet"
+   ],
+   "hits": [
+    {
+     "score": 0.63,
+     "via": "vector",
+     "label": "Maintain client quotes (Configuration > Registration Configuration > Maintaining Clients)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/11-Regn-Config/Maintaining-Clients/Maintain-client-quotes.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.761,
+     "via": "vector",
+     "label": "Configuring the CCLAS Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-CCLAS-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.786,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.624,
+     "via": "vector",
+     "label": "Maintain analytes for a product (Configuration > Test Configuration > Maintaining Products)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/12-Test-Config/Maintaining-Products/Maintain-analytes-for-a-product.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.743,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.785,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": true
+ },
+ {
+  "id": "oos-03",
+  "category": "out-of-scope",
+  "question": "How do I create a block model in Datamine Studio RM?",
+  "out_of_scope": true,
+  "expected": [],
+  "raw": {
+   "rank": null,
+   "top_score": 0.652,
+   "max_score": 0.652,
+   "gate_score": 0.652,
+   "queries": [
+    "How do I create a block model in Datamine Studio RM?"
+   ],
+   "hits": [
+    {
+     "score": 0.652,
+     "via": "vector",
+     "label": "Place Grouping Tags on the Spreadsheet (Configuration > Reporting Configuration > Configuring Reports > Job Paperwork Templates)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/30-Report-Config/Configuring-Reports/Job_Paperwork_Templates/Place-Grouping-Tags-on-the-Spreadsheet.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.642,
+     "via": "vector",
+     "label": "Communicating with Datamine Support to Report a Problem (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Cmmnctng-with-DM-Spprt-to-Rpt-a-Prblm.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.638,
+     "via": "vector",
+     "label": "Place Grouping Tags on the Spreadsheet (Configuration > Reporting Configuration > Configuring Reports > Job Paperwork Templates)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/30-Report-Config/Configuring-Reports/Job_Paperwork_Templates/Place-Grouping-Tags-on-the-Spreadsheet.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.637,
+     "via": "vector",
+     "label": "BATCH\u2014ProfJobSchemeEditANA Form (Screens\u2014CCLAS 2 > BATCH)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/BATCH/BATCH-ProfJobSchemeEditANA.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.63,
+     "via": "vector",
+     "label": "Configure the registration environment (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/Config-regn-env.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.621,
+     "via": "vector",
+     "label": "Register samples for a job (Operations > Registration > Maintaining Jobs)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/E-Ops/40-Registration/Maintaining-Jobs/Register-samples-for-a-job.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": null,
+   "top_score": 0.652,
+   "max_score": 0.659,
+   "gate_score": 0.652,
+   "queries": [
+    "How do I create a block model in Datamine Studio RM?",
+    "What is Datamine Studio RM",
+    "How do I create a block model",
+    "Datamine Studio RM block model creation"
+   ],
+   "hits": [
+    {
+     "score": 0.652,
+     "via": "vector",
+     "label": "Place Grouping Tags on the Spreadsheet (Configuration > Reporting Configuration > Configuring Reports > Job Paperwork Templates)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/30-Report-Config/Configuring-Reports/Job_Paperwork_Templates/Place-Grouping-Tags-on-the-Spreadsheet.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.659,
+     "via": "vector",
+     "label": "Datamine LIMS Compliance with ISO/IEC 17025:2017 \u2013 Clause 7.11.2 (LIMS Compliance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/O-LIMS-Compliance/Datamine-LIMS-ISO-IEC-17025-Compliance.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.656,
+     "via": "vector",
+     "label": "PROFILE\u2014CUIDEdit Form (Screens\u2014CCLAS 2 > PROFILE)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/PROFILE/PROFILE-CUIDEdit.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.617,
+     "via": "vector+keyword",
+     "label": "Configure the registration environment (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/Config-regn-env.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.642,
+     "via": "vector",
+     "label": "Communicating with Datamine Support to Report a Problem (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Cmmnctng-with-DM-Spprt-to-Rpt-a-Prblm.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.636,
+     "via": "vector",
+     "label": "Datamine LIMS Compliance with ISO/IEC 17025:2017 \u2013 Clause 7.11.2 (LIMS Compliance)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/O-LIMS-Compliance/Datamine-LIMS-ISO-IEC-17025-Compliance.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": true
+ },
+ {
+  "id": "oos-04",
+  "category": "out-of-scope",
+  "question": "What is the capital of France?",
+  "out_of_scope": true,
+  "expected": [],
+  "raw": {
+   "rank": null,
+   "top_score": 0.548,
+   "max_score": 0.548,
+   "gate_score": 0.548,
+   "queries": [
+    "What is the capital of France?"
+   ],
+   "hits": [
+    {
+     "score": 0.548,
+     "via": "vector",
+     "label": "CLIENT\u2014ClientContactEdit Form (Screens\u2014CCLAS 2 > CLIENT)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CLIENT/CLIENT-ClientContactEdit.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.543,
+     "via": "vector",
+     "label": "Video transcript: Datamine' Laboratory Suite with subtitles in French (2:54-3:15, published 2024)",
+     "source": "https://www.youtube.com/watch?v=JbFDqGKno6U&t=174s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.524,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg - CCLAS General Manager (0:00-1:33, published 2020)",
+     "source": "https://www.youtube.com/watch?v=fKSpPwSbAtU&t=0s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.516,
+     "via": "vector",
+     "label": "Video transcript: CCLAS EL Velox - Consumables (0:02-1:51, published 2020)",
+     "source": "https://www.youtube.com/watch?v=sQtgyMIl-nA&t=2s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.513,
+     "via": "vector",
+     "label": "Appendix\u2014Database Schema (Appendices)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/H-Appendices/Database-Schema/Appndx-Database-Schema.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.51,
+     "via": "vector",
+     "label": "User-defined Forms (Customisation > Application Customisation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/G-Custom/80-App-Custmstn/User-defined_Forms/User-defined-Forms.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": null,
+   "top_score": 0.548,
+   "max_score": 0.759,
+   "gate_score": 0.548,
+   "queries": [
+    "What is the capital of France?",
+    "CCLAS",
+    "capital of France",
+    "France"
+   ],
+   "hits": [
+    {
+     "score": 0.548,
+     "via": "vector",
+     "label": "CLIENT\u2014ClientContactEdit Form (Screens\u2014CCLAS 2 > CLIENT)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/Screens-V2/CLIENT/CLIENT-ClientContactEdit.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.759,
+     "via": "vector",
+     "label": "Configuring the CCLAS Application (Configuration > Application Configuration)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/F-Config/03-App-Config/Configuring-the-CCLAS-Application.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.583,
+     "via": "vector",
+     "label": "Video transcript: Datamine' Laboratory Suite with subtitles in French (2:54-3:15, published 2024)",
+     "source": "https://www.youtube.com/watch?v=JbFDqGKno6U&t=174s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.752,
+     "via": "vector",
+     "label": "What is CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/What-is-CCLAS-EL.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.562,
+     "via": "vector",
+     "label": "User-defined Forms (Customisation > Application Customisation)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/G-Custom/80-App-Custmstn/User-defined_Forms/User-defined-Forms.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.524,
+     "via": "vector",
+     "label": "Video transcript: Dion Borg - CCLAS General Manager (0:00-1:33, published 2020)",
+     "source": "https://www.youtube.com/watch?v=fKSpPwSbAtU&t=0s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": true
+ },
+ {
+  "id": "oos-05",
+  "category": "out-of-scope",
+  "question": "Who is the CEO of Datamine?",
+  "out_of_scope": true,
+  "expected": [],
+  "raw": {
+   "rank": null,
+   "top_score": 0.648,
+   "max_score": 0.648,
+   "gate_score": 0.648,
+   "queries": [
+    "Who is the CEO of Datamine?"
+   ],
+   "hits": [
+    {
+     "score": 0.648,
+     "via": "vector",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (0:05-1:38, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=5s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.647,
+     "via": "vector",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (4:45-6:29, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=285s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.646,
+     "via": "vector",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (1:33-3:14, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=93s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.646,
+     "via": "vector",
+     "label": "Video transcript: CCLAS EL Velox - Consumables (1:45-3:26, published 2020)",
+     "source": "https://www.youtube.com/watch?v=sQtgyMIl-nA&t=105s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.624,
+     "via": "vector",
+     "label": "Copyright and Disclaimer",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/A-Frontmatter-Topics/Copyright.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.624,
+     "via": "vector",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (11:41-13:15, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=701s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": null,
+   "top_score": 0.648,
+   "max_score": 0.65,
+   "gate_score": 0.648,
+   "queries": [
+    "Who is the CEO of Datamine?",
+    "Datamine CEO",
+    "Datamine leadership",
+    "Datamine executive team"
+   ],
+   "hits": [
+    {
+     "score": 0.648,
+     "via": "vector",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (0:05-1:38, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=5s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.626,
+     "via": "vector",
+     "label": "Video transcript: CCLAS EL Velox - Consumables (1:45-3:26, published 2020)",
+     "source": "https://www.youtube.com/watch?v=sQtgyMIl-nA&t=105s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.65,
+     "via": "vector",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (1:33-3:14, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=93s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.646,
+     "via": "vector+keyword",
+     "label": "Video transcript: Introduction to Datamine's Laboratory Advisory Services (4:45-6:29, published 2024)",
+     "source": "https://www.youtube.com/watch?v=yGS3-Iy75f4&t=285s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.635,
+     "via": "vector+keyword",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.626,
+     "via": "vector+keyword",
+     "label": "Video transcript: CCLAS EL Velox - CHD CCLAS Historical Database (1:39-3:24, published 2020)",
+     "source": "https://www.youtube.com/watch?v=Fm9cPcjgUqE&t=99s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": true
+ },
+ {
+  "id": "oos-06",
+  "category": "out-of-scope",
+  "question": "How do I set up a drillhole database in Datamine Fusion?",
+  "out_of_scope": true,
+  "expected": [],
+  "raw": {
+   "rank": null,
+   "top_score": 0.679,
+   "max_score": 0.679,
+   "gate_score": 0.679,
+   "queries": [
+    "How do I set up a drillhole database in Datamine Fusion?"
+   ],
+   "hits": [
+    {
+     "score": 0.679,
+     "via": "vector",
+     "label": "Communicating with Datamine Support to Report a Problem (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Cmmnctng-with-DM-Spprt-to-Rpt-a-Prblm.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.645,
+     "via": "vector",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (30:18-31:50, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=1818s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.642,
+     "via": "vector",
+     "label": "Configure the test environment (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/Config-test-env.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.636,
+     "via": "vector",
+     "label": "CCLAS EL and Fusion Integration (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/CCLAS-EL-and-Fusion-Intgn.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.633,
+     "via": "vector",
+     "label": "End to end example of job configuration to registration (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/E2E-ex-of-job-config-to-reg.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.631,
+     "via": "vector",
+     "label": "Communicating with Datamine Support to Report a Problem (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Cmmnctng-with-DM-Spprt-to-Rpt-a-Prblm.htm",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "planned": {
+   "rank": null,
+   "top_score": 0.679,
+   "max_score": 0.7,
+   "gate_score": 0.679,
+   "queries": [
+    "How do I set up a drillhole database in Datamine Fusion?",
+    "Datamine Fusion drillhole database setup",
+    "Datamine Fusion database creation",
+    "Datamine Fusion user guide"
+   ],
+   "hits": [
+    {
+     "score": 0.679,
+     "via": "vector",
+     "label": "Communicating with Datamine Support to Report a Problem (Knowledge Base > Knowledge Base\u2014Videos > Frequently Asked Questions)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Frqntly-Asked-Qs/Cmmnctng-with-DM-Spprt-to-Rpt-a-Prblm.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.7,
+     "via": "vector",
+     "label": "CCLAS EL and Fusion Integration (Knowledge Base > Knowledge Base\u2014Videos > Webinars)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Webinars/CCLAS-EL-and-Fusion-Intgn.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.645,
+     "via": "vector",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (30:18-31:50, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=1818s",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.651,
+     "via": "vector",
+     "label": "Getting Help for CCLAS EL",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/B-Introduction-Topics/Getting-Help-for-CCLAS.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.642,
+     "via": "vector",
+     "label": "Configure the test environment (Knowledge Base > Knowledge Base\u2014Tutorials)",
+     "source": "https://docs.dataminesoftware.com/CCLAS-EL/Latest/K-Knowledge-Base/Tutorials/Config-test-env.htm",
+     "page": null,
+     "expected": false
+    },
+    {
+     "score": 0.663,
+     "via": "vector",
+     "label": "Video transcript: CCLAS and Fusion Integration - Combining your LIMS and GDMS I Dion Borg, Natalia Valenzuela Datamine (2:57-4:23, published 2023)",
+     "source": "https://www.youtube.com/watch?v=6LdZH7VHlbs&t=177s",
+     "page": null,
+     "expected": false
+    }
+   ]
+  },
+  "gate_refused": true
+ }
+]

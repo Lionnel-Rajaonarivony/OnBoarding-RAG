@@ -20,7 +20,7 @@ Sources
 | Source | What | Size |
 |---|---|---|
 | Brochure | `data/CCLAS-Brochure_EN_250227.pdf` | 15 pages |
-| Official documentation | <https://docs.dataminesoftware.com/CCLAS-EL/Latest/> | 1,439 topics, 3,541 chunks |
+| Official documentation | <https://docs.dataminesoftware.com/CCLAS-EL/Latest/> | 1,439 topics, 3,167 chunks |
 | Datamine YouTube playlist | Official CCLAS videos, auto-captions | 27 videos (see [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md#youtube-videos)) |
 
 ## Knowledge sources (Centric)
@@ -36,14 +36,25 @@ Centric's public documentation is a [portal page](https://docs.dataminesoftware.
 ## Knowledge sources (Fusion)
 | Source | What | Size |
 |---|---|---|
-| Official documentation | <https://docs.dataminesoftware.com/Fusion/Latest/>: installation and administration, data dictionary, release notes Fusion XI to SP 2.1 | 123 topics, 264 chunks |
+| Official documentation | <https://docs.dataminesoftware.com/Fusion/Latest/>: installation and administration, data dictionary, release notes Fusion XI to SP 2.1 | 123 topics, 243 chunks |
 
 The public Fusion help is an installation and administration guide. It has no end-user guide, so everyday logging tasks are mostly not covered.
 
 ## Knowledge sources (Reconcilor)
 | Source | What | Size |
 |---|---|---|
-| Official documentation | <https://docs.dataminesoftware.com/Reconcilor/Latest/>: full user guide (getting started, tasks, screens, data analysis, stockpiles, reference data, configuration, system settings and health) and release notes | 363 topics, 794 chunks |
+| Official documentation | <https://docs.dataminesoftware.com/Reconcilor/Latest/>: full user guide (getting started, tasks, screens, data analysis, stockpiles, reference data, configuration, system settings and health) and release notes | 363 topics, 733 chunks |
+
+## Knowledge sources (SABLE)
+SABLE's [documentation portal](https://docs.dataminesoftware.com/SABLE) links to a full online help site, like CCLAS's.
+
+| Source | What | Size |
+|---|---|---|
+| Official documentation | <https://docs.dataminesoftware.com/SABLE/Latest/>: Store IT, Log QM, Lab QM (SatQC, ETL Mapper), Mobile QM, TrackSamp, Rock MR, Spatial QM, Audit QM, CoordGen, data management, installation | 61 topics, 386 chunks |
+| Release notes | [SABLE 7 Release Notes PDF](https://docs.dataminesoftware.com/SABLE/SABLE%207%20Release%20Notes.pdf) (7.4, October 2025) and the [7.4 release highlights](https://dataminesoftware.com/sable-7-4-public-release/) | 14 chunks |
+| Exploration FAQ | [dataminesoftware.com/solutions/exploration](https://dataminesoftware.com/solutions/exploration/): Datamine-wide, not SABLE-only | 10 questions |
+
+The portal also links to sable.co.za, a marketing website; it is not ingested.
 
 ## Token accounting
 Every model call is counted with Ollama's exact token counts (`src/rag/usage.py`): document embeddings at ingestion, query embeddings, the query planner, and the answer.
@@ -56,7 +67,7 @@ Every model call is counted with Ollama's exact token counts (`src/rag/usage.py`
 Measured on 2026-11-20 (12 benchmark questions):
 - **An answered question:** about **2,000 LLM input + 260 output tokens** (p90: 2,400 + 370).
 - **A refused question:** about 320 tokens.
-- **The whole corpus:** **1.13M embedding tokens**, embedded once.
+- **The whole corpus:** **1.13M embedding tokens** for the first four products, embedded once (SABLE, added later, took 64k more).
 
 Details: PROGRESS.md §15.
 

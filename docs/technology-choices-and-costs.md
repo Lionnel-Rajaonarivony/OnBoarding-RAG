@@ -14,7 +14,7 @@ What the prototype is built on and why, the options for running it in production
 
 - **Volume per question:** about 2,000 input and 260 output tokens per answered question at today's answer length.
   - At the 1,000–1,200-word length now set in the prompt, about 2,100 in and 1,550 out (estimated).
-  - Embedding the whole knowledge base is a one-off of 1.13 million tokens.
+  - Embedding the whole knowledge base is a one-off of about 1.2 million tokens.
 - **Hosted model cost:** at 100 questions a day, it ranges from about **$1 a month** for the cheapest small models to about **$240 a month** for the most capable ones with long answers.
 - **Infrastructure:**
   - a small cloud server and database cost about as much as a mid-range model;
@@ -34,9 +34,9 @@ What the prototype is built on and why, the options for running it in production
 | Answer model (LLM) | `llama3.1:8b` via Ollama, on the laptop | Free, runs offline, and nothing leaves the machine. Good enough to prove the approach. | **Slow:** about 5 tokens/s, because 14 of its 33 layers run on the CPU of a 4 GB GPU, so a long answer takes minutes. **Quality:** it sometimes forgets citations or a rule. **Capacity:** one question at a time. |
 | Query planner | Same LLM, JSON output | Rewrites follow-up questions and splits multi-part ones into search queries. | Adds about 8 s locally. Cheap on a hosted model. |
 | Embedding model | `nomic-embed-text` (768 dimensions) via Ollama | Free and local. Good retrieval quality on the evaluation set (97% of questions find the right source). | None at this scale. Queries run on the CPU in about 30 ms. |
-| Vector store and search | PostgreSQL 17 + pgvector (HNSW index) + full-text search | One database for vectors, text and metadata. Standard SQL, easy to back up and to host on any cloud. Hybrid search (meaning plus rare keywords) finds identifiers that vector search alone misses. | None at this scale (4,916 passages). pgvector handles millions of rows. |
+| Vector store and search | PostgreSQL 17 + pgvector (HNSW index) + full-text search | One database for vectors, text and metadata. Standard SQL, easy to back up and to host on any cloud. Hybrid search (meaning plus rare keywords) finds identifiers that vector search alone misses. | None at this scale (4,870 passages). pgvector handles millions of rows. |
 | Ingestion | Custom loaders: MadCap Flare help sites, PDFs, web pages, YouTube captions. Incremental (content hash). | Official Datamine sources only, re-run in seconds when nothing changed. | Needs a schedule (for example nightly) and monitoring in production. |
-| Product configuration | One TOML file per product | A new product means a config file, not code (CCLAS, Centric, Fusion and Reconcilor were added this way). | None. |
+| Product configuration | One TOML file per product | A new product means a config file, not code: Centric, Fusion, Reconcilor and SABLE were added this way after CCLAS. | None. |
 | API | FastAPI, streamed answers (Server-Sent Events) | Typed, self-documented (`/docs`), streams text as it is written. | Has no login: it accepts connections only from this computer by default. Production needs single sign-on. |
 | Web interface | Plain HTML, CSS and JavaScript using the Datamine graphic charter | No build step, no framework to maintain. | None for a pilot. |
 | Measurement | Evaluation set (43 questions), token log, per-stage timings | Every change is measured before it is kept. | The evaluation covers CCLAS only. Questions for the other products should be added before choosing a production model. |
@@ -209,7 +209,7 @@ Days of 30 days. "Q/day" means answered questions per day. The costs include the
 
 ### 5.4 Embeddings and ingestion
 - **Questions:** about 69 embedding tokens each, so about 0.2 million tokens a month at 100 questions a day. That's under $0.01 a month on any hosted embedding API, or free when `nomic-embed-text` runs on the server's CPU.
-- **Whole knowledge base:** 1.13 million tokens (CCLAS 944k, Reconcilor 130k, Fusion 47k, Centric 13k). That's $0.02–$0.14 to embed once on a hosted API. Later ingestions embed only changed pages.
+- **Whole knowledge base:** about 1.2 million tokens (CCLAS 944k, Reconcilor 130k, SABLE 64k, Fusion 47k, Centric 13k). That's $0.02–$0.14 to embed once on a hosted API. Later ingestions embed only changed pages.
 
 ### 5.5 Infrastructure (approximate; confirm in the cloud provider's calculator)
 The amounts below are rough list prices from Azure's pricing structure: an always-on server and database of the smallest suitable sizes. They were not re-checked for this document. AWS and Google Cloud are in the same range.
@@ -250,7 +250,7 @@ People's time isn't included: running the evaluation, monitoring, updating sourc
 ## 6. Recommendation and next steps
 
 1. **Data decision.** Confirm with IT and security whether questions may be sent to an external AI provider, and on which terms (region, retention, no training on the data). If not, option C (short term) or option B.
-2. **Extend the evaluation.** Add questions for Centric, Fusion, Reconcilor and comparisons to `eval/questions.json`.
+2. **Extend the evaluation.** Add questions for Centric, Fusion, Reconcilor, SABLE and comparisons to `eval/questions.json`.
 3. **Compare two or three models on it.** Pick candidates from different tiers or providers, for example one small and one mid-range. A full evaluation run costs well under $5 per model. Keep the cheapest model that matches the best one on:
    - finding the right source;
    - citation quality;
