@@ -3,7 +3,8 @@
 Config keys (one [[sources]] entry):
   url          the page
   title        document title shown in citations
-  selector     CSS selector of the content to keep (site menus, forms and footers are left out)
+  selector     CSS selector of the content to keep (site menus, forms and footers are left out);
+               omitted: the page's main content is detected
   source_type  "web" (default) or e.g. "release_notes"
   split        "faq": one Document per numbered question ("1. What ...?")
   drop_lines   exact lines to remove (button labels such as "Learn More")
@@ -23,12 +24,26 @@ _BLOCKS = ["p", "div", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6", "tr
            "article", "dt", "dd", "blockquote", "pre"]
 
 
-def page_lines(html: str, selector: str) -> list[str]:
+_MAIN = ["main", "[role=main]", "article"]          # tried in this order when there is no selector
+
+
+def _main_content(soup: BeautifulSoup) -> list:
+    """The page's main content, or its body without menus, header and footer."""
+    for sel in _MAIN:
+        parts = soup.select(sel)
+        if len(parts) == 1 and len(parts[0].get_text(" ", strip=True)) >= 200:
+            return parts
+    for tag in soup(["nav", "header", "footer", "aside"]):
+        tag.decompose()
+    return [soup.body] if soup.body else []
+
+
+def page_lines(html: str, selector: str | None = None) -> list[str]:
     soup = BeautifulSoup(html, "lxml")
     for tag in soup(["script", "style", "noscript", "svg", "form", "button", "img"]):
         tag.decompose()
-    parts = soup.select(selector)
-    if not parts:
+    parts = soup.select(selector) if selector else _main_content(soup)
+    if not parts and selector:
         raise ValueError(f"selector {selector!r} matched nothing: the page layout may have changed")
     lines = []
     for part in parts:
@@ -55,10 +70,10 @@ def faq_items(lines: list[str]) -> list[tuple[str, list[str]]]:
     return items
 
 
-def load_web_page(product: str, cfg: dict, cache_root: Path):
+def load_web_page(product: str, cfg: dict, cache_root: Path, refresh: bool = False):
     url = cfg["url"]
-    fetcher = Fetcher(cache_root / "web" / hashlib.sha1(url.encode()).hexdigest()[:8])
-    lines = page_lines(fetcher.get(url), cfg["selector"])
+    fetcher = Fetcher(cache_root / "web" / hashlib.sha1(url.encode()).hexdigest()[:8], refresh)
+    lines = page_lines(fetcher.get(url), cfg.get("selector"))
     drop = set(cfg.get("drop_lines", []))
     lines = [l for l in lines if l not in drop]
     if cfg.get("stop_at") in lines:

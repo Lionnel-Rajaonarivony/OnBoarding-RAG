@@ -12,7 +12,7 @@ ALL = "all"          # request value meaning "every product"
 
 
 @lru_cache(maxsize=1)
-def _configs_cached(mtimes: tuple) -> dict[str, dict]:
+def _configs_cached(files: tuple) -> dict[str, dict]:
     out = {}
     for f in sorted(PRODUCTS_DIR.glob("*.toml")):
         cfg = load_product(f.stem)
@@ -22,8 +22,10 @@ def _configs_cached(mtimes: tuple) -> dict[str, dict]:
 
 def configs() -> dict[str, dict]:
     """{"CCLAS": config, ...} for every products/*.toml (re-read when a file changes)."""
-    files = sorted(PRODUCTS_DIR.glob("*.toml"))
-    return _configs_cached(tuple((f.name, f.stat().st_mtime) for f in files))
+    files = [(f.name, f.stat()) for f in sorted(PRODUCTS_DIR.glob("*.toml"))]
+    # the time alone is not enough: two saves from the admin panel can fall in the same clock tick
+    # (each save makes a new file, so a new st_ino)
+    return _configs_cached(tuple((n, s.st_mtime_ns, s.st_size, s.st_ino) for n, s in files))
 
 
 def names() -> list[str]:

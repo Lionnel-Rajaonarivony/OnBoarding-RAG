@@ -461,3 +461,16 @@ Full-answer run (hybrid, before the floor), 34 questions:
   - `cited_numbers()` (cli.py) and the UI also read [1, 3] and [2-4].
 - **Check:** 6 of 6 answers cited, including the SABLE question.
 
+## 19. Admin panel (2026-12-18)
+- **What:** `/admin` creates, edits and deletes products and sources, uploads PDFs, indexes in the background with progress and Stop, and shows the indexed passages. Description: [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md#the-admin-panel).
+- **Choices:** the `products/*.toml` files stay the source of truth; one shared password (`ADMIN_PASSWORD`); one indexing job at a time, with embeddings on the CPU.
+- **Fixed on the way:**
+  - a page that failed to download was treated as removed from the site, and its passages were deleted. A source now loses documents only when it was read completely;
+  - two changes to a product saved in the same clock tick: the second was not seen until the next edit (the config cache compared modification times only);
+  - YouTube's "confirm you're not a bot" refusal now stops the downloads, like `IpBlocked`.
+- **Checked:**
+  - 23 unit tests (`tests/test_admin.py`);
+  - every action in headless Edge at 1440, 768 and 390 px, on a separate copy of the database: PDF, Flare site (stopped while running), web page, playlist, Update all;
+  - the command line, and one question answered by llama3.1.
+- **Limits:** PDF is the only file type (no Word, no scans); a product can't be renamed; a full playlist could not be indexed in the test, because YouTube limited the requests (as in section 8).
+- **Still open:** `flare_web.extract_text` leaves out the text of list items that contain other blocks: 1,847 items in 470 of 1,880 help pages. Fix it before updating every documentation site, as the fix will re-index those pages.

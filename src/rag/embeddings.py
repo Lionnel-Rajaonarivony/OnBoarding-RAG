@@ -21,8 +21,10 @@ def _embed(texts: list[str], stage: str, options: dict | None = None) -> np.ndar
     return arr / np.linalg.norm(arr, axis=1, keepdims=True)   # unit length: dot == cosine
 
 
-def embed_documents(texts: list[str]) -> np.ndarray:
-    return _embed([DOC_PREFIX + t for t in texts], "embed_documents")
+def embed_documents(texts: list[str], options: dict | None = None) -> np.ndarray:
+    """options: QUERY_EMBED_OPTIONS to run on the CPU (the admin panel's jobs, so that indexing
+    doesn't evict llama3.1 from the GPU while people ask questions)."""
+    return _embed([DOC_PREFIX + t for t in texts], "embed_documents", options)
 
 
 def embed_queries(texts: list[str]) -> np.ndarray:

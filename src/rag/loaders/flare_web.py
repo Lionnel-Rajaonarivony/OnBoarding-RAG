@@ -15,6 +15,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from ..models import Document, TocEntry
+from .report import Report
 
 USER_AGENT = "cclas-rag-prototype/0.1 (educational; polite crawler)"
 DELAY_SECONDS = 0.5
@@ -71,10 +72,12 @@ def parse_toc(main_js: str, fetch_chunk) -> list[TocEntry]:
 # ------------------------------------------------------------------ fetching
 
 class Fetcher:
-    """Polite HTTP client: throttled, one request per URL, cached on disk."""
+    """Polite HTTP client: throttled, one request per URL, cached on disk.
+    refresh: download again even if cached; the cached copy is only replaced on success."""
 
-    def __init__(self, cache_dir: Path):
+    def __init__(self, cache_dir: Path, refresh: bool = False):
         self.cache_dir = cache_dir
+        self.refresh = refresh
         self.client = httpx.Client(headers={"User-Agent": USER_AGENT},
                                    timeout=30, follow_redirects=True)
         self._last = 0.0
@@ -87,7 +90,7 @@ class Fetcher:
 
     def get(self, url: str, retries: int = 3) -> str:
         f = self._cache_file(url)
-        if f.exists():
+        if f.exists() and not self.refresh:
             return f.read_text(encoding="utf-8")
         for attempt in range(retries):
             wait = DELAY_SECONDS - (time.monotonic() - self._last)
@@ -148,10 +151,23 @@ def extract_text(html: str) -> tuple[str, str | None]:
 
 # -------------------------------------------------------------------- loader
 
-def load_flare(product: str, cfg: dict, cache_root: Path, limit: int | None = None):
+def discover_toc(base_url: str) -> str:
+    """Path of the site's table of contents, as declared in its Data/HelpSystem.xml."""
+    r = httpx.get(urljoin(base_url, "Data/HelpSystem.xml"), headers={"User-Agent": USER_AGENT},
+                  timeout=20, follow_redirects=True)
+    r.raise_for_status()
+    m = re.search(r'<WebHelpSystem\b[^>]*?\sToc="([^"]+)"', r.text)
+    if not m:
+        raise ValueError("no table of contents declared in Data/HelpSystem.xml")
+    return m.group(1)
+
+
+def load_flare(product: str, cfg: dict, cache_root: Path, limit: int | None = None,
+               refresh: bool = False, report: Report | None = None):
     """Yield one Document per topic in the site's TOC."""
+    report = report or Report()
     base = cfg["base_url"]
-    fetcher = Fetcher(cache_root / "flare" / hashlib.sha1(base.encode()).hexdigest()[:8])
+    fetcher = Fetcher(cache_root / "flare" / hashlib.sha1(base.encode()).hexdigest()[:8], refresh)
     toc_url = urljoin(base, cfg["toc"])
     prefix = toc_url.rsplit(".js", 1)[0]
     entries = parse_toc(fetcher.get(toc_url),
@@ -168,21 +184,22 @@ def load_flare(product: str, cfg: dict, cache_root: Path, limit: int | None = No
         unique = unique[:limit]
 
     for n, e in enumerate(unique, 1):
+        report.progress(n, len(unique))
         url = urljoin(base, e.path.lstrip("/"))
         try:
             html = fetcher.get(url)
         except httpx.HTTPError as exc:
-            print(f"[{n}/{len(unique)}] FAILED {url}: {exc}")
+            report.problem(f"Page not downloaded: {url} ({type(exc).__name__})")
             continue
         if SOFT_404_MARKER in html[:5000] and "mc-main-content" not in html:
-            print(f"[{n}/{len(unique)}] soft-404 {url}")
+            report.log(f"[{n}/{len(unique)}] soft-404 {url}")
             continue
         text, h1 = extract_text(html)
         if not text:
-            print(f"[{n}/{len(unique)}] empty {url}")
+            report.log(f"[{n}/{len(unique)}] empty {url}")
             continue
         if n % 50 == 0 or n == len(unique):
-            print(f"[{n}/{len(unique)}] {fetcher.network_requests} requests")
+            report.log(f"[{n}/{len(unique)}] {fetcher.network_requests} requests")
         yield Document(
             product=product, source_type="docs", source=url,
             doc_title=h1 or e.title, section_title=" > ".join(e.breadcrumb),

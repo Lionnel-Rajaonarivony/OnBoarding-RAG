@@ -1,0 +1,112 @@
+/* Admin panel (/admin): what style.css does not have yet. Tokens and shared components come from
+   style.css; section numbers refer to the Datamine graphic charter. */
+.i-table       { --icon: url("/assets/icons/table.svg"); }
+.i-shield-lock { --icon: url("/assets/icons/shield-lock.svg"); }
+.i-paperclip   { --icon: url("/assets/icons/paperclip.svg"); }
+
+body.admin { --content-width: 1320px; height: auto; min-height: 100%; }
+.admin-main { flex: 1; width: 100%; max-width: var(--content-width); margin: 0 auto; padding: 8px var(--pad-x) 24px; }
+.admin .page-header-inner { max-width: calc(var(--content-width) - 2 * var(--pad-x)); }   /* aligned with the cards */
+#page-alert:not(:empty) { margin-bottom: 16px; }
+.login-card { max-width: 420px; margin: 32px auto; }
+.products { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+/* card header with actions */
+.product-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.card-toolbar.product-head h2 { font-size: 1rem; }
+.product-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.record-count {
+  padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--radius-badge);
+  font-size: 0.75rem; font-weight: 600; background: var(--surface-alt);
+}
+
+/* ------------------------------------------------------------------ table (§8.6) */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.9rem; }   /* same columns in every card */
+.table th:nth-child(2) { width: 112px; }
+.table th:nth-child(3), .table th:nth-child(4) { width: 112px; }
+.table th:nth-child(5) { width: 270px; }
+.table th:nth-child(6) { width: 232px; }
+.table th {
+  padding: 11px 16px; text-align: left; white-space: nowrap; background: var(--surface-alt);
+  border-bottom: 1px solid var(--border); color: var(--muted);
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+}
+.table td { padding: 12px 16px; border-top: 1px solid var(--border-soft); vertical-align: top; }
+.table tbody tr:hover { background: var(--surface-alt); }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cell-title a { overflow-wrap: anywhere; }
+.cell-title strong { display: block; }
+.cell-status .caption { margin: 4px 0 0; overflow-wrap: anywhere; }
+.cell-status details { font-size: 0.8rem; margin-top: 4px; }
+.cell-status summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.cell-status ul { margin: 4px 0 0; padding-left: 1.2em; max-height: 9em; overflow: auto; overflow-wrap: anywhere; }
+.row-actions { display: flex; gap: 4px; justify-content: flex-end; align-items: center; white-space: nowrap; }
+.table .row-actions { margin: -4px 0; }
+.row-actions .btn { min-width: 76px; }
+.icon-btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
+.progress-bar { height: 6px; margin-top: 6px; background: var(--accent-tint); border-radius: 3px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; background: var(--accent); transition: width var(--duration); }
+
+/* ----------------------------------------------------------------- forms (§8.8) */
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.form-grid .form-control, .form-grid .form-select { width: 100%; min-height: 38px; }
+.form-alerts:empty { display: none; }
+.form-foot { display: flex; justify-content: flex-end; }
+.optional { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.import-file {                                  /* §8.16: the real field is hidden */
+  position: relative; display: flex; gap: 8px; align-items: center; min-height: 38px; padding: 7px 11px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted); font-weight: 600; font-size: 0.9rem;
+}
+.import-file:hover { background: var(--surface-alt); }
+.import-file:has(input:focus-visible) { outline: var(--focus); outline-offset: 2px; }
+.import-file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.import-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.more { border: 1px solid var(--accent-tint); border-radius: var(--radius); }
+.more summary { padding: 10px 12px; }
+.more .panel-body { padding: 12px; }
+
+/* --------------------------------------------------------- indexed documents popup */
+.dialog-wide { width: min(900px, 100vw - 32px); }
+.dialog-wide[open] { display: flex; flex-direction: column; height: min(760px, 100vh - 32px); }
+.dialog-head h2 { overflow-wrap: anywhere; }
+.dialog-x { margin-left: auto; }
+.docs-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+.docs-search { display: flex; gap: 8px; margin-bottom: 12px; }
+.docs-search .form-control { flex: 1; min-width: 0; }
+.doc { border-top: 1px solid var(--surface-alt); }
+.doc > summary { display: flex; gap: 12px; align-items: baseline; padding: 10px 4px; cursor: pointer; list-style: none; }
+.doc > summary::-webkit-details-marker { display: none; }
+.doc > summary:hover { background: var(--surface-alt); }
+.doc > summary > .icon { font-size: 12px; color: var(--muted); transition: transform var(--duration); align-self: center; }
+.doc[open] > summary > .icon { transform: rotate(90deg); }
+.doc-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.doc-name .caption { display: block; }
+.doc-body { padding: 0 4px 12px 24px; }
+.passage {
+  margin: 8px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 0.82rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.docs-foot {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  padding: 10px 20px; background: var(--surface-alt);
+}
+.pager { display: flex; gap: 10px; align-items: center; }
+.docs-foot .btn:disabled { opacity: .45; }
+
+/* -------------------------------------------------- small screens: a source becomes a block */
+@media (max-width: 1100px) {
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr { padding: 12px 20px; border-top: 1px solid var(--accent-tint); }
+  .table td { padding: 3px 0; border: 0; }
+  .table td.num { text-align: left; }
+  .table td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: 0.8rem; }
+  .table .row-actions { margin: 6px 0 0; justify-content: flex-start; }
+}
+@media (max-width: 576px) {
+  .product-actions { margin-left: 0; width: 100%; }
+  .dialog-form .dialog-foot { flex-direction: column-reverse; }
+}

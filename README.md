@@ -81,7 +81,7 @@ Name the products in the question ("What is the difference between CCLAS and Fus
 
 Each product is searched separately, and every passage is labelled with its product. A product with no relevant material is reported rather than guessed. A follow-up such as "How do they differ for QAQC?" keeps the products of the previous question. Details: [docs/implementation-rag.md](docs/implementation-rag.md#35-questions-about-several-products).
 
-Other Datamine products can be added with a config file (see [Adding a product](docs/sources-and-ingestion.md#adding-a-product)).
+Other Datamine products and documents are added in the **admin panel** at `/admin` (see [The admin panel](docs/sources-and-ingestion.md#the-admin-panel)) or with a config file (see [Adding a product](docs/sources-and-ingestion.md#adding-a-product)).
 
 ## Quick start
 Prerequisites: Python 3.11+ (developed on 3.15), Ollama with `llama3.1:8b` and `nomic-embed-text`, PostgreSQL 17 with the pgvector extension. Full setup is in [docs/operations.md](docs/operations.md).
@@ -92,7 +92,7 @@ python -m venv .venv
 # put PGADMIN_URL=postgresql://postgres:<pw>@localhost:5432/postgres in .env, then:
 .\.venv\Scripts\python.exe -I scripts\setup_db.py      # creates the cclas_rag database and user
 .\.venv\Scripts\python.exe -I scripts\ingest.py        # crawl + embed (first run ~1 h, later runs seconds)
-.\.venv\Scripts\python.exe -I scripts\serve.py         # web UI at http://127.0.0.1:8888, API docs at /docs
+.\.venv\Scripts\python.exe -I scripts\serve.py         # web UI at http://127.0.0.1:8888, admin panel at /admin, API docs at /docs
 .\.venv\Scripts\python.exe -I scripts\ask.py           # or: interactive Q&A in the terminal
 ```
 
@@ -140,7 +140,7 @@ Details and how to re-run: [docs/evaluation.md](docs/evaluation.md).
 | [docs/demo-it-team.md](docs/demo-it-team.md) | Speaker notes for demonstrating the assistant to the IT team (demo script, Q&A, what IT is asked for) |
 | [docs/glossary.md](docs/glossary.md) | Technical terms of RAG and this system (tokens, context window, embeddings, hybrid search, score gate...) |
 | [docs/architecture.md](docs/architecture.md) | Components, data model, design decisions and why |
-| [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md) | Loaders, chunking, incremental ingest, adding a product or source |
+| [docs/sources-and-ingestion.md](docs/sources-and-ingestion.md) | The admin panel, loaders, chunking, incremental ingest, adding a product or source |
 | [docs/retrieval-and-answering.md](docs/retrieval-and-answering.md) | Query planner, hybrid search, score gate, prompt, citations |
 | [docs/api.md](docs/api.md) | HTTP API (endpoints, streaming events) and the web interface |
 | [docs/api-contract.md](docs/api-contract.md) | API contract: request/response schemas, status codes, SSE event sequences, real example outputs |
@@ -154,5 +154,6 @@ This is an **educational prototype**. Known limitations:
 - **Bare identifiers.** A question that is only an identifier ("clsBOProduct") is refused, because its meaning score is low. Phrase it as a question ("What is the clsBOProduct class in the CCLAS API?").
 - **Comparisons are only as broad as the passages.** A multi-product answer sees about 3 passages per product. The prompt forbids ranking the products, but the 8B model occasionally still writes "more comprehensive".
 - **No reranker.** Occasionally the best page ranks 7th and is not given to the model.
+- **Uploads are PDF only**, with real text: no Word files, no scanned pages (no OCR).
 - **Text only.** Screenshots and images in the docs are not read, and tables are flattened.
 - **Video captions are auto-generated.** A glossary fixes recurring errors, but transcripts can still be wrong. Videos date from 2020 to 2024.

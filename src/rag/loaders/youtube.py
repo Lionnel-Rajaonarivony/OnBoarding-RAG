@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 
 from ..models import Document
+from .report import Report
 
 DELAY_SECONDS = 1.5
 SEGMENT_CHARS = 1200          # ~2 minutes of speech
@@ -80,10 +81,10 @@ def fetch_video(video_id: str, cache_dir: Path, state: dict, languages: list[str
     return data
 
 
-def playlist_ids(url: str, cache_dir: Path) -> list[str]:
-    """Unique video ids in playlist order (cached; delete the file to refresh)."""
+def playlist_ids(url: str, cache_dir: Path, refresh: bool = False) -> list[str]:
+    """Unique video ids in playlist order (cached unless refresh)."""
     f = cache_dir / "playlist.json"
-    if f.exists():
+    if f.exists() and not refresh:
         return json.loads(f.read_text(encoding="utf-8"))
     import yt_dlp
     with yt_dlp.YoutubeDL({"extract_flat": True, "quiet": True, "skip_download": True}) as y:
@@ -112,26 +113,32 @@ def segments(snippets: list[dict], target: int = SEGMENT_CHARS) -> list[list[dic
 
 # -------------------------------------------------------------------- loader
 
-def load_youtube(product: str, cfg: dict, cache_root: Path, glossary: dict | None = None):
+def load_youtube(product: str, cfg: dict, cache_root: Path, glossary: dict | None = None,
+                 refresh: bool = False, report: Report | None = None):
+    """refresh re-reads the playlist only: captions of a published video don't change, and
+    YouTube limits caption requests."""
+    report = report or Report()
     cache_dir = cache_root / "youtube" / re.sub(r"\W+", "_", cfg["url"].split("list=")[-1])[:40]
     rules = compile_glossary(glossary or {})
     languages = cfg.get("languages", ["en", "en-US", "en-GB"])
     state: dict = {}
-    ids = playlist_ids(cfg["url"], cache_dir)
+    ids = playlist_ids(cfg["url"], cache_dir, refresh)
     blocked = False
+    left_out = 0
     for n, vid in enumerate(ids, 1):
+        report.progress(n, len(ids))
         if blocked and not (cache_dir / f"{vid}.json").exists():
+            left_out += 1
             continue                                      # don't keep hitting a rate limit
         try:
             v = fetch_video(vid, cache_dir, state, languages)
         except Exception as exc:                         # no captions, removed video, blocked...
-            if "Blocked" in type(exc).__name__:
+            if "Blocked" in type(exc).__name__ or "not a bot" in str(exc):
                 blocked = True
-                print(f"[video {n}/{len(ids)}] YouTube is rate-limiting caption requests; "
-                      "stopping network fetches. Cached videos are still used. "
-                      "Re-run later to fetch the rest.")
+                left_out += 1
             else:
-                print(f"[video {n}/{len(ids)}] SKIPPED {vid}: {type(exc).__name__}")
+                report.problem(f"Video not read: https://www.youtube.com/watch?v={vid} "
+                               f"({type(exc).__name__})")
             continue
         title = clean(v["title"] or vid, rules)
         year = (v.get("upload_date") or "")[:4]          # statements in videos can be dated
@@ -149,3 +156,6 @@ def load_youtube(product: str, cfg: dict, cache_root: Path, glossary: dict | Non
                 extra={"video_id": vid, "start": start, "channel": v.get("channel"),
                        "upload_date": v.get("upload_date"), "caption_auto": v.get("caption_auto")},
             )
+    if blocked:
+        report.problem(f"YouTube is limiting requests: {left_out} of {len(ids)} videos were left "
+                       "out. Update this source again in a few hours")

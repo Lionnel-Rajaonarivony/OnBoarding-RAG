@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 PRODUCTS_DIR = ROOT / "products"
 CACHE_DIR = ROOT / "data" / "cache"
+UPLOADS_DIR = ROOT / "data" / "uploads"     # PDFs added in the admin panel
+MAX_UPLOAD_MB = 100
 
 EMBED_MODEL = "nomic-embed-text"
 LLM_MODEL = "llama3.1:8b"
@@ -76,4 +78,6 @@ def load_env() -> None:
 
 
 def load_product(name: str) -> dict:
-    return tomllib.loads((PRODUCTS_DIR / f"{name.lower()}.toml").read_text(encoding="utf-8"))
+    cfg = tomllib.loads((PRODUCTS_DIR / f"{name.lower()}.toml").read_text(encoding="utf-8"))
+    cfg.setdefault("sources", [])              # a product just created in the admin panel has none
+    return cfg

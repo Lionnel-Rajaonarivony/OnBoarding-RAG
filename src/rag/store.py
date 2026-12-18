@@ -26,6 +26,9 @@ CREATE TABLE IF NOT EXISTS documents (
     n_chunks     int  NOT NULL,
     updated_at   timestamptz NOT NULL DEFAULT now()
 );
+-- which [[sources]] entry of the product config it came from (sources.source_id)
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_id text;
+CREATE INDEX IF NOT EXISTS documents_source_idx ON documents(product, source_id);
 CREATE TABLE IF NOT EXISTS chunks (
     chunk_id      text PRIMARY KEY,
     doc_key       text NOT NULL REFERENCES documents(doc_key) ON DELETE CASCADE,
@@ -116,21 +119,26 @@ class PostgresStore:
         print(f"migrated {len(rows)} embeddings from bytea to vector({EMBED_DIM})")
 
     # ---------------------------------------------------------------- writes
-    def doc_hashes(self, product: str) -> dict[str, str]:
+    def doc_index(self, product: str) -> dict[str, tuple[str, str | None]]:
+        """{doc_key: (content_hash, source_id)} of a product."""
         rows = self.conn.execute(
-            "SELECT doc_key, content_hash FROM documents WHERE product=%s", (product,))
-        return dict(rows.fetchall())
+            "SELECT doc_key, content_hash, source_id FROM documents WHERE product=%s", (product,))
+        return {k: (h, s) for k, h, s in rows.fetchall()}
+
+    def set_source(self, doc_key: str, source_id: str) -> None:
+        self.conn.execute("UPDATE documents SET source_id=%s WHERE doc_key=%s", (source_id, doc_key))
 
     def replace_document(self, doc_key: str, product: str, source_type: str, source: str,
-                         content_hash: str, chunks: list[Chunk], vectors: np.ndarray) -> None:
+                         content_hash: str, chunks: list[Chunk], vectors: np.ndarray,
+                         source_id: str | None = None) -> None:
         """Atomically swap a document's chunks (so a crash never leaves it half-written)."""
         assert vectors.shape == (len(chunks), EMBED_DIM)
         with self.conn.transaction():
             self.conn.execute("DELETE FROM documents WHERE doc_key=%s", (doc_key,))
             self.conn.execute(
-                "INSERT INTO documents(doc_key,product,source_type,source,content_hash,n_chunks)"
-                " VALUES (%s,%s,%s,%s,%s,%s)",
-                (doc_key, product, source_type, source, content_hash, len(chunks)))
+                "INSERT INTO documents(doc_key,product,source_type,source,content_hash,n_chunks,"
+                "source_id) VALUES (%s,%s,%s,%s,%s,%s,%s)",
+                (doc_key, product, source_type, source, content_hash, len(chunks), source_id))
             with self.conn.cursor() as cur:
                 cur.executemany(
                     "INSERT INTO chunks(chunk_id,doc_key,product,source_type,source,doc_title,"

@@ -27,11 +27,11 @@ _BULLET = re.compile(r"^[l•▪●]\s+")                    # Wingdings bullet 
 _TRAILING_PAGE = re.compile(r"\s+\d{1,3}$")             # "CENTRIC: OVERVIEW 2" -> header + page no.
 
 
-def _download(url: str, cache_root: Path) -> Path:
-    """Fetch a remote PDF once; later runs read the cached copy (no network)."""
+def _download(url: str, cache_root: Path, refresh: bool = False) -> Path:
+    """Fetch a remote PDF once; later runs read the cached copy (no network) unless refresh."""
     name = re.sub(r"[^\w.\-]+", "_", url.rsplit("/", 1)[-1])[:60]
     f = cache_root / "pdf" / f"{hashlib.sha1(url.encode()).hexdigest()[:12]}_{name}"
-    if not f.exists():
+    if refresh or not f.exists():
         r = httpx.get(url, headers={"User-Agent": USER_AGENT}, timeout=60, follow_redirects=True)
         r.raise_for_status()
         if not r.content.startswith(b"%PDF"):
@@ -84,9 +84,11 @@ def _mark_headings(lines: list[str], headings: dict[str, str]) -> list[str]:
     return out
 
 
-def load_pdf(product: str, cfg: dict, root: Path, cache_root: Path | None = None):
+def load_pdf(product: str, cfg: dict, root: Path, cache_root: Path | None = None,
+             refresh: bool = False):
     if "url" in cfg:
-        path, source = _download(cfg["url"], cache_root or root / "data" / "cache"), cfg["url"]
+        path = _download(cfg["url"], cache_root or root / "data" / "cache", refresh)
+        source = cfg["url"]
     else:
         path, source = root / cfg["path"], cfg["path"]
     skip = set(cfg.get("skip_pages", []))

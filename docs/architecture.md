@@ -18,10 +18,15 @@ src/rag/
     pdf.py                 PDF -> one Document per page (PyMuPDF)
     flare_web.py           MadCap Flare docs site: TOC parser, polite cached crawler, HTML -> text
     youtube.py             YouTube playlist: captions -> cleaned, time-stamped Documents
+    web_page.py            one web page -> one Document, or one per FAQ question
+    report.py              what a loader tells its caller: progress and what was left out
   chunking.py              heading-aware chunks, doc keys, content hashes
   embeddings.py            nomic-embed-text via Ollama (task prefixes, normalised vectors)
   store.py                 PostgresStore: schema, upsert, vector search, keyword search
   ingest.py                sources -> chunks -> embeddings -> store, incremental
+  sources.py               products and sources: create, edit, delete in products/*.toml and data/uploads/
+  jobs.py                  background indexing for the admin panel, one source at a time
+  admin.py                 /api/admin: password sessions and the admin panel's routes
   query_planner.py         LLM call: standalone question + focused search queries
   retriever.py             hybrid search, fusion, multi-query merge, score gate
   prompt.py                grounding system prompt, context blocks, citation labels
@@ -31,18 +36,19 @@ src/rag/
   api.py                   FastAPI: JSON + streaming (SSE) endpoints, serves web/ and /assets
   conversations.py         saved conversations: users, conversations, messages (own connection)
   identity.py              who the user is: browser cookie today, the hosting platform later
-web/                       HTML/CSS/JS chat interface, styled with the Datamine graphic charter
+web/                       HTML/CSS/JS chat interface and admin panel (admin.*), styled with the Datamine graphic charter
 charte-graphique/          Datamine graphic charter; its assets/ (logo, icons) are served at /assets
 scripts/                   entry points (see operations.md)
+tests/                     unit tests (no database, network or model)
 eval/questions.json        evaluation set; results in eval/results/
 ```
 
 ## Data flow
-**Ingestion** (`scripts/ingest.py`):
+**Ingestion** (`scripts/ingest.py`, or the admin panel through `jobs.py`):
 1. `iter_documents` reads each `[[sources]]` entry of the product config and calls the matching loader. Every loader yields `Document`s, one per brochure page, docs topic or video segment.
 2. For each document, `doc_key` (stable identity) and `doc_hash` (SHA-256 of the content and chunker version) are computed. If the stored hash is the same, the document is skipped.
 3. Otherwise the document is chunked, the chunks are embedded, and `replace_document` swaps the old chunks for the new ones in a single transaction.
-4. After a full run, documents that no longer exist in any source are deleted, and keyword statistics are refreshed.
+4. When a source was read completely, its documents that no longer exist are deleted, and keyword statistics are refreshed.
 
 **Question answering** (`pipeline.run`):
 1. **Plan.** An LLM call turns the message and the last two turns into a standalone question plus 1–3 search queries.
@@ -53,9 +59,10 @@ eval/questions.json        evaluation set; results in eval/results/
 ## Data model (PostgreSQL)
 | Table | Purpose | Key columns |
 |---|---|---|
-| `documents` | one row per source document; drives change detection | `doc_key` PK, `product`, `source_type`, `source`, `content_hash`, `n_chunks`, `updated_at` |
+| `documents` | one row per source document; drives change detection | `doc_key` PK, `product`, `source_type`, `source`, `source_id` (which `[[sources]]` entry it comes from), `content_hash`, `n_chunks`, `updated_at` |
 | `chunks` | retrievable passages | `chunk_id` PK, `doc_key` FK (cascade delete), `product`, `source_type` (`brochure`/`docs`/`video`), `source` (URL or path), `doc_title`, `section_title`, `page`, `text`, `embedding vector(768)`, `tsv` (generated `to_tsvector('english', text)`) |
 | `lexeme_stats` | document frequency per word, for keyword IDF | `word`, `ndoc` |
+| `ingest_jobs` | indexing started from the admin panel, with its outcome | `id` PK, `product`, `source_id`, `title`, `refresh`, `status` (`queued`/`running`/`done`/`warning`/`failed`/`cancelled`/`interrupted`), `message`, `problems` jsonb, `stats` jsonb, `created_at`, `started_at`, `finished_at` |
 | `users` | one row per user identity (today a browser; later the platform's user) | `id` uuid PK, `identity` unique (`browser:<sha256 of the cookie>`), `created_at`, `last_seen_at` |
 | `conversations` | a user's saved conversations | `id` uuid PK, `user_id` FK → `users` (cascade delete), `title`, `title_source` (`auto`/`user`), `product`, `created_at`, `updated_at` |
 | `messages` | questions and answers, in order | `id` PK, `conversation_id` FK → `conversations` (cascade delete), `seq` (unique per conversation), `role` (`user`/`assistant`), `content`, `status` (`pending`/`complete`/`stopped`/`error`/`interrupted`), `metadata` jsonb (product; for answers the retrieval and answer details the UI needs to show them again), `created_at`, `updated_at` |
@@ -63,7 +70,8 @@ eval/questions.json        evaluation set; results in eval/results/
 Indexes:
 - HNSW on `embedding` (`vector_cosine_ops`);
 - GIN on `tsv`;
-- B-tree on `product` and `doc_key`;
+- B-tree on `product` and `doc_key`, and on `documents(product, source_id)`;
+- B-tree on `ingest_jobs(product, source_id, id DESC)` for the latest job of each source;
 - B-tree on `conversations(user_id, updated_at DESC)` for the history list.
 
 The conversation tables are created by `scripts/setup_db.py` and, if missing, when the API starts (`ConversationStore.init_schema`). They are independent of ingestion: re-ingesting never touches them.
@@ -86,6 +94,9 @@ Identifiers:
 | **Query planner** | Long, multi-part and follow-up questions embed poorly. Focused queries fix roadmap and "tell me more" questions. | A single raw query: refused beginner roadmap questions. |
 | **Score gate on the user's own question** | A cheap refusal path that cannot be fooled by planner queries that drift toward the corpus. | Gate on the best of all queries: let off-topic questions through. |
 | **One config file per product** | New products need no code changes. | Hard-coded sources. |
+| **The admin panel edits the config files** | One source of truth for the panel, the command line and hand edits; changes are visible in git. | Products in database tables: two places to keep in step, and the existing files to migrate. |
+| **Indexing in a thread of the server, one job at a time** | Nothing more to install or run; the GPU and the websites are not overloaded. | Celery or RQ: a broker and a worker to operate, for one user. |
+| **One shared admin password** | Enough for a prototype on localhost, with no accounts to manage. | Accounts and roles: the hosting platform will provide them. |
 | **TOML config** | Standard library (`tomllib`). | YAML: PyYAML has no wheel for Python 3.15. |
 | **Conversations saved on the server, context read from them** | A reopened conversation continues with the right context, from any tab; the client can't send a tampered or oversized history. | Browser storage: lost with the browser and not shareable with the future platform. |
 | **Question and answer placeholder saved together, answer filled in at the end** | Messages stay ordered even with two tabs; a refresh during an answer still shows the question; a stop keeps the partial answer. | Saving both at the end: a crash would lose the question. |
@@ -93,6 +104,6 @@ Identifiers:
 | **Title from the first question, not from the LLM** | Instant and free; the LLM takes about a minute per call on the development GPU and serves one request at a time. | An LLM-written title: better wording, but it would delay the next answer. |
 
 ## Extending
-- **New product:** see [sources-and-ingestion.md#adding-a-product](sources-and-ingestion.md#adding-a-product).
+- **New product or document:** the admin panel, or [sources-and-ingestion.md#adding-a-product](sources-and-ingestion.md#adding-a-product).
 - **New source type:** write a loader that yields `Document`s and add a branch in `ingest.iter_documents`.
 - **Different models:** `EMBED_MODEL`/`EMBED_DIM` and `LLM_MODEL` in `config.py`. Changing the embedding model requires re-embedding: bump `CHUNKER_VERSION` and recreate the `embedding` column if the dimension changes. `generator.py` and `query_planner.py` are the only LLM call sites, so a hosted model needs changes only there.

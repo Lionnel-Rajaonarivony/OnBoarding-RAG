@@ -9,7 +9,7 @@ For an overview of the API and the web interface, see [api.md](api.md).
 | Base URL | `http://127.0.0.1:8888` (default of `scripts/serve.py`; change with `--host` / `--port`) |
 | API version | `0.1` (shown in `/openapi.json`) |
 | Format | JSON, UTF-8. Streaming route: Server-Sent Events (`text/event-stream`) |
-| Authentication | **None.** The server listens on localhost by default; don't expose it beyond a trusted network. Saved conversations belong to a browser identity cookie (see [§12](#12-saved-conversations)) |
+| Authentication | **None**, except `/api/admin` (password, see [§13](#13-administration)). The server listens on localhost by default; don't expose it beyond a trusted network. Saved conversations belong to a browser identity cookie (see [§12](#12-saved-conversations)) |
 | Rate limiting | None. LLM work is serialised: one answer at a time (see [Concurrency](#concurrency)) |
 | Machine-readable schema | `GET /openapi.json`; interactive docs at `GET /docs` |
 
@@ -26,6 +26,7 @@ For an overview of the API and the web interface, see [api.md](api.md).
 10. [Concurrency, cancellation and timing](#10-concurrency-cancellation-and-timing)
 11. [Client rules](#11-client-rules)
 12. [Saved conversations](#12-saved-conversations)
+13. [Administration](#13-administration)
 
 ---
 
@@ -44,9 +45,10 @@ For an overview of the API and the web interface, see [api.md](api.md).
 | GET | `/api/conversations/{id}` | one conversation with all its messages | no | < 0.1 s |
 | PATCH | `/api/conversations/{id}` | rename it | no | < 0.1 s |
 | DELETE | `/api/conversations/{id}` | delete it and its messages | no | < 0.1 s |
+| various | `/api/admin/…` | products, sources and indexing, with a password (see [§13](#13-administration)) | no | < 1 s; indexing runs in the background |
 
 Also served, outside the contract:
-- `/` is the web interface (`web/`);
+- `/` is the web interface (`web/`), and `/admin` the admin panel;
 - `/assets/...` holds the graphic charter's logo and icons;
 - `/docs` and `/redoc` are the API documentation, and `/openapi.json` its schema.
 
@@ -643,3 +645,52 @@ Every conversation route filters on the user: another user's conversation is ans
 Without `conversation_id`, nothing is saved and the responses are unchanged.
 
 Errors before the stream starts are HTTP errors: 404 (not this user's conversation), 422 (with `history`), 503 (database).
+
+---
+
+## 13. Administration
+
+The routes of the admin panel (`src/rag/admin.py`), all under `/api/admin`. Errors follow [§9](#9-errors): `detail` is a sentence made to be shown to the administrator.
+
+### 13.1 Signing in
+| Route | Body | Success | Errors |
+|---|---|---|---|
+| `GET /session` | | 200, `{"configured": true, "signed_in": false}` | |
+| `POST /login` | `{"password": "…"}` | 204, sets the `HttpOnly; SameSite=Strict` session cookie (path `/api/admin`, 8 hours) | 401 wrong password, 429 five wrong passwords within a minute, 503 no `ADMIN_PASSWORD` on the server |
+| `POST /logout` | | 204 | |
+
+Every other route answers **401** without a valid session and **503** when no password is configured. Sessions are kept in memory: restarting the server ends them.
+
+### 13.2 Types
+`Source`, in `GET /products`:
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | string | 12 hexadecimal characters, made from the type and the location |
+| `type` | string | `pdf`, `flare`, `web_page` or `youtube_playlist` |
+| `title`, `location`, `url` | string | `location` is the path or address in the config; `url` opens it |
+| `is_file` | bool | a local PDF: its file can be replaced |
+| `source_type` | string \| null | document kind shown in citations; null for `flare` and `youtube_playlist` |
+| `skip_pages`, `columns`, `selector` | string, bool, string | settings of a PDF (first two) or of a web page |
+| `documents`, `passages`, `updated_at` | int, int, ISO 8601 \| null | what is indexed |
+| `job` | `Job` \| null | the latest indexing |
+
+`Job`: `id`, `status` (`queued`, `running`, `done`, `warning`, `failed`, `cancelled`, `interrupted`), `message` (one sentence), `problems` (what was left out), `progress` (`{"done": 3, "total": 61}` while running, when known), `stopping`, `finished_at`.
+
+### 13.3 Routes
+| Route | Request | Success |
+|---|---|---|
+| `GET /products` | | 200, `[{"name", "aliases", "sources": Source[]}]` |
+| `POST /products` | `{"name": "Studio RM", "aliases": []}` | 201 |
+| `PATCH /products/{product}` | `{"aliases": ["RM"]}` | 204 |
+| `DELETE /products/{product}` | | 200, `{"removed": 12}` documents |
+| `POST /products/{product}/sources` | `{"type", "title", "url"}`, and for a web page `source_type`, `selector` | 201, `{"id", "job"}`: indexing is queued |
+| `POST /products/{product}/files?title=…&filename=…` | body: the PDF itself; optional `source_type`, `skip_pages` (`1, 3-5`), `columns` in the query | 201, `{"id", "job"}` |
+| `PUT /products/{product}/sources/{id}/file` | body: the new PDF; optional `title` and settings in the query | 200, `{"id", "job"}` |
+| `PATCH /products/{product}/sources/{id}` | `title` and settings, all optional | 200, `{"id", "job"}`; `job` is null when nothing has to be indexed again |
+| `DELETE /products/{product}/sources/{id}` | | 200, `{"removed": 12}` documents |
+| `POST /products/{product}/sources/{id}/ingest` | | 202, `{"job"}`: read again, downloading web sources again |
+| `POST /jobs/{id}/cancel` | | 202; 409 if it has finished |
+| `GET /products/{product}/sources/{id}/documents?q=…&page=1` | | 200, `{"total", "page", "page_size", "documents": [{"key", "title", "section", "page", "passages", "updated_at", "url"}]}` |
+| `GET /passages?key=…` | a document's `key` | 200, the text of each passage |
+
+Common errors: **404** unknown product or source; **409** it already exists, is being indexed, or its file is in use; **413** file over 100 MB; **422** unusable file, address or setting.

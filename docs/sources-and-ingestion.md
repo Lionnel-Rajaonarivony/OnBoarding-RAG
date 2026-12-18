@@ -1,5 +1,26 @@
 # Sources and ingestion
 
+## The admin panel
+`/admin` manages the products and everything the assistant reads, without editing files or running scripts. Turn it on with `ADMIN_PASSWORD` (see [operations.md](operations.md#turning-on-the-admin-panel)).
+
+| Action | What it does |
+|---|---|
+| **New product** | creates `products/<name>.toml`. The name can't be changed later, as it is part of every indexed document's key; the other names can |
+| **Add source** | adds a PDF file, a documentation site (MadCap Flare), a web page or a YouTube playlist, then indexes it |
+| **Update** / **Update all** | reads the source again, downloading it again if it is on the web, and indexes only what changed |
+| **View** (eye) | lists the indexed documents and their passages, as the assistant reads them, with a search |
+| **Edit** (pencil) | changes the title and settings, or replaces a PDF. The replaced file keeps its address, so old citations still open |
+| **Delete** (bin) | removes the source or product from the config and from the index. Uploaded files are deleted; PDFs that are part of the repository stay on disk |
+
+How it works:
+- **The TOML files stay the single source of truth** (`src/rag/sources.py`). The panel edits them with `tomlkit`, which keeps comments and options it doesn't show. Files can still be edited by hand, and the command line still works.
+- **Uploads** go to `data/uploads/<product>/`, up to 100 MB. A file that isn't a PDF, has a password or has no text (a scan) is refused when it is added.
+- **Indexing runs in the background**, one source at a time (`src/rag/jobs.py`). Progress is shown, it can be stopped, and what is already indexed is kept. Document embeddings run on the CPU here, so questions keep the GPU: about 4 passages per second on the development laptop.
+- **Documentation sites** need only the address of the home page: the table of contents is found through `Data/HelpSystem.xml`.
+- **Web pages** are reduced to their main content. If menus or footers remain, set "Part of the page to read" to a CSS selector.
+- **Addresses** of the server itself (`localhost`, link-local) are refused.
+- **YouTube** limits how many captions it serves. The source is then "Incomplete": update it again a few hours later.
+
 ## Product configuration
 Each product is one TOML file in `products/`. The CCLAS file, abridged:
 ```toml
@@ -58,7 +79,7 @@ The docs are a MadCap Flare WebHelp site. Rather than following links:
 
 Crawler etiquette and robustness:
 - descriptive User-Agent (`cclas-rag-prototype/0.1 (educational; polite crawler)`), a 0.5 s delay between requests, and retries with back-off;
-- an on-disk cache in `data/cache/flare/<hash>/`, so re-runs make **zero** requests (delete the folder to refresh);
+- an on-disk cache in `data/cache/flare/<hash>/`, so re-runs make **zero** requests (Update in the admin panel, or `--refresh`, downloads again);
 - cache filenames are hashed and short, because of the Windows 260-character path limit;
 - **soft-404 detection:** unknown URLs return HTTP 200 with a "404" page, so content is checked, not only the status code;
 - duplicate TOC paths are fetched once.
@@ -67,7 +88,7 @@ Crawler etiquette and robustness:
 `loaders/youtube.py`:
 - **Playlist:** `yt-dlp` (flat extraction, no media download), cached in `playlist.json`.
 - **Per video:** metadata from `yt-dlp` and captions from `youtube-transcript-api` (English; auto-generated captions are accepted). Each video is cached as `data/cache/youtube/<playlist>/<video_id>.json`.
-- **Rate limiting:** a 1.5 s delay between requests. At the first `IpBlocked`/`RequestBlocked` the loader stops making network calls for the rest of the run but still uses every cached video. Re-run later to fetch the rest.
+- **Rate limiting:** a 1.5 s delay between requests. At the first `IpBlocked`/`RequestBlocked`, or "confirm you're not a bot" page, the loader stops making network calls for the rest of the run but still uses every cached video. Re-run later to fetch the rest.
 - **Cleaning:** filler words (`[music]`, `uh`, `um`, …) are removed, then the product `[glossary]` is applied. Variants are matched case-insensitively as whole words, longest first, with flexible spaces or hyphens.
   - To find new caption errors, scan the cache for odd spellings of product terms and people's names, then add them to the glossary.
   - Re-ingesting re-embeds only the segments whose text changed.
@@ -92,7 +113,9 @@ Helper: `scripts/fetch_videos.py [product] [--show N]` fetches and caches captio
 |---|---|
 | Document unchanged (same `doc_hash`) | skipped; nothing is embedded |
 | Document new or changed | chunked, embedded, and replaced in one transaction (old chunks deleted, new ones inserted) |
-| Document gone from the source | deleted after a **full** run (not with `--limit`) |
+| Document gone from the source | deleted, if the source was read **completely** (not with `--limit`) |
+| A page or video could not be read | reported as a problem; nothing is deleted from that source |
+| Source deleted from the config | its documents are deleted at the next full run without problems |
 | Anything changed | `lexeme_stats` refreshed for keyword search |
 | `CHUNKER_VERSION` bumped | every hash changes, so everything is re-chunked and re-embedded |
 
@@ -104,6 +127,7 @@ Typical timings on the development laptop:
 - 201 changed video segments: about 2 minutes.
 
 ## Adding a product
+The admin panel does this without files (above). By hand, or for options the panel doesn't show (`use_toc`, `split`, `drop_lines`, `[glossary]`):
 1. Create `products/<name>.toml` with `product = "<Name>"` and its `[[sources]]`. Supported types: `pdf`, `flare`, `youtube_playlist`, `web_page`. Add a `[glossary]` if it has videos.
 2. Ingest it: `python -I scripts/ingest.py <name>`.
 3. Ask: `python -I scripts/ask.py --product <Name>`. Retrieval filters chunks by `product`, so products never mix.

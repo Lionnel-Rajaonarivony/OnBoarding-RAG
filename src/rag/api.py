@@ -23,7 +23,9 @@ Saved conversations (the requester's own only; someone else's is reported as not
   then saved in that conversation, and the follow-up context comes from its saved messages.
 The requester is identified by a browser cookie (src/rag/identity.py).
 
-The UI (web/) is served at /, and the Datamine graphic charter's assets (logo, icons)
+  /api/admin/...  manage products, sources and indexing (password, see src/rag/admin.py)
+
+The UI (web/) is served at /, its admin panel at /admin, and the Datamine graphic charter's assets (logo, icons)
 at /assets. Run with: python -I scripts/serve.py
 """
 import asyncio
@@ -42,13 +44,14 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
-from . import embeddings, generator, pipeline
+from . import admin, embeddings, generator, pipeline
 from . import products as prod
 from .cli import cited_numbers
 from .config import (EMBED_MODEL, HISTORY_ANSWER_CHARS, HISTORY_TURNS, LLM_MODEL, MIN_SCORE, ROOT,
                      TOP_K, load_env)
 from .conversations import TITLE_MAX, ConversationStore
 from .identity import BrowserIdentityMiddleware, identity_of
+from .jobs import runner
 from .prompt import is_refusal, source_label
 from .store import PostgresStore, SearchHit
 
@@ -279,6 +282,10 @@ async def lifespan(_app: FastAPI):
         conversations()                       # create the tables; mark unfinished answers
     except Exception as e:                     # database down: retried on first use
         log.warning("conversation history not ready (%s); retrying on first use", e)
+    try:
+        runner.ensure_ready()                 # indexing tables and worker (admin panel)
+    except Exception as e:
+        log.warning("admin panel not ready (%s); retrying on first use", e)
     yield
 
 
@@ -287,6 +294,8 @@ app = FastAPI(title="Datamine product assistant API",
                           "brochures and videos. Answers cite numbered passages.",
               version="0.1", lifespan=lifespan)
 app.add_middleware(BrowserIdentityMiddleware)
+app.include_router(admin.access)
+app.include_router(admin.router)
 
 
 @app.get("/api/health")
@@ -485,4 +494,8 @@ if ASSETS_DIR.is_dir():                       # before "/", which would otherwis
 else:
     log.warning("graphic charter assets not found at %s: the UI will have no logo or icons", ASSETS_DIR)
 if WEB_DIR.is_dir():
+    @app.get("/admin", include_in_schema=False)
+    def admin_page():
+        return FileResponse(WEB_DIR / "admin.html")
+
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

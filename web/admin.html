@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge base · Learning assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <a class="skip-link" href="#content">Skip to the content</a>
+
+  <nav class="app-nav" aria-label="Main">
+    <div class="app-nav-inner">
+      <a href="/"><img class="app-logo" src="/assets/images/datamine-logo.png" alt="Datamine: back to the assistant"></a>
+      <span class="nav-links">
+        <a class="nav-link" href="/">Open assistant</a>
+        <button id="sign-out" class="nav-link" type="button" hidden>Sign out</button>
+      </span>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="page-title">
+        <span class="title-icon" aria-hidden="true"><span class="icon i-table"></span></span>
+        <div>
+          <h1>Knowledge base</h1>
+          <p class="page-description">The documents the assistant reads to answer, product by product.</p>
+        </div>
+      </div>
+      <div class="page-actions">
+        <button id="new-product" class="btn btn-new" type="button" hidden>
+          <span class="icon i-plus-lg" aria-hidden="true"></span>New product
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="admin-main">
+    <div id="page-alert" role="status"></div>
+
+    <section id="login" class="content-card login-card" hidden>
+      <div class="card-toolbar"><h2><span class="icon i-shield-lock" aria-hidden="true"></span>Sign in</h2></div>
+      <form id="login-form" class="card-body form-grid">
+        <div class="form-alerts" role="alert"></div>
+        <input type="text" name="username" value="admin" autocomplete="username" hidden>
+        <div>
+          <label class="form-label" for="password">Admin password</label>
+          <input id="password" name="password" class="form-control" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-foot"><button class="btn btn-primary" type="submit">Sign in</button></div>
+      </form>
+    </section>
+
+    <div id="products" class="products"></div>
+  </main>
+
+  <footer class="app-footer">Datamine Learning Assistant © 2026 · educational prototype</footer>
+
+  <!-- product: create, or change its other names -->
+  <dialog id="product-dialog" class="dialog" aria-labelledby="product-dialog-title">
+    <form class="dialog-form">
+      <div class="dialog-head"><span class="icon i-pencil-square" aria-hidden="true"></span><h2 id="product-dialog-title"></h2></div>
+      <div class="dialog-body form-grid">
+        <div class="form-alerts" role="alert"></div>
+        <div>
+          <label class="form-label" for="p-name">Product name *</label>
+          <input id="p-name" name="name" class="form-control" maxlength="40" required>
+        </div>
+        <div>
+          <label class="form-label" for="p-aliases">Other names <span class="optional">Optional</span></label>
+          <input id="p-aliases" name="aliases" class="form-control" aria-describedby="p-aliases-help">
+          <p id="p-aliases-help" class="form-help">Separated by commas. A question that contains the product name or one of these names is answered from this product, so avoid everyday words.</p>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-light" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- source: add or edit -->
+  <dialog id="source-dialog" class="dialog" aria-labelledby="source-dialog-title">
+    <form class="dialog-form">
+      <div class="dialog-head"><span class="icon i-journal-plus" aria-hidden="true"></span><h2 id="source-dialog-title"></h2></div>
+      <div class="dialog-body form-grid">
+        <div class="form-alerts" role="alert"></div>
+        <div data-only="add">
+          <label class="form-label" for="s-type">Type *</label>
+          <select id="s-type" name="type" class="form-select" aria-describedby="s-type-help">
+            <option value="pdf">PDF file</option>
+            <option value="flare">Documentation site</option>
+            <option value="web_page">Web page</option>
+            <option value="youtube_playlist">YouTube playlist</option>
+          </select>
+          <p id="s-type-help" class="form-help"></p>
+        </div>
+        <div data-only="file">
+          <span class="form-label" id="s-file-label"></span>
+          <label class="import-file">
+            <span class="icon i-paperclip" aria-hidden="true"></span><span class="import-name"></span>
+            <input id="s-file" name="file" type="file" accept="application/pdf,.pdf" aria-labelledby="s-file-label">
+          </label>
+          <p class="form-help">Up to 100 MB. A scanned PDF must be made searchable first.</p>
+        </div>
+        <div data-only="url">
+          <label class="form-label" for="s-url">Address *</label>
+          <input id="s-url" name="url" class="form-control" type="url" placeholder="https://" maxlength="2000">
+        </div>
+        <div>
+          <label class="form-label" for="s-title">Title *</label>
+          <input id="s-title" name="title" class="form-control" maxlength="120" required aria-describedby="s-title-help">
+          <p id="s-title-help" class="form-help"></p>
+        </div>
+        <div data-only="kind">
+          <label class="form-label" for="s-kind">Document kind</label>
+          <select id="s-kind" name="source_type" class="form-select"></select>
+        </div>
+        <details class="panel more" data-only="more">
+          <summary>More settings<span class="icon i-chevron-down panel-chevron" aria-hidden="true"></span></summary>
+          <div class="panel-body form-grid">
+            <div data-only="pdf-more">
+              <label class="form-label" for="s-skip">Pages to leave out <span class="optional">Optional</span></label>
+              <input id="s-skip" name="skip_pages" class="form-control" placeholder="1, 3-5" maxlength="500" aria-describedby="s-skip-help">
+              <p id="s-skip-help" class="form-help">Cover, contents or contact pages, for example.</p>
+            </div>
+            <label class="check" data-only="pdf-more"><input type="checkbox" name="columns"> The pages have several columns</label>
+            <div data-only="web-more">
+              <label class="form-label" for="s-selector">Part of the page to read <span class="optional">Optional</span></label>
+              <input id="s-selector" name="selector" class="form-control" placeholder=".article-content" maxlength="300" aria-describedby="s-selector-help">
+              <p id="s-selector-help" class="form-help">A CSS selector. Leave empty to read the main content, without menus and footer.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-light" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- what is indexed from one source -->
+  <dialog id="docs-dialog" class="dialog dialog-wide" aria-labelledby="docs-title">
+    <div class="dialog-head">
+      <span class="icon i-eye" aria-hidden="true"></span><h2 id="docs-title"></h2>
+      <button type="button" class="icon-btn dialog-x" data-close title="Close"><span class="icon i-x-lg" aria-hidden="true"></span><span class="sr-only">Close</span></button>
+    </div>
+    <div class="docs-body">
+      <form id="docs-search" class="docs-search" role="search">
+        <input name="q" class="form-control" type="search" maxlength="200" aria-label="Search in this source" placeholder="Words in the title or the text">
+        <button class="btn btn-light" type="submit">Search</button>
+      </form>
+      <div id="docs-list" aria-live="polite"></div>
+    </div>
+    <div class="docs-foot">
+      <span id="docs-count" class="caption"></span>
+      <span class="pager">
+        <button id="docs-prev" type="button" class="btn btn-light btn-sm">Previous</button>
+        <span id="docs-page" class="caption"></span>
+        <button id="docs-next" type="button" class="btn btn-light btn-sm">Next</button>
+      </span>
+    </div>
+  </dialog>
+
+  <dialog id="confirm" class="dialog dialog-confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <div class="dialog-head"><span class="icon i-trash3" aria-hidden="true"></span><h2 id="confirm-title"></h2></div>
+      <p class="dialog-body"></p>
+      <div class="dialog-foot">
+        <button value="cancel" class="btn btn-light" autofocus>Cancel</button>
+        <button value="delete" class="btn btn-danger">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>

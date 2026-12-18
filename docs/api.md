@@ -10,6 +10,7 @@
 .\.venv\Scripts\python.exe -I scripts\serve.py --host 0.0.0.0   # reachable from the network: NO login, trusted networks only
 ```
 - Web UI: <http://127.0.0.1:8888/>
+- Admin panel: <http://127.0.0.1:8888/admin>
 - Interactive API docs (Swagger): <http://127.0.0.1:8888/docs>
 - OpenAPI schema: `/openapi.json`
 
@@ -24,6 +25,7 @@
 | GET | `/api/source-file?path=…` | local source files listed in a product config (the brochure PDF) | no |
 | GET, POST | `/api/conversations` | list (most recent first) or create the requester's saved conversations | no |
 | GET, PATCH, DELETE | `/api/conversations/{id}` | one conversation with its messages; rename; delete with its messages | no |
+| various | `/api/admin/…` | the admin panel: products, sources, files, indexing. Password needed ([api-contract.md §13](api-contract.md#13-administration)) | no |
 
 ### Request bodies
 ```jsonc
@@ -94,7 +96,7 @@ If the client disconnects, generation stops at the next token and frees the GPU.
 - **One LLM job at a time** (`LLM_LOCK`): on a single local GPU, parallel generations only slow each other down. `/api/search` without the planner never waits.
 - **Validation:** questions are limited to 2,000 characters, history to 20 turns, and `k` to 1–20. An unknown product returns 404, an invalid body returns 422.
 - **File serving:** only paths listed as `path` in a product config are served, so path traversal is refused.
-- **No authentication and no rate limiting.** The default bind is `127.0.0.1`. Add both before exposing the server beyond a trusted network.
+- **No authentication and no rate limiting**, except on `/api/admin` (password, 5 wrong attempts per minute). The default bind is `127.0.0.1`. Add both before exposing the server beyond a trusted network.
 - **Saved conversations belong to a browser**, identified by an HttpOnly cookie (`src/rag/identity.py`), until the platform that will host the assistant provides real users. Each user reaches only their own conversations.
 - **Database:** one shared psycopg connection for retrieval, and a separate one for conversations (`src/rag/conversations.py`), both reopened automatically if they were closed. The conversation tables are created when the server starts.
 
@@ -149,4 +151,5 @@ Plain HTML, CSS and JavaScript, no JavaScript library.
   - states: "Loading…", "No conversations yet" (charter empty state §8.14), "Conversation not found" (deleted, or another browser's) and "not loaded" errors with Try again;
   - under 900 px the history becomes a drawer, opened with the **History** button in the header (Escape or the backdrop closes it).
   - Opening another conversation while an answer is being written stops that answer, as "New conversation" always did; its partial text is saved as stopped.
+- **Admin panel (`/admin`: `admin.html`, `admin.css`, `admin.js`):** one card per product with a table of its sources (§8.6), forms and confirmations in popups (§8.8, §8.10), and the indexing status refreshed every 2 seconds while something runs. Under 1,100 px each source becomes a block. What it does: [sources-and-ingestion.md](sources-and-ingestion.md#the-admin-panel).
 - Responsive layout (charter breakpoints 768 and 576 px). Text from the model is HTML-escaped before the small markdown renderer formats it.
